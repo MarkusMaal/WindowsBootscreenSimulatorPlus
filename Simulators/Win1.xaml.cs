@@ -15,6 +15,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         public required string Copyright { get; init; }
         public required string Trademark { get; init; }
         public required byte[] LogoData { get; init; }
+        public required int FrameDelay { get; init; }
         public Win1()
         {
             InitializeComponent();
@@ -31,7 +32,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 for (int i = 0; i < 8; i++)
                 {
                     Dispatcher.Invoke(() => InterleaveLogo(i));
-                    Thread.Sleep(64);
+                    Thread.Sleep(FrameDelay);
                 }
             }).Start();
             new Thread(() =>

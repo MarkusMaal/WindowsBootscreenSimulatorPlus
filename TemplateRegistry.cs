@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using System.Windows.Media;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -22,6 +23,8 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Version", "  Version 1.01");
             newTemplate.SetValue("Copyright", "Copyright (c) Microsoft Corporation, 1985. All Rights Reserved.");
             newTemplate.SetValue("Trademark", "     Microsoft is a registered trademark of Microsoft Corp.");
+            newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 0xAA));
+            newTemplate.SetValue("Foreground", Colors.White);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows1to2, "Windows 2.x");
@@ -30,10 +33,16 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Version", "   Version 2.03");
             newTemplate.SetValue("Copyright", "Copyright (c) Microsoft Corporation, 1987. All Rights Reserved.");
             newTemplate.SetValue("Trademark", "     Microsoft is a registered trademark of Microsoft Corp.");
+            newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 0xAA));
+            newTemplate.SetValue("Foreground", Colors.White);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows3, "Windows 3.0");
             newTemplate.SetValue("Graphic", Properties.Resources.Msft3, true);
+            newTemplate.SetValue("Background", Color.FromRgb(85, 85, 170));
+            newTemplate.SetValue("Dither pattern", Colors.Black);
+            newTemplate.SetValue("Foreground", Colors.White);
+            newTemplate.SetValue("Shading", Colors.LightGray);
             newTemplate.SetValue("Operating system", "Windows");
             newTemplate.SetValue("Version", "Version 3.0");
             newTemplate.SetValue("Copyright", "Copyright © Microsoft Corporation 1985-1990. All Rights Reserved.");
@@ -48,6 +57,8 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 4");
             newTemplate.SetValue("OS information", "Microsoft (R) Windows NT (TM) Version 4.0 (Build 1381: Service Pack 4).");
             newTemplate.SetValue("Computer information", "1 System Processor [{0} MB Memory]");
+            newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 160));
+            newTemplate.SetValue("Foreground", Color.FromArgb(255, 170, 170, 170));
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows9x, "Windows 98");
@@ -81,11 +92,15 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Graphic", Properties.Resources.activity_compressed, true);
             Templates.Add(newTemplate);
 
-            Templates.Add(new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.x/10"));
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.x/10");
+            newTemplate.SetValue("Logo", Color.FromRgb(0x00, 0xCC, 0xFF));
+            Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 11");
             newTemplate.SetValue("FlatLogo", true);
             newTemplate.HideValue("FlatLogo");
+            newTemplate.SetValue("Logo gradient A", Color.FromRgb(0x14, 0x93, 0xDF));
+            newTemplate.SetValue("Logo gradient B", Color.FromRgb(0x00, 0x77, 0xD3));
             Templates.Add(newTemplate);
         }
 

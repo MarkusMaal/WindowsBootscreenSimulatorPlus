@@ -45,6 +45,9 @@ namespace WindowsBootscreenSimulatorPlus
         private Dictionary<string, bool> Bools { get; set; } = [];
 
         [JsonInclude]
+        private Dictionary<string, Color> Colors { get; set; } = [];
+
+        [JsonInclude]
         private readonly List<string> HiddenValues = [];
 
         [JsonIgnore]
@@ -80,6 +83,7 @@ namespace WindowsBootscreenSimulatorPlus
         public void SetValue(string key, int value) => Integers[key] = value;
         public void SetValue(string key, int[] value) => Progressors[key] = value;
         public void SetValue(string key, bool value) => Bools[key] = value;
+        public void SetValue(string key, Color value) => Colors[key] = value;
 
         public string GetStringValue(string key) => Strings.TryGetValue(key, out var value) ? value : "";
         public byte[] GetDataValue(string key) => Data.TryGetValue(key, out var value) ? value : [];
@@ -87,6 +91,7 @@ namespace WindowsBootscreenSimulatorPlus
         public int GetIntValue(string key) => Integers.TryGetValue(key, out var value) ? value : -1;
         public int[] GetProgressorValue(string key) => Progressors.TryGetValue(key, out var value) ? value : [];
         public bool GetBoolValue(string key) => Bools.TryGetValue(key, out var val) && val;
+        public Color GetColorValue(string key) => Colors.TryGetValue(key, out var val) ? val : Color.FromArgb(255, 0, 0, 0);
 
         public string[] GetAllStringKeys() => [.. Strings.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllDataKeys() => [.. Data.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
@@ -94,6 +99,7 @@ namespace WindowsBootscreenSimulatorPlus
         public string[] GetAllIntKeys() => [.. Integers.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllProgressorKeys() => [.. Progressors.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllBoolKeys() => [.. Bools.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
+        public string[] GetAllColorKeys() => [.. Colors.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
 
         public Simulator GetSimulatorType() => SimulatorType;
         public void SetSimulatorType(Simulator type) => SimulatorType = type;
@@ -132,7 +138,14 @@ namespace WindowsBootscreenSimulatorPlus
             switch (SimulatorType)
             {
                 case Simulator.WindowsMetro:
-                    w = new Win10();
+                    w = new Win10()
+                    {
+                        Grad1 = GetColorValue("Logo gradient A"),
+                        Grad2 = GetColorValue("Logo gradient B"),
+                        LogoColor = GetColorValue("Logo"),
+                        Background = new SolidColorBrush(GetColorValue("Background")),
+                        Foreground = new SolidColorBrush(GetColorValue("Foreground")),
+                    };
                     if (w is not Win10 w10) break;
                     w10.Win11Mode = GetBoolValue("FlatLogo");
                     w10.InitialDelay = GetIntValue("Delay");
@@ -142,13 +155,17 @@ namespace WindowsBootscreenSimulatorPlus
                     {
                         Throbber = GetImageValue("Throbber"),
                         Graphic = GetImageValue("Graphic"),
-                        FadeIn = GetBoolValue("Simulate fade-in")
+                        FadeIn = GetBoolValue("Simulate fade-in"),
+                        FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)"),
+                        ThrobberFrameDelay = GetIntValue("Throbber frame delay (ms)"),
                     };
                     break;
                 case Simulator.Windows9x:
                     w = new Win98()
                     {
-                        Win95Mode = GetBoolValue("Invert")
+                        Win95Mode = GetBoolValue("Invert"),
+                        FrameDelay = GetIntValue("Frame delay (ms)"),
+                        FrameStep = GetIntValue("Frame step (pixels)"),
                     };
                     var (graphic, ms) = GetImage("Graphic");
                     var (slit, mss) = GetImage("Slit");
@@ -195,12 +212,16 @@ namespace WindowsBootscreenSimulatorPlus
                     {
                         OsInfo = GetStringValue("OS information"),
                         HardInfo = GetStringValue("Computer information"),
+                        Background = new SolidColorBrush(GetColorValue("Background")),
+                        Foreground = new SolidColorBrush(GetColorValue("Foreground"))
                     };
                     break;
                 case Simulator.Windows7:
                     w = new Win7()
                     {
-                        Graphic = GetImageValue("Graphic")
+                        Graphic = GetImageValue("Graphic"),
+                        LoopFrame = GetIntValue("Loop start frame"),
+                        FrameDelay = GetIntValue("Frame delay (ms)")
                     };
                     break;
                 case Simulator.Windows1to2:
@@ -211,6 +232,9 @@ namespace WindowsBootscreenSimulatorPlus
                         Version = GetStringValue("Version"),
                         Copyright = GetStringValue("Copyright"),
                         Trademark = GetStringValue("Trademark"),
+                        Background = new SolidColorBrush(GetColorValue("Background")),
+                        Foreground = new SolidColorBrush(GetColorValue("Foreground")),
+                        FrameDelay = GetIntValue("Frame delay (ms)")
                     };
                     break;
                 case Simulator.Windows3:
@@ -219,7 +243,11 @@ namespace WindowsBootscreenSimulatorPlus
                         OS = GetStringValue("Operating system"),
                         Version = GetStringValue("Version"),
                         Copyright = GetStringValue("Copyright"),
-                        Graphic = GetImageValue("Graphic")
+                        Graphic = GetImageValue("Graphic"),
+                        Background = new SolidColorBrush(GetColorValue("Background")),
+                        Foreground = new SolidColorBrush(GetColorValue("Foreground")),
+                        Dither = GetColorValue("Dither pattern"),
+                        Shading = GetColorValue("Shading"),
                     };
                     break;
             }
@@ -244,6 +272,8 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 case Simulator.WindowsMetro:
                     SetValue("Delay", 4900);
+                    SetValue("Foreground", Color.FromRgb(255, 255, 255));
+                    SetValue("Background", Color.FromRgb(0, 0, 0));
                     HideValue("Delay");
                     break;
                 case Simulator.Windows2000:
@@ -251,12 +281,21 @@ namespace WindowsBootscreenSimulatorPlus
                     break;
                 case Simulator.WindowsXPVista:
                     SetValue("Simulate fade-in", true);
+                    SetValue("Fade-in frame delay (ms)", 100);
+                    SetValue("Throbber frame delay (ms)", 50);
+                    break;
+                case Simulator.Windows7:
+                    SetValue("Loop start frame", 60);
+                    SetValue("Frame delay (ms)", 80);
                     break;
                 case Simulator.Windows9x:
                     HideValue("Invert");
+                    SetValue("Frame step (pixels)", 32);
+                    SetValue("Frame delay (ms)", 100);
                     break;
                 case Simulator.Windows1to2:
                     SetValue("Stretch", true);
+                    SetValue("Frame delay (ms)", 64);
                     break;
             }
             HideValue("FriendlyName");

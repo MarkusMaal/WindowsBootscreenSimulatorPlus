@@ -42,16 +42,16 @@
                     <Viewport2DVisual3D.Material>
                         <DiffuseMaterial Viewport2DVisual3D.IsVisualHostMaterial="True" />
                     </Viewport2DVisual3D.Material>
-                    <Rectangle Fill="#00ccff" Width="100" Height="100"/>
+                    <Rectangle Name="TiltRect" Fill="#00ccff" Width="100" Height="100"/>
                 </Viewport2DVisual3D>
                 <ModelVisual3D>
                     <ModelVisual3D.Content>
-                        <AmbientLight Color="#00ccff" />
+                        <AmbientLight Color="White" />
                     </ModelVisual3D.Content>
                 </ModelVisual3D>
             </Viewport3D>
-            <Rectangle Fill="Black" Width="2" Height="140" Margin="0,190,0,0" VerticalAlignment="Top"></Rectangle>
-            <Rectangle Fill="Black" Width="2" Height="140" Margin="150,255,0,0" VerticalAlignment="Top">
+            <Rectangle Name="CrossRect1" Fill="Black" Width="2" Height="140" Margin="0,190,0,0" VerticalAlignment="Top"></Rectangle>
+            <Rectangle Name="CrossRect2" Fill="Black" Width="2" Height="140" Margin="150,255,0,0" VerticalAlignment="Top">
                 <Rectangle.RenderTransform>
                     <RotateTransform Angle="90" />
                 </Rectangle.RenderTransform>
@@ -62,7 +62,7 @@
             <Viewbox VerticalAlignment="Bottom" HorizontalAlignment="Center"  Margin="25, 0, 0, 140" Width="15" Height="15">
                 <Grid>
                     <Grid Width="10" Height="10" Name="Dot1" Visibility="Hidden" d:Visibility="Visible">
-                        <Ellipse Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
+                        <Ellipse Name="Dot1Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
                         <Grid.Triggers>
                             <EventTrigger RoutedEvent="Grid.Loaded">
                                 <BeginStoryboard>
@@ -98,7 +98,7 @@
                         </Grid.RenderTransform>
                     </Grid>
                     <Grid Width="10" Height="10" Name="Dot2" Visibility="Hidden" d:Visibility="Visible">
-                        <Ellipse Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
+                        <Ellipse Name="Dot2Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
                         <Grid.Triggers>
                             <EventTrigger RoutedEvent="Grid.Loaded">
                                 <BeginStoryboard>
@@ -136,7 +136,7 @@
                         </Grid.RenderTransform>
                     </Grid>
                     <Grid Width="10" Height="10" Name="Dot3" Visibility="Hidden" d:Visibility="Visible">
-                        <Ellipse Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
+                        <Ellipse Name="Dot3Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
                         <Grid.Triggers>
                             <EventTrigger RoutedEvent="Grid.Loaded">
                                 <BeginStoryboard>
@@ -174,7 +174,7 @@
                         </Grid.RenderTransform>
                     </Grid>
                     <Grid Width="10" Height="10" Name="Dot4" Visibility="Hidden" d:Visibility="Visible">
-                        <Ellipse Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
+                        <Ellipse Name="Dot4Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
                         <Grid.Triggers>
                             <EventTrigger RoutedEvent="Grid.Loaded">
                                 <BeginStoryboard>
@@ -212,7 +212,7 @@
                         </Grid.RenderTransform>
                     </Grid>
                     <Grid Width="10" Height="10" Name="Dot5" Visibility="Hidden" d:Visibility="Visible">
-                        <Ellipse Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
+                        <Ellipse Name="Dot5Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
                         <Grid.Triggers>
                             <EventTrigger RoutedEvent="Grid.Loaded">
                                 <BeginStoryboard>

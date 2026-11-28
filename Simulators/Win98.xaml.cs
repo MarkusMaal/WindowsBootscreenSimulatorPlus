@@ -10,6 +10,8 @@ namespace WindowsBootscreenSimulatorPlus
     /// </summary>
     public partial class Win98 : Window
     {
+        public required int FrameStep { get; init; }
+        public required int FrameDelay { get; init; }
         internal bool Win95Mode { get; init; }
 
         public Win98()
@@ -17,7 +19,7 @@ namespace WindowsBootscreenSimulatorPlus
             InitializeComponent();
         }
 
-        private void AnimateBar(int time)
+        private void AnimateBar()
         {
             var shift = Win95Mode ? 0 : -618;
             new Thread(() =>
@@ -28,18 +30,18 @@ namespace WindowsBootscreenSimulatorPlus
                     {
                         Slit1.RenderTransform = new TranslateTransform(shift, 0);
                         Slit2.RenderTransform = new TranslateTransform(shift, 0);
-                        shift += Win95Mode ? -32 : 32;
+                        shift += Win95Mode ? -FrameStep : FrameStep;
                         if (shift > 0 && !Win95Mode) shift = -618;
                         if (shift < -618 && Win95Mode) shift = 0;
                     });
-                    Thread.Sleep(100);
+                    Thread.Sleep(FrameDelay);
                 }
             }).Start();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            AnimateBar(5);
+            AnimateBar();
         }
         public void Window_KeyDown(object sender, KeyEventArgs e) => WbssCommon.CheckKey(this, e);
         private void Window_MouseDoubleClick(object sender, MouseButtonEventArgs e) => WbssCommon.MouseDoubleClick(this);

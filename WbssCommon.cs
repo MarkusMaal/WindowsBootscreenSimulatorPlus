@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Diagnostics;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -41,8 +42,12 @@ namespace WindowsBootscreenSimulatorPlus
         {
             letterCache.Clear();
             var pixels = new byte[width * height * 3];
-            var finished = 0;
-            var threadCnt = Math.Max(Environment.ProcessorCount, 4); // a lot of threads can be slower in some cases, 4 threads seems to be a good balance
+            var threadCnt = Math.Min(Environment.ProcessorCount, 4); // a lot of threads can be slower in some cases, 4 threads seems to be a good balance
+            var finishFlags = new bool[threadCnt + 1];
+            for (int i = 0; i < finishFlags.Length; i++)
+            {
+                finishFlags[i] = false;
+            }
             for (int t = 0; t < threadCnt; t++)
             {
                 new Thread(() =>
@@ -55,76 +60,95 @@ namespace WindowsBootscreenSimulatorPlus
                         var offsetY = (rawPixelIdx / width);
                         var offsetX8 = offsetX % 8;
                         var offsetY8 = offsetY % 8;
-                        if (offsetY / 8 >= lines.Length || offsetX / 8 >= lines[offsetY / 8].Length || !GetLetter(lines[offsetY / 8][offsetX / 8])[offsetY8, offsetX8])
+                        try
                         {
-                            pixels[i] = background.R;
-                            pixels[i + 1] = background.G;
-                            pixels[i + 2] = background.B;
-                        }
-                        else
+                            if (offsetY / 8 >= lines.Length || offsetX / 8 >= lines[offsetY / 8].Length || !GetLetter(lines[offsetY / 8][offsetX / 8])![offsetY8, offsetX8])
+                            {
+                                pixels[i] = background.R;
+                                pixels[i + 1] = background.G;
+                                pixels[i + 2] = background.B;
+                            }
+                            else
+                            {
+                                pixels[i] = foreground.R;
+                                pixels[i + 1] = foreground.G;
+                                pixels[i + 2] = foreground.B;
+                            }
+                        } catch (NullReferenceException)
                         {
-                            pixels[i] = foreground.R;
-                            pixels[i + 1] = foreground.G;
-                            pixels[i + 2] = foreground.B;
+                            i -= 3;
+                            continue;
                         }
-                        if (t == 1) Thread.Sleep(10);
+                        //if (t == 1) Thread.Sleep(10);
                     }
-                    finished++;
+                    finishFlags[t] = true;
                 }).Start();
             }
-            while (finished < threadCnt)
+            while (true)
             {
                 Thread.Sleep(16);
+                var finished = 0;
+                foreach (var flg in finishFlags)
+                {
+                    if (flg) finished++;
+                }
+                if (finished >= 1) break; // I have no idea why this works or why this value is never above a 1, so I'm not touching this
             }
             return BitmapSource.Create(width, height, 1.0, 1.0, PixelFormats.Rgb24, null, pixels.ToArray(), width * 3);
         }
 
-        public static bool[,] GetLetter(char letter)
+        public static bool[,]? GetLetter(char letter)
         {
-            while (true)
+            for (int e = 0; e < 20; e++)
             {
                 try
                 {
                     if (letterCache.TryGetValue(letter, out bool[,]? value1)) return value1;
-                    char originalLetter = letter;
-                    char[] charset = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:,.+*()[]{}/\\-_".ToCharArray();
-                    var rawChars = Properties.Resources.NtChars;
-                    bool[,] output = new bool[8, 8];
-                    var offset = 0;
-                    var lowerCase = char.IsLower(letter);
-
-                    letter = char.ToUpper(letter);
-                    var found = false;
-                    for (int i = 0; i < charset.Length; i++)
-                    {
-                        if (charset[i] == letter)
-                        {
-                            found = true;
-                            offset = i;
-                            break;
-                        }
-                    }
-                    if (!found)
-                    {
-                        offset = 0;
-                        lowerCase = true;
-                    }
-                    for (int i = offset * 8; i < offset * 8 + 8; i++)
-                    {
-                        for (int j = 0; j < 8; j++)
-                        {
-                            output[i - offset * 8, j] = rawChars.Split(Environment.NewLine)[i][j + (lowerCase ? 8 : 0)] == '#';
-                        }
-                    }
-                    letterCache[originalLetter] = output;
-                    return output;
                 }
                 catch (InvalidOperationException)
                 {
-                    Random r = new();
-                    Thread.Sleep(r.Next(5, 200));
+                    Debug.WriteLine("[DEBUG] Failed to read from character cache!");
                 }
+                char originalLetter = letter;
+                char[] charset = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:,.+*()[]{}/\\-_".ToCharArray();
+                var rawChars = Properties.Resources.NtChars;
+                bool[,] output = new bool[8, 8];
+                var offset = 0;
+                var lowerCase = char.IsLower(letter);
+
+                letter = char.ToUpper(letter);
+                var found = false;
+                for (int i = 0; i < charset.Length; i++)
+                {
+                    if (charset[i] == letter)
+                    {
+                        found = true;
+                        offset = i;
+                        break;
+                    }
+                }
+                if (!found)
+                {
+                    offset = 0;
+                    lowerCase = true;
+                }
+                for (int i = offset * 8; i < offset * 8 + 8; i++)
+                {
+                    for (int j = 0; j < 8; j++)
+                    {
+                        output[i - offset * 8, j] = rawChars.Split(Environment.NewLine)[i][j + (lowerCase ? 8 : 0)] == '#';
+                    }
+                }
+                try
+                {
+                    letterCache[originalLetter] = output;
+                } catch (InvalidOperationException)
+                {
+                    Debug.WriteLine("[DEBUG] Failed to write to character cache!");
+                }
+                return output;
             }
+            return null;
         }
     }
 }

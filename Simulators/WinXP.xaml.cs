@@ -18,6 +18,8 @@ namespace WindowsBootscreenSimulatorPlus
         internal bool FadeIn { get; init; } = false;
         public required byte[] Throbber { get; init; }
         public required byte[] Graphic { get; init; }
+        public required int FadeInFrameDelay { get; init; }
+        public required int ThrobberFrameDelay { get; init; }
 
         public WinXP()
         {
@@ -32,7 +34,7 @@ namespace WindowsBootscreenSimulatorPlus
         {
             DispatcherTimer dispatcherTimer = new()
             {
-                Interval = new TimeSpan(0, 0, 0, 0, 50)
+                Interval = TimeSpan.FromMilliseconds(ThrobberFrameDelay)
             };
             dispatcherTimer.Tick += (sender, e) =>
             {
@@ -86,14 +88,14 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     if (FadeIn)
                     {
-                        Thread.Sleep(500);
+                        Thread.Sleep(5 * FadeInFrameDelay);
                         var levels = 16.0;
                         for (int i = 0; i < (int)levels; i++)
                         {
                             Dispatcher.Invoke(() => RootGrid.Opacity += 1.0 / levels);
-                            Thread.Sleep(100);
+                            Thread.Sleep(FadeInFrameDelay);
                         }
-                        Thread.Sleep(100);
+                        Thread.Sleep(FadeInFrameDelay);
                     }
                     Dispatcher.Invoke(() =>
                     {

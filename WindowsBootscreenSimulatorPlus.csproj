@@ -11,8 +11,8 @@
 	  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 	  <PublishSingleFile>true</PublishSingleFile>
 	  <ApplicationIcon>Resources\logo.ico</ApplicationIcon>
-	  <AssemblyVersion>0.27.0.0</AssemblyVersion>
-	  <FileVersion>0.27.0.0</FileVersion>
+	  <AssemblyVersion>0.28.0.0</AssemblyVersion>
+	  <FileVersion>0.28.0.0</FileVersion>
 	  <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 	  <PackageReadmeFile>README.md</PackageReadmeFile>
 	  <PackageIcon>logo.png</PackageIcon>
@@ -24,6 +24,7 @@
 	  <RepositoryUrl>https://github.com/MarkusMaal/WindowsBootScreenSimulatorPlus</RepositoryUrl>
 	  <AssemblyTitle>Windows Bootscreen Simulator Plus</AssemblyTitle>
 	  <Company>Markuse tarkvara</Company>
+	  <UseWindowsForms>False</UseWindowsForms>
 
   </PropertyGroup>
 
@@ -45,6 +46,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="ColorFontPickerWPF" Version="2.0.1" />
     <PackageReference Include="MaterialDesignThemes" Version="5.4.0" />
     <PackageReference Include="WPFTaskDialog.Core" Version="1.0.0" />
   </ItemGroup>

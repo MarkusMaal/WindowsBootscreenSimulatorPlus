@@ -1,6 +1,9 @@
 ﻿using System.Diagnostics;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Shapes;
 using System.Windows.Threading;
 
 namespace WindowsBootscreenSimulatorPlus
@@ -12,6 +15,9 @@ namespace WindowsBootscreenSimulatorPlus
     {
         internal bool Win11Mode { get; set; }
         internal int InitialDelay { get; set; }
+        internal Color Grad1 { get; init; }
+        internal Color Grad2 { get; init; }
+        internal Color LogoColor { get; init; }
         public Win10()
         {
             InitializeComponent();
@@ -20,6 +26,21 @@ namespace WindowsBootscreenSimulatorPlus
         {
             SquareLogo.Visibility = Win11Mode ? Visibility.Visible : Visibility.Collapsed;
             TiltLogo.Visibility = !Win11Mode ? Visibility.Visible : Visibility.Collapsed;
+            if (!Win11Mode)
+            {
+                TiltRect.Fill = new SolidColorBrush(LogoColor);
+                if (Background is SolidColorBrush sb)
+                {
+                    CrossRect1.Fill = new SolidColorBrush(sb.Color);
+                    CrossRect2.Fill = new SolidColorBrush(sb.Color);
+                }
+            } else
+            {
+                var grad = new LinearGradientBrush();
+                grad.GradientStops.Add(new GradientStop() { Color = Grad1, Offset = 0 });
+                grad.GradientStops.Add(new GradientStop() { Color = Grad2, Offset = 1 });
+                SquareLogo.Fill = grad;
+            }
             new Thread(() =>
             {
                 Thread.Sleep(InitialDelay); // show dots after one animation cycle
@@ -27,11 +48,17 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        Dot1.Visibility = Visibility.Visible;
-                        Dot2.Visibility = Visibility.Visible;
-                        Dot3.Visibility = Visibility.Visible;
-                        Dot4.Visibility = Visibility.Visible;
-                        Dot5.Visibility = Visibility.Visible;
+                        for (int i = 1; i <= 5; i++)
+                        {
+                            if (this.FindName($"Dot{i}") is Grid g)
+                            {
+                                g.Visibility = Visibility.Visible;
+                            }
+                            if (this.FindName($"Dot{i}Ellipse") is Ellipse el && this.Foreground is SolidColorBrush sb)
+                            {
+                                el.Fill = new SolidColorBrush(sb.Color);
+                            }
+                        }
                     });
                 } catch (TaskCanceledException)
                 {

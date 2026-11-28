@@ -13,8 +13,6 @@ namespace WindowsBootscreenSimulatorPlus
     /// </summary>
     public partial class WinNT : Window
     {
-        public readonly Color background = Color.FromArgb(255, 0, 0, 160);
-        public readonly Color foreground = Color.FromArgb(255, 170, 170, 170);
 
         public required string OsInfo { get; init; }
         public required string HardInfo { get; init; }
@@ -34,6 +32,9 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            var bg = ((SolidColorBrush)Background).Color;
+            var fg = ((SolidColorBrush)Foreground).Color;
+            Background = new SolidColorBrush(Colors.Black);
             if (Debugger.IsAttached)
             {
                 GenerateCenterText.Visibility = Visibility.Visible;
@@ -51,7 +52,7 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        var bmp = WbssCommon.DrawCharacters(background, foreground, bootscreenText, 640, 480);
+                        var bmp = WbssCommon.DrawCharacters(bg, fg, bootscreenText, 640, 480);
                         GenerateCenterText.Visibility = Visibility.Collapsed;
                         RasterImage.Source = bmp;
                         if (Cursor != Cursors.None)

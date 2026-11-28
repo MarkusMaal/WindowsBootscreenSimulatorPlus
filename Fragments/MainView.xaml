@@ -19,6 +19,8 @@
             <ScrollViewer Margin="0,0,0,10" VerticalAlignment="Stretch" Grid.Row="1">
                 <StackPanel Orientation="Vertical">
                     <WrapPanel Name="TemplateConfig" Orientation="Horizontal" Margin="10,5,10,0" />
+                    <WrapPanel Name="TemplateNumbers" Orientation="Horizontal" Margin="10,5,10,0" />
+                    <WrapPanel Name="TemplateColors" Orientation="Horizontal" Margin="10,5,10,0" />
                     <StackPanel HorizontalAlignment="Stretch" Name="TemplateStrings" Orientation="Vertical" Margin="0" />
                     <WrapPanel Name="TemplateImages" Orientation="Horizontal" Margin="10,5,10,0" />
                 </StackPanel>

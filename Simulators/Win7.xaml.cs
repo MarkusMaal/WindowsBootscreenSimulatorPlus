@@ -11,6 +11,8 @@ namespace WindowsBootscreenSimulatorPlus
     public partial class Win7 : Window
     {
         public required byte[] Graphic { get; init; }
+        public required int LoopFrame { get; init; }
+        public required int FrameDelay { get; init; }
         bool terminate = false;
         public Win7()
         {
@@ -23,8 +25,8 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            var loopPoint = 60;
-            var delay = 80;
+            var loopPoint = LoopFrame;
+            var delay = FrameDelay;
             var ms = new MemoryStream(Graphic);
             var animationBitmap = new BitmapImage();
             CroppedBitmap?[] frames = new CroppedBitmap?[105];

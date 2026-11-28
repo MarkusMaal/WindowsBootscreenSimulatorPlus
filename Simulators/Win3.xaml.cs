@@ -1,9 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
+﻿using System.IO;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 
 namespace WindowsBootscreenSimulatorPlus.Simulators
@@ -17,6 +16,8 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         public required string Version { get; init; }
         public required string OS { get; init; }
         public required byte[] Graphic { get; init; }
+        public required Color Dither { get; init; }
+        public required Color Shading { get; init; }
         public Win3()
         {
             InitializeComponent();
@@ -32,8 +33,21 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             // generate dither pattern
             var cols = new List<Color>
             {
-                Color.FromArgb(255, 85, 85, 170),
-                Colors.Black
+                ((SolidColorBrush)Background).Color,
+                Dither
+            };
+            if (Foreground is SolidColorBrush sb)
+            {
+                BottomText.Foreground = new SolidColorBrush(sb.Color);
+                RegisteredTrademarkLabel.Foreground = new SolidColorBrush(sb.Color);
+                TrademarkLabel.Foreground = new SolidColorBrush(sb.Color);
+            }
+            CenterText.Effect = new DropShadowEffect()
+            {
+                BlurRadius = 0,
+                Direction = 0,
+                Color = Shading,
+                ShadowDepth = 1.5
             };
             var pixels = new byte[4];
             pixels[0] = 1;
