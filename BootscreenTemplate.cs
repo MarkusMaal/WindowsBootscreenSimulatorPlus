@@ -33,6 +33,9 @@ namespace WindowsBootscreenSimulatorPlus
         private Dictionary<string, byte[]> Data { get; set; } = [];
 
         [JsonInclude]
+        private Dictionary<string, byte[]> ImageData { get; set; } = [];
+
+        [JsonInclude]
         private Dictionary<string, int> Integers { get; set; } = [];
 
         [JsonInclude]
@@ -65,19 +68,29 @@ namespace WindowsBootscreenSimulatorPlus
         }
 
         public void SetValue(string key, string value) => Strings[key] = value;
-        public void SetValue(string key, byte[] value) => Data[key] = value;
+        public void SetValue(string key, byte[] value, bool isImage)
+        {
+            if (isImage)
+            {
+                ImageData[key] = value;
+                return;
+            }
+            Data[key] = value;
+        }
         public void SetValue(string key, int value) => Integers[key] = value;
         public void SetValue(string key, int[] value) => Progressors[key] = value;
         public void SetValue(string key, bool value) => Bools[key] = value;
 
         public string GetStringValue(string key) => Strings.TryGetValue(key, out var value) ? value : "";
         public byte[] GetDataValue(string key) => Data.TryGetValue(key, out var value) ? value : [];
+        public byte[] GetImageValue(string key) => ImageData.TryGetValue(key, out var value) ? value : [];
         public int GetIntValue(string key) => Integers.TryGetValue(key, out var value) ? value : -1;
         public int[] GetProgressorValue(string key) => Progressors.TryGetValue(key, out var value) ? value : [];
         public bool GetBoolValue(string key) => Bools.TryGetValue(key, out var val) && val;
 
         public string[] GetAllStringKeys() => [.. Strings.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllDataKeys() => [.. Data.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
+        public string[] GetAllImageKeys() => [.. ImageData.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllIntKeys() => [.. Integers.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllProgressorKeys() => [.. Progressors.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllBoolKeys() => [.. Bools.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
@@ -99,7 +112,7 @@ namespace WindowsBootscreenSimulatorPlus
             var ms = new MemoryStream();
             try
             {
-                ms.Write(Data[key]);
+                ms.Write(ImageData[key]);
                 bmp.StreamSource = ms;
                 bmp.EndInit();
             } catch (Exception ex)
@@ -127,8 +140,8 @@ namespace WindowsBootscreenSimulatorPlus
                 case Simulator.WindowsXPVista:
                     w = new WinXP()
                     {
-                        Throbber = GetDataValue("Throbber"),
-                        Graphic = GetDataValue("Graphic"),
+                        Throbber = GetImageValue("Throbber"),
+                        Graphic = GetImageValue("Graphic"),
                         FadeIn = GetBoolValue("Simulate fade-in")
                     };
                     break;
@@ -187,7 +200,7 @@ namespace WindowsBootscreenSimulatorPlus
                 case Simulator.Windows7:
                     w = new Win7()
                     {
-                        Graphic = GetDataValue("Graphic")
+                        Graphic = GetImageValue("Graphic")
                     };
                     break;
                 case Simulator.Windows1to2:
@@ -206,7 +219,7 @@ namespace WindowsBootscreenSimulatorPlus
                         OS = GetStringValue("Operating system"),
                         Version = GetStringValue("Version"),
                         Copyright = GetStringValue("Copyright"),
-                        Graphic = GetDataValue("Graphic")
+                        Graphic = GetImageValue("Graphic")
                     };
                     break;
             }

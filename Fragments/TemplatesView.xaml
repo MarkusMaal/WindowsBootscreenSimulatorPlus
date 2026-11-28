@@ -19,8 +19,8 @@
         <ListView Name="TemplatesListView" Grid.Row="0" Margin="0, 10, 0, 0" ItemsSource="{Binding Templates}" BorderThickness="0" SelectionMode="Single" KeyDown="TemplatesListView_KeyDown">
             <ListView.View>
                 <GridView AllowsColumnReorder="False">
-                    <GridViewColumn DisplayMemberBinding="{Binding Name}" Header="Preset name" Width="250"></GridViewColumn>
-                    <GridViewColumn DisplayMemberBinding="{Binding Type}" Header="Simulator" Width="200"></GridViewColumn>
+                    <GridViewColumn DisplayMemberBinding="{Binding Name}" Header="Preset name" Width="180"></GridViewColumn>
+                    <GridViewColumn DisplayMemberBinding="{Binding Type}" Header="Simulator" Width="120"></GridViewColumn>
                 </GridView>
             </ListView.View>
         </ListView>

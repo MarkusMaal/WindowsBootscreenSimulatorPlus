@@ -17,7 +17,7 @@ namespace WindowsBootscreenSimulatorPlus
             Templates.Clear();
 
             var newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows1to2, "Windows 1.x");
-            newTemplate.SetValue("Logo", Properties.Resources.Msft1);
+            newTemplate.SetValue("Logo", Properties.Resources.Msft1, false);
             newTemplate.SetValue("Operating system", "Microsoft Windows");
             newTemplate.SetValue("Version", "  Version 1.01");
             newTemplate.SetValue("Copyright", "Copyright (c) Microsoft Corporation, 1985. All Rights Reserved.");
@@ -25,7 +25,7 @@ namespace WindowsBootscreenSimulatorPlus
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows1to2, "Windows 2.x");
-            newTemplate.SetValue("Logo", Properties.Resources.Msft2);
+            newTemplate.SetValue("Logo", Properties.Resources.Msft2, false);
             newTemplate.SetValue("Operating system", "Microsoft Windows");
             newTemplate.SetValue("Version", "   Version 2.03");
             newTemplate.SetValue("Copyright", "Copyright (c) Microsoft Corporation, 1987. All Rights Reserved.");
@@ -33,15 +33,15 @@ namespace WindowsBootscreenSimulatorPlus
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows3, "Windows 3.0");
-            newTemplate.SetValue("Graphic", Properties.Resources.Msft3);
+            newTemplate.SetValue("Graphic", Properties.Resources.Msft3, true);
             newTemplate.SetValue("Operating system", "Windows");
             newTemplate.SetValue("Version", "Version 3.0");
             newTemplate.SetValue("Copyright", "Copyright © Microsoft Corporation 1985-1990. All Rights Reserved.");
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows9x, "Windows 95");
-            newTemplate.SetValue("Graphic", Properties.Resources.Win95Boot);
-            newTemplate.SetValue("Slit", Properties.Resources.slit95);
+            newTemplate.SetValue("Graphic", Properties.Resources.Win95Boot, true);
+            newTemplate.SetValue("Slit", Properties.Resources.slit95, true);
             newTemplate.SetValue("Invert", true);
             Templates.Add(newTemplate);
 
@@ -51,34 +51,34 @@ namespace WindowsBootscreenSimulatorPlus
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows9x, "Windows 98");
-            newTemplate.SetValue("Graphic", Properties.Resources.Windows_98_4_10_1998_Boot);
-            newTemplate.SetValue("Slit", Properties.Resources.slit);
+            newTemplate.SetValue("Graphic", Properties.Resources.Windows_98_4_10_1998_Boot, true);
+            newTemplate.SetValue("Slit", Properties.Resources.slit, true);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows9x, "Windows ME");
-            newTemplate.SetValue("Graphic", Properties.Resources.Windows_ME_4_90_3000_Boot);
-            newTemplate.SetValue("Slit", Properties.Resources.slit);
+            newTemplate.SetValue("Graphic", Properties.Resources.Windows_ME_4_90_3000_Boot, true);
+            newTemplate.SetValue("Slit", Properties.Resources.slit, true);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows 2000");
-            newTemplate.SetValue("Graphic", Properties.Resources.Windows_2000_Pro);
-            newTemplate.SetValue("Slit", Properties.Resources.slit2k);
-            newTemplate.SetValue("GraphicServer", Properties.Resources.Windows_2000_Server);
-            newTemplate.SetValue("SlitServer", Properties.Resources.slit2kserver);
+            newTemplate.SetValue("Graphic", Properties.Resources.Windows_2000_Pro, true);
+            newTemplate.SetValue("Slit", Properties.Resources.slit2k, true);
+            newTemplate.SetValue("GraphicServer", Properties.Resources.Windows_2000_Server, true);
+            newTemplate.SetValue("SlitServer", Properties.Resources.slit2kserver, true);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows XP");
-            newTemplate.SetValue("Graphic", Properties.Resources.Windows_XP_SP2_Boot);
-            newTemplate.SetValue("Throbber", Properties.Resources.xp_blue_throbber);
+            newTemplate.SetValue("Graphic", Properties.Resources.Windows_XP_SP2_Boot, true);
+            newTemplate.SetValue("Throbber", Properties.Resources.xp_blue_throbber, true);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Vista (logoless)");
-            newTemplate.SetValue("Graphic", Properties.Resources.WindowsVista_RTM_Boot);
-            newTemplate.SetValue("Throbber", Properties.Resources.vista_golden_throbber);
+            newTemplate.SetValue("Graphic", Properties.Resources.WindowsVista_RTM_Boot, true);
+            newTemplate.SetValue("Throbber", Properties.Resources.vista_golden_throbber, true);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7, "Windows 7");
-            newTemplate.SetValue("Graphic", Properties.Resources.activity_compressed);
+            newTemplate.SetValue("Graphic", Properties.Resources.activity_compressed, true);
             Templates.Add(newTemplate);
 
             Templates.Add(new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.x/10"));
@@ -93,7 +93,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         public void Simulate(int idx) => Templates[idx].Show();
 
-        public string Serialize() => JsonSerializer.Serialize(Templates, new JsonSerializerOptions() { WriteIndented = true });
+        public string Serialize(bool indent) => JsonSerializer.Serialize(Templates, new JsonSerializerOptions() { WriteIndented = indent });
 
         public void Deserialize(string jsonData)
         {

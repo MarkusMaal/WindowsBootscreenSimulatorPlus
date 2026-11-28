@@ -20,6 +20,7 @@
                 <StackPanel Orientation="Vertical">
                     <WrapPanel Name="TemplateConfig" Orientation="Horizontal" Margin="10,5,10,0" />
                     <StackPanel HorizontalAlignment="Stretch" Name="TemplateStrings" Orientation="Vertical" Margin="0" />
+                    <WrapPanel Name="TemplateImages" Orientation="Horizontal" Margin="10,5,10,0" />
                 </StackPanel>
             </ScrollViewer>
             <Button Grid.Row="2" Content="Simulate" HorizontalAlignment="Right" Margin="0,0,10,10" VerticalAlignment="Bottom" Height="30" Width="100" Click="Button_Click"/>
