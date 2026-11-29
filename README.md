@@ -1,6 +1,7 @@
 # Windows bootscreen simulator plus
-Simulate various bootscreens from different Windows versions! Uses WPF as the framework with MaterialDesignInXaml for styling.
+Simulate various bootscreens from different Windows versions! This program aims to be as exhaustive and accurate as possible for this task. Uses WPF as the framework with MaterialDesignInXaml for styling.
 
+![Screenshot](Snap.png)
 
 ## Current functionality
 * Windows 1.x/2.x, 3.x, 95, NT, 98/ME, 2000, XP, Server 2003, Vista, 7, 8.x/10 and 11 boot screen simulators
