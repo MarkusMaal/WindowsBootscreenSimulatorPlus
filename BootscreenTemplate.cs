@@ -145,6 +145,7 @@ namespace WindowsBootscreenSimulatorPlus
                         LogoColor = GetColorValue("Logo"),
                         Background = new SolidColorBrush(GetColorValue("Background")),
                         Foreground = new SolidColorBrush(GetColorValue("Foreground")),
+                        ModernLoader = GetBoolValue("Modern loading bar")
                     };
                     if (w is not Win10 w10) break;
                     w10.Win11Mode = GetBoolValue("FlatLogo");
@@ -248,6 +249,7 @@ namespace WindowsBootscreenSimulatorPlus
                         Foreground = new SolidColorBrush(GetColorValue("Foreground")),
                         Dither = GetColorValue("Dither pattern"),
                         Shading = GetColorValue("Shading"),
+                        ThreePointOne = GetBoolValue("ThreePointOne")
                     };
                     break;
             }

@@ -182,6 +182,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] win31 {
+            get {
+                object obj = ResourceManager.GetObject("win31", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Win95Boot {
             get {
                 object obj = ResourceManager.GetObject("Win95Boot", resourceCulture);

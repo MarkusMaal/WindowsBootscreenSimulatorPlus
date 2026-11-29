@@ -56,12 +56,44 @@
                     <RotateTransform Angle="90" />
                 </Rectangle.RenderTransform>
             </Rectangle>
-            <Path Name="SunValleyLoader" Width="30" Height="30" Margin="41,0,0,126" VerticalAlignment="Bottom" Fill="White"
-                Data="M0,0 L0,-15 A15,15 0 0 1 10.605,-10.605 z" Visibility="Hidden" />
-            <Ellipse Name="SunValleyLoaderCenter" Fill="Black" Width="23" Height="23"  Margin="10, 0, 0, 144" Visibility="Hidden" VerticalAlignment="Bottom" HorizontalAlignment="Center" ></Ellipse>
+            <Viewbox Width="30" Height="30" Margin="11,0,0,140" VerticalAlignment="Bottom">
+                <ProgressBar x:Name="SunValleyLoader" Value="60" Width="25" Height="25" HorizontalAlignment="Center" VerticalAlignment="Center"
+                         Style="{StaticResource MaterialDesignCircularProgressBar}" Foreground="White" Visibility="Collapsed" d:Visibility="Visible">
+                     <ProgressBar.Triggers>
+                        <EventTrigger RoutedEvent="ProgressBar.Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimationUsingKeyFrames
+                                        Storyboard.TargetName="SunValleyLoaderAngle"
+                                        Storyboard.TargetProperty="Angle"
+                                        Duration="0:0:4.9"
+                                        RepeatBehavior="Forever">
+                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"></LinearDoubleKeyFrame>
+                                        <LinearDoubleKeyFrame Value="360" KeyTime="0:0:2.5"></LinearDoubleKeyFrame>
+                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:2.5"></LinearDoubleKeyFrame>
+                                        <LinearDoubleKeyFrame Value="360" KeyTime="0:0:4.9"></LinearDoubleKeyFrame>
+                                    </DoubleAnimationUsingKeyFrames>
+                                    <DoubleAnimationUsingKeyFrames
+                                        Storyboard.TargetName="SunValleyLoader"
+                                        Storyboard.TargetProperty="Value"
+                                        Duration="0:0:4.9"
+                                        RepeatBehavior="Forever">
+                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"></LinearDoubleKeyFrame>
+                                        <EasingDoubleKeyFrame Value="50" KeyTime="0:0:2.5"></EasingDoubleKeyFrame>
+                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:4.9"></LinearDoubleKeyFrame>
+                                    </DoubleAnimationUsingKeyFrames>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </ProgressBar.Triggers>
+                    <ProgressBar.RenderTransform>
+                        <RotateTransform x:Name="SunValleyLoaderAngle" Angle="0" CenterX="12.5" CenterY="12.5"></RotateTransform>
+                    </ProgressBar.RenderTransform>
+                </ProgressBar>
+            </Viewbox>
             <Viewbox VerticalAlignment="Bottom" HorizontalAlignment="Center"  Margin="25, 0, 0, 140" Width="15" Height="15">
                 <Grid>
-                    <Grid Width="10" Height="10" Name="Dot1" Visibility="Hidden" d:Visibility="Visible">
+                    <Grid Width="10" Height="10" Name="Dot1" Visibility="Hidden">
                         <Ellipse Name="Dot1Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
                         <Grid.Triggers>
                             <EventTrigger RoutedEvent="Grid.Loaded">
@@ -97,7 +129,7 @@
                             <RotateTransform x:Name="Dot1RotateTransform" Angle="0" d:Angle="130"></RotateTransform>
                         </Grid.RenderTransform>
                     </Grid>
-                    <Grid Width="10" Height="10" Name="Dot2" Visibility="Hidden" d:Visibility="Visible">
+                    <Grid Width="10" Height="10" Name="Dot2" Visibility="Hidden">
                         <Ellipse Name="Dot2Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
                         <Grid.Triggers>
                             <EventTrigger RoutedEvent="Grid.Loaded">
@@ -135,7 +167,7 @@
                             <RotateTransform x:Name="Dot2RotateTransform" Angle="0" d:Angle="100"></RotateTransform>
                         </Grid.RenderTransform>
                     </Grid>
-                    <Grid Width="10" Height="10" Name="Dot3" Visibility="Hidden" d:Visibility="Visible">
+                    <Grid Width="10" Height="10" Name="Dot3" Visibility="Hidden">
                         <Ellipse Name="Dot3Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
                         <Grid.Triggers>
                             <EventTrigger RoutedEvent="Grid.Loaded">
@@ -173,7 +205,7 @@
                             <RotateTransform x:Name="Dot3RotateTransform" Angle="0" d:Angle="70"></RotateTransform>
                         </Grid.RenderTransform>
                     </Grid>
-                    <Grid Width="10" Height="10" Name="Dot4" Visibility="Hidden" d:Visibility="Visible">
+                    <Grid Width="10" Height="10" Name="Dot4" Visibility="Hidden">
                         <Ellipse Name="Dot4Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
                         <Grid.Triggers>
                             <EventTrigger RoutedEvent="Grid.Loaded">
@@ -211,7 +243,7 @@
                             <RotateTransform x:Name="Dot4RotateTransform" Angle="0" d:Angle="40"></RotateTransform>
                         </Grid.RenderTransform>
                     </Grid>
-                    <Grid Width="10" Height="10" Name="Dot5" Visibility="Hidden" d:Visibility="Visible">
+                    <Grid Width="10" Height="10" Name="Dot5" Visibility="Hidden">
                         <Ellipse Name="Dot5Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
                         <Grid.Triggers>
                             <EventTrigger RoutedEvent="Grid.Loaded">

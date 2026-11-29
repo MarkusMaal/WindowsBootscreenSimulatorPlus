@@ -18,6 +18,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         public required byte[] Graphic { get; init; }
         public required Color Dither { get; init; }
         public required Color Shading { get; init; }
+        public required bool ThreePointOne { get; init; }
         public Win3()
         {
             InitializeComponent();
@@ -29,6 +30,21 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            var ms = new MemoryStream(Graphic);
+            var logoBitmap = new BitmapImage();
+            logoBitmap.BeginInit();
+            logoBitmap.StreamSource = ms;
+            logoBitmap.EndInit();
+            MsftLogo.Source = logoBitmap;
+
+
+            if (Foreground is SolidColorBrush sb)
+            {
+                BottomText.Foreground = new SolidColorBrush(sb.Color);
+                RegisteredTrademarkLabel.Foreground = new SolidColorBrush(sb.Color);
+                TrademarkLabel.Foreground = new SolidColorBrush(sb.Color);
+            }
+
 
             // generate dither pattern
             var cols = new List<Color>
@@ -36,12 +52,20 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 ((SolidColorBrush)Background).Color,
                 Dither
             };
-            if (Foreground is SolidColorBrush sb)
+
+            if (ThreePointOne)
             {
-                BottomText.Foreground = new SolidColorBrush(sb.Color);
-                RegisteredTrademarkLabel.Foreground = new SolidColorBrush(sb.Color);
-                TrademarkLabel.Foreground = new SolidColorBrush(sb.Color);
+                MsftLogo.Width = logoBitmap.PixelWidth;
+                MsftLogo.Height = logoBitmap.PixelHeight;
+                MsftLogo.HorizontalAlignment = HorizontalAlignment.Center;
+                MsftLogo.VerticalAlignment = VerticalAlignment.Center;
+                Win3Grid.Background = new SolidColorBrush(cols[0]);
+                BottomText.Visibility = Visibility.Hidden;
+                RegisteredTrademarkLabel.Visibility = Visibility.Hidden;
+                TrademarkLabel.Visibility = Visibility.Hidden;
+                return;
             }
+
             CenterText.Effect = new DropShadowEffect()
             {
                 BlurRadius = 0,
@@ -52,7 +76,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             var pixels = new byte[4];
             pixels[0] = 1;
             pixels[3] = 1;
-            RootGrid.Background = new ImageBrush()
+            Win3Grid.Background = new ImageBrush()
             {
                 TileMode = TileMode.Tile,
                 ViewportUnits = BrushMappingMode.Absolute,
@@ -60,12 +84,6 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 ImageSource = BitmapSource.Create(2, 2, 1.0, 1.0, PixelFormats.Indexed8, new BitmapPalette(cols), pixels, 2)
             };
 
-            var ms = new MemoryStream(Graphic);
-            var logoBitmap = new BitmapImage();
-            logoBitmap.BeginInit();
-            logoBitmap.StreamSource = ms;
-            logoBitmap.EndInit();
-            MsftLogo.Source = logoBitmap;
             CenterText.Text = OS;
             VersionText.Text = Version;
             BottomText.Content = Copyright;

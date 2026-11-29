@@ -18,6 +18,7 @@ namespace WindowsBootscreenSimulatorPlus
         internal Color Grad1 { get; init; }
         internal Color Grad2 { get; init; }
         internal Color LogoColor { get; init; }
+        internal bool ModernLoader { get; init; }
         public Win10()
         {
             InitializeComponent();
@@ -44,6 +45,17 @@ namespace WindowsBootscreenSimulatorPlus
             new Thread(() =>
             {
                 Thread.Sleep(InitialDelay); // show dots after one animation cycle
+                if (ModernLoader)
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                        if (Foreground is SolidColorBrush sb) {
+                            SunValleyLoader.Foreground = new SolidColorBrush(sb.Color);
+                        }
+                        SunValleyLoader.Visibility = Visibility.Visible;
+                    });
+                    return;
+                }
                 try
                 {
                     Dispatcher.Invoke(() =>

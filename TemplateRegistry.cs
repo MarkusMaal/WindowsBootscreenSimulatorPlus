@@ -48,6 +48,13 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Copyright", "Copyright © Microsoft Corporation 1985-1990. All Rights Reserved.");
             Templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows3, "Windows 3.1x");
+            newTemplate.SetValue("Graphic", Properties.Resources.win31, true);
+            newTemplate.SetValue("Background", Colors.Black);
+            newTemplate.SetValue("ThreePointOne", true);
+            newTemplate.HideValue("ThreePointOne");
+            Templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows9x, "Windows 95");
             newTemplate.SetValue("Graphic", Properties.Resources.Win95Boot, true);
             newTemplate.SetValue("Slit", Properties.Resources.slit95, true);
@@ -101,6 +108,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.HideValue("FlatLogo");
             newTemplate.SetValue("Logo gradient A", Color.FromRgb(0x14, 0x93, 0xDF));
             newTemplate.SetValue("Logo gradient B", Color.FromRgb(0x00, 0x77, 0xD3));
+            newTemplate.SetValue("Modern loading bar", true);
             Templates.Add(newTemplate);
         }
 
