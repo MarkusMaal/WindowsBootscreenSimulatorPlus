@@ -3,16 +3,21 @@ Simulate various bootscreens from different Windows versions! Uses WPF as the fr
 
 
 ## Current functionality
-* Windows 1.x/2.x, 95, NT, 98/ME, 2000, XP, Vista, 7 and 8.x/10 boot screen simulators
+* Windows 1.x/2.x, 3.x, 95, NT, 98/ME, 2000, XP, Server 2003, Vista, 7, 8.x/10 and 11 boot screen simulators
+* Ability to choose between various Windows XP boot screen variants (Post-SP2, Pre-SP2 Home Edition/Professional, Hidden/Setup)
+* Ability to change the images on these boot screens
 * Ability to stretch and fullscreen that bootscreen
 * Ability to hide/show cursor on the bootscreens
 * Ability to switch between server and professional bootscreens for Windows 2000
 * Ability to enable fade-in simulation for XP and Vista simulators
+* Ability to customize colors for certain boot screens
+* Ability to change frame delays for certain boot screens
 * Preset/template system
+* Import/export settings
 * About screen
 
 ## Note
-The project is currently in development and about 75% of the features are not implementated yet.
+The project is currently in development and about 67% of the features are not implementated yet.
 
 ## License
 This project uses MIT license, which allows you to use the project however you like. Please see full details under LICENSE.txt (it's only a few paragraphs :)).
