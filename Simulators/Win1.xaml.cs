@@ -86,7 +86,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             LogoTest.Source = BitmapSource.Create(outputWidth * 4, 36, 1.0, 1.0, PixelFormats.Indexed2, new BitmapPalette(colorPalette), pixels.ToArray(), outputWidth);
         }
 
-        private void Window_MouseRightButtonUp(object sender, MouseButtonEventArgs e) => WbssCommon.ResetWindow(this, new Size(640, 400));
+        private void Window_MouseRightButtonUp(object sender, MouseButtonEventArgs e) => WbssCommon.ResetWindow(this, new Size(659, 413));
         public void Window_KeyDown(object sender, KeyEventArgs e) => WbssCommon.CheckKey(this, e);
         private void Window_MouseDoubleClick(object sender, MouseButtonEventArgs e) => WbssCommon.MouseDoubleClick(this);
     }

@@ -88,7 +88,7 @@ namespace WindowsBootscreenSimulatorPlus
             BottomLoader.Children.Add(rect);
         }
 
-        private void Window_MouseRightButtonUp(object sender, MouseButtonEventArgs e) => WbssCommon.ResetWindow(this, new Size(640, 480));
+        private void Window_MouseRightButtonUp(object sender, MouseButtonEventArgs e) => WbssCommon.ResetWindow(this, new Size(673, 532));
         public void Window_KeyDown(object sender, KeyEventArgs e) => WbssCommon.CheckKey(this, e);
         private void Window_MouseDoubleClick(object sender, MouseButtonEventArgs e) => WbssCommon.MouseDoubleClick(this);
     }

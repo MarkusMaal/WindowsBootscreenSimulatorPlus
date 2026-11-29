@@ -190,4 +190,26 @@
     <value>..\Resources\win31.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     <comment>Windows 3.1 boot splash</comment>
   </data>
+  <data name="xp_silver_throbber" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\xp_silver_throbber.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="xp_olive_throbber" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\xp_olive_throbber.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Windows-2003-Server" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Windows-2003-Server.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <comment>Windows Server 2003 bootscreen</comment>
+  </data>
+  <data name="Windows-XP-Setup-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Windows-XP-Setup-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <comment>The "hidden" Windows XP boot screen</comment>
+  </data>
+  <data name="Windows-XP-SP1-Home-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Windows-XP-SP1-Home-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <comment>Home Edition Windows XP bootscreen</comment>
+  </data>
+  <data name="Windows-XP-SP1-Professional-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Windows-XP-SP1-Professional-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <comment>Professional Windows XP bootscreen</comment>
+  </data>
 </root>

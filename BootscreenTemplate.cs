@@ -42,13 +42,17 @@ namespace WindowsBootscreenSimulatorPlus
         private Dictionary<string, int[]> Progressors { get; set; } = [];
 
         [JsonInclude]
+        private Dictionary<string, TemplateChoice> Choices { get; set; } = [];
+
+        [JsonInclude]
         private Dictionary<string, bool> Bools { get; set; } = [];
 
         [JsonInclude]
         private Dictionary<string, Color> Colors { get; set; } = [];
 
         [JsonInclude]
-        private readonly List<string> HiddenValues = [];
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0044:Add readonly modifier", Justification = "Cannot be included due to JSON de-serialization process relying on the fact that this value is writable")]
+        private List<string> HiddenValues = [];
 
         [JsonIgnore]
         public string Name => GetStringValue("FriendlyName");
@@ -84,6 +88,7 @@ namespace WindowsBootscreenSimulatorPlus
         public void SetValue(string key, int[] value) => Progressors[key] = value;
         public void SetValue(string key, bool value) => Bools[key] = value;
         public void SetValue(string key, Color value) => Colors[key] = value;
+        public void SetValue(string key, TemplateChoice value) => Choices[key] = value;
 
         public string GetStringValue(string key) => Strings.TryGetValue(key, out var value) ? value : "";
         public byte[] GetDataValue(string key) => Data.TryGetValue(key, out var value) ? value : [];
@@ -92,6 +97,7 @@ namespace WindowsBootscreenSimulatorPlus
         public int[] GetProgressorValue(string key) => Progressors.TryGetValue(key, out var value) ? value : [];
         public bool GetBoolValue(string key) => Bools.TryGetValue(key, out var val) && val;
         public Color GetColorValue(string key) => Colors.TryGetValue(key, out var val) ? val : Color.FromArgb(255, 0, 0, 0);
+        public TemplateChoice? GetChoice(string key) => Choices.TryGetValue(key, out var val) ? val : null;
 
         public string[] GetAllStringKeys() => [.. Strings.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllDataKeys() => [.. Data.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
@@ -100,11 +106,29 @@ namespace WindowsBootscreenSimulatorPlus
         public string[] GetAllProgressorKeys() => [.. Progressors.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllBoolKeys() => [.. Bools.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllColorKeys() => [.. Colors.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
+        public string[] GetAllChoiceKeys() => [.. Choices.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
 
         public Simulator GetSimulatorType() => SimulatorType;
         public void SetSimulatorType(Simulator type) => SimulatorType = type;
 
         public void HideValue(string key) => HiddenValues.Add(key);
+
+        public struct TemplateChoice
+        {
+            [JsonInclude]
+            public int SelectedIndex { get; set; }
+
+            [JsonInclude]
+            public List<string> Values { get; set; }
+
+            [JsonIgnore]
+            public readonly string SelectedValue => Values[SelectedIndex];
+
+            public override readonly string ToString()
+            {
+                return $"[TemplateChoice, Values=[{string.Join(',', Values)}], SelectedIndex={SelectedIndex}]";
+            }
+        }
 
         /// <summary>
         /// Allows you to directly convert data value to BitmapImage
@@ -152,10 +176,32 @@ namespace WindowsBootscreenSimulatorPlus
                     w10.InitialDelay = GetIntValue("Delay");
                     break;
                 case Simulator.WindowsXPVista:
+                    var xpGraphic = GetImageValue("Graphic");
+                    var throbber = GetImageValue("Throbber");
+                    var variant = GetChoice("Variant");
+                    if (variant != null)
+                    {
+                        switch (variant?.SelectedValue)
+                        {
+                            case "Generic (SP2+)":
+                                break;
+                            case "Home Edition (RTM/SP1)":
+                                xpGraphic = GetImageValue("Graphic (Home Edition)");
+                                throbber = GetImageValue("Throbber (olive)");
+                                break;
+                            case "Professional (RTM/SP1)":
+                                xpGraphic = GetImageValue("Graphic (Professional)");
+                                break;
+                            case "Setup/Hidden":
+                                xpGraphic = GetImageValue("Graphic (Setup)");
+                                throbber = GetImageValue("Throbber (silver)");
+                                break;
+                        }
+                    }
                     w = new WinXP()
                     {
-                        Throbber = GetImageValue("Throbber"),
-                        Graphic = GetImageValue("Graphic"),
+                        Throbber = throbber,
+                        Graphic = xpGraphic,
                         FadeIn = GetBoolValue("Simulate fade-in"),
                         FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)"),
                         ThrobberFrameDelay = GetIntValue("Throbber frame delay (ms)"),
@@ -184,8 +230,8 @@ namespace WindowsBootscreenSimulatorPlus
                 case Simulator.Windows2000:
                     w = new Win2k();
                     if (w is not Win2k w2k) break;
-                    var (w2kgs, ms1) = GetImage("GraphicServer");
-                    var (w2kss, ms2) = GetImage("SlitServer");
+                    var (w2kgs, ms1) = GetImage("Graphic (server)");
+                    var (w2kss, ms2) = GetImage("Slit (server)");
                     var (w2kg, ms3) = GetImage("Graphic");
                     var (w2ks, ms4) = GetImage("Slit");
                     if (GetBoolValue("Server boot screen"))
@@ -193,7 +239,13 @@ namespace WindowsBootscreenSimulatorPlus
                         w2k.LogoImage.Source = w2kgs;
                         w2k.SlitA.Source = w2kss;
                         w2k.SlitB.Source = w2kss;
-                        w2k.progressColor = Color.FromArgb(0xFF, 0x30, 0x30, 0x98);
+                        w2k.progressColor = GetColorValue("Progress (Server)");
+                    } else
+                    {
+                        w2k.LogoImage.Source = w2kg;
+                        w2k.SlitA.Source = w2ks;
+                        w2k.SlitB.Source = w2ks;
+                        w2k.progressColor = GetColorValue("Progress (Professional)");
                     }
                     Random r = new();
                     for (int i = 0; i < 19; i++)

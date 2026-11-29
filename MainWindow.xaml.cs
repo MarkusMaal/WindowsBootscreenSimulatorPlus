@@ -76,6 +76,7 @@ namespace WindowsBootscreenSimulatorPlus
             Mw1.TemplateImages.Children.Clear();
             Mw1.TemplateColors.Children.Clear();
             Mw1.TemplateNumbers.Children.Clear();
+            Mw1.TemplateChoices.Children.Clear();
             if (Mw1.OsList.SelectedIndex < 0) return;
             var bsT = ((App)Application.Current).TemplateRegistry.Templates[Mw1.OsList.SelectedIndex];
             foreach (var b in bsT.GetAllBoolKeys())
@@ -95,6 +96,45 @@ namespace WindowsBootscreenSimulatorPlus
                 };
                 cb.Margin = new Thickness(0, 0, 10, 0);
                 Mw1.TemplateConfig.Children.Add(cb);
+            }
+            foreach (var c in bsT.GetAllChoiceKeys())
+            {
+                var items = bsT.GetChoice(c)?.Values ?? [];
+                var sp = new Grid()
+                {
+                    Margin = new Thickness(10)
+                };
+
+                sp.ColumnDefinitions.Add(new ColumnDefinition() { Width = GridLength.Auto });
+                sp.ColumnDefinitions.Add(new ColumnDefinition());
+
+                var l = new Label()
+                {
+                    Content = c,
+                    Margin = new Thickness(0,0,5,0)
+                };
+                l.SetValue(Grid.ColumnProperty, 0);
+                var cb = new ComboBox()
+                {
+                    ItemsSource = items,
+                    SelectedIndex = bsT.GetChoice(c)?.SelectedIndex ?? -1,
+                    HorizontalAlignment = HorizontalAlignment.Stretch
+                };
+
+                cb.SetValue(Grid.ColumnProperty, 1);
+
+                cb.SelectionChanged += (_, _) =>
+                {
+                    if (cb.SelectedIndex == -1) return;
+                    bsT.SetValue(c, new BootscreenTemplate.TemplateChoice()
+                    {
+                        SelectedIndex = cb.SelectedIndex,
+                        Values = items
+                    });
+                };
+                sp.Children.Add(l);
+                sp.Children.Add(cb);
+                Mw1.TemplateChoices.Children.Add(sp);
             }
             foreach (var b in bsT.GetAllIntKeys())
             {

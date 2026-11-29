@@ -81,13 +81,30 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows 2000");
             newTemplate.SetValue("Graphic", Properties.Resources.Windows_2000_Pro, true);
             newTemplate.SetValue("Slit", Properties.Resources.slit2k, true);
-            newTemplate.SetValue("GraphicServer", Properties.Resources.Windows_2000_Server, true);
-            newTemplate.SetValue("SlitServer", Properties.Resources.slit2kserver, true);
+            newTemplate.SetValue("Graphic (server)", Properties.Resources.Windows_2000_Server, true);
+            newTemplate.SetValue("Slit (server)", Properties.Resources.slit2kserver, true);
+            newTemplate.SetValue("Progress (Professional)", Color.FromArgb(0xFF, 0x00, 0x28, 0x9C));
+            newTemplate.SetValue("Progress (Server)", Color.FromArgb(0xFF, 0x30, 0x30, 0x98));
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows XP");
             newTemplate.SetValue("Graphic", Properties.Resources.Windows_XP_SP2_Boot, true);
+            newTemplate.SetValue("Graphic (Home Edition)", Properties.Resources.Windows_XP_SP1_Home_Boot, true);
+            newTemplate.SetValue("Graphic (Professional)", Properties.Resources.Windows_XP_SP1_Professional_Boot, true);
+            newTemplate.SetValue("Graphic (Setup)", Properties.Resources.Windows_XP_Setup_Boot, true);
             newTemplate.SetValue("Throbber", Properties.Resources.xp_blue_throbber, true);
+            newTemplate.SetValue("Throbber (olive)", Properties.Resources.xp_olive_throbber, true);
+            newTemplate.SetValue("Throbber (silver)", Properties.Resources.xp_silver_throbber, true);
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["Generic (SP2+)", "Home Edition (RTM/SP1)", "Professional (RTM/SP1)", "Setup/Hidden"]
+            });
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Server 2003");
+            newTemplate.SetValue("Graphic", Properties.Resources.Windows_2003_Server, true);
+            newTemplate.SetValue("Throbber", Properties.Resources.xp_silver_throbber, true);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Vista (logoless)");

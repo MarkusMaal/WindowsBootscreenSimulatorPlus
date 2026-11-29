@@ -232,6 +232,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Windows_2003_Server {
+            get {
+                object obj = ResourceManager.GetObject("Windows-2003-Server", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Windows_98_4_10_1998_Boot {
             get {
                 object obj = ResourceManager.GetObject("Windows-98-4.10.1998-Boot", resourceCulture);
@@ -245,6 +255,36 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         public static byte[] Windows_ME_4_90_3000_Boot {
             get {
                 object obj = ResourceManager.GetObject("Windows_ME_4_90_3000_Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Windows_XP_Setup_Boot {
+            get {
+                object obj = ResourceManager.GetObject("Windows-XP-Setup-Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Windows_XP_SP1_Home_Boot {
+            get {
+                object obj = ResourceManager.GetObject("Windows-XP-SP1-Home-Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Windows_XP_SP1_Professional_Boot {
+            get {
+                object obj = ResourceManager.GetObject("Windows-XP-SP1-Professional-Boot", resourceCulture);
                 return ((byte[])(obj));
             }
         }
@@ -275,6 +315,26 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         public static byte[] xp_blue_throbber {
             get {
                 object obj = ResourceManager.GetObject("xp_blue_throbber", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] xp_olive_throbber {
+            get {
+                object obj = ResourceManager.GetObject("xp_olive_throbber", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] xp_silver_throbber {
+            get {
+                object obj = ResourceManager.GetObject("xp_silver_throbber", resourceCulture);
                 return ((byte[])(obj));
             }
         }
