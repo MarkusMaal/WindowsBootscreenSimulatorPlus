@@ -55,10 +55,10 @@ namespace WindowsBootscreenSimulatorPlus
         private List<string> HiddenValues = [];
 
         [JsonIgnore]
-        public string Name => GetStringValue("FriendlyName");
+        public string Name { get => GetStringValue("FriendlyName"); set => SetValue("FriendlyName", value); }
 
         [JsonIgnore]
-        public string Type => SimulatorType.ToString();
+        public Simulator Type { get => SimulatorType; set => SimulatorType = value; }
 
         public BootscreenTemplate() {}
 
@@ -95,6 +95,26 @@ namespace WindowsBootscreenSimulatorPlus
         public byte[] GetImageValue(string key) => ImageData.TryGetValue(key, out var value) ? value : [];
         public int GetIntValue(string key) => Integers.TryGetValue(key, out var value) ? value : -1;
         public int[] GetProgressorValue(string key) => Progressors.TryGetValue(key, out var value) ? value : [];
+        public void DelProgressorValue(string key, int idx)
+        {
+            var newList = new List<int>();
+            Progressors.TryGetValue(key, out var prgList);
+            if (prgList == null) return;
+            var i = 0;
+            foreach (var prg in Progressors[key]) {
+                if (i++ == idx) continue;
+                newList.Add(prg);
+            }
+            Progressors[key] = [.. newList];
+        }
+        public void PushProgressorValue(string key, int value)
+        {
+            Progressors.TryGetValue(key, out var prgList);
+            if (prgList == null) return;
+            Progressors[key] = [.. prgList.Append(value)];
+        }
+
+        public void SetProgressorValue(string key, int idx, int value) => Progressors[key][idx] = value;
         public bool GetBoolValue(string key) => Bools.TryGetValue(key, out var val) && val;
         public Color GetColorValue(string key) => Colors.TryGetValue(key, out var val) ? val : Color.FromArgb(255, 0, 0, 0);
         public TemplateChoice? GetChoice(string key) => Choices.TryGetValue(key, out var val) ? val : null;
@@ -247,11 +267,7 @@ namespace WindowsBootscreenSimulatorPlus
                         w2k.SlitB.Source = w2ks;
                         w2k.progressColor = GetColorValue("Progress (Professional)");
                     }
-                    Random r = new();
-                    for (int i = 0; i < 19; i++)
-                    {
-                        w2k.increments[i] = r.Next(0, 5000);
-                    }
+                    w2k.increments = GetProgressorValue("Blocks progress");
                     w2k.Closing += (_, _) =>
                     {
                         ms1.Close();
@@ -332,6 +348,13 @@ namespace WindowsBootscreenSimulatorPlus
                     break;
                 case Simulator.Windows2000:
                     SetValue("Server boot screen", false);
+                    Random r = new();
+                    List<int> increments = [];
+                    for (int i = 0; i < 19; i++)
+                    {
+                        increments.Add(r.Next(0, 5000));
+                    }
+                    SetValue("Blocks progress", [.. increments]);
                     break;
                 case Simulator.WindowsXPVista:
                     SetValue("Simulate fade-in", true);

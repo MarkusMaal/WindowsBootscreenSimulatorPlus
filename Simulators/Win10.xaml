@@ -66,21 +66,21 @@
                                     <DoubleAnimationUsingKeyFrames
                                         Storyboard.TargetName="SunValleyLoaderAngle"
                                         Storyboard.TargetProperty="Angle"
-                                        Duration="0:0:4.9"
+                                        Duration="0:0:2.45"
                                         RepeatBehavior="Forever">
                                         <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"></LinearDoubleKeyFrame>
-                                        <LinearDoubleKeyFrame Value="360" KeyTime="0:0:2.5"></LinearDoubleKeyFrame>
-                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:2.5"></LinearDoubleKeyFrame>
-                                        <LinearDoubleKeyFrame Value="360" KeyTime="0:0:4.9"></LinearDoubleKeyFrame>
+                                        <LinearDoubleKeyFrame Value="360" KeyTime="0:0:1.25"></LinearDoubleKeyFrame>
+                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:1.25"></LinearDoubleKeyFrame>
+                                        <LinearDoubleKeyFrame Value="360" KeyTime="0:0:2.45"></LinearDoubleKeyFrame>
                                     </DoubleAnimationUsingKeyFrames>
                                     <DoubleAnimationUsingKeyFrames
                                         Storyboard.TargetName="SunValleyLoader"
                                         Storyboard.TargetProperty="Value"
-                                        Duration="0:0:4.9"
+                                        Duration="0:0:2.45"
                                         RepeatBehavior="Forever">
                                         <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"></LinearDoubleKeyFrame>
-                                        <EasingDoubleKeyFrame Value="50" KeyTime="0:0:2.5"></EasingDoubleKeyFrame>
-                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:4.9"></LinearDoubleKeyFrame>
+                                        <EasingDoubleKeyFrame Value="50" KeyTime="0:0:1.25"></EasingDoubleKeyFrame>
+                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:2.45"></LinearDoubleKeyFrame>
                                     </DoubleAnimationUsingKeyFrames>
                                 </Storyboard>
                             </BeginStoryboard>

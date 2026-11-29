@@ -273,5 +273,12 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.Templates);
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
+
+        private void TemplatesListView_CurrentCellChanged(object sender, EventArgs e)
+        {
+            ((App)Application.Current).TemplateRegistry.Templates.Clear();
+            ((App)Application.Current).TemplateRegistry.Templates.AddRange(Templates);
+            if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
+        }
     }
 }

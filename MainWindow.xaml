@@ -70,7 +70,10 @@
                     <TabItem Grid.Row="1" Header="Templates" Name="Settings">
                         <frg:TemplatesView x:Name="TmpView"></frg:TemplatesView>
                     </TabItem>
-                    <TabItem Grid.Row="1" Header="About" Name="About">
+                    <TabItem Grid.Row="1" Header="Progress bars" Name="Progressors">
+                        <frg:ProgressTuner x:Name="PrgView"></frg:ProgressTuner>
+                    </TabItem>
+                    <TabItem Grid.Row="1" Header="About" Name="About" >
                         <uc:About></uc:About>
                     </TabItem>
                 </TabControl>
