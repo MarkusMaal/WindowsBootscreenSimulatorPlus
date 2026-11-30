@@ -4,7 +4,7 @@ Simulate various bootscreens from different Windows versions! This program aims 
 ![Screenshot](Snap.png)
 
 ## Current functionality
-* Windows 1.x/2.x, 3.x, 95, NT, 98/ME, 2000, XP, Server 2003, Vista, 7, 8.x/10 and 11 boot screen simulators
+* Windows 1.x/2.x, 3.x, 95, NT, 98/ME, 2000, XP, Server 2003, Vista (logoless, logo animation, secret boot screen), 7, 8.x/10 and 11 boot screen simulators
 * Ability to choose between various Windows XP boot screen variants (Post-SP2, Pre-SP2 Home Edition/Professional, Hidden/Setup)
 * Ability to change the images on these boot screens
 * Ability to stretch and fullscreen that bootscreen
@@ -19,7 +19,7 @@ Simulate various bootscreens from different Windows versions! This program aims 
 * About screen
 
 ## Note
-The project is currently in development and about 65% of the features are not implementated yet.
+The project is currently in development and about 60% of the features are not implementated yet.
 
 ## License
 This project uses MIT license, which allows you to use the project however you like. Please see full details under LICENSE.txt (it's only a few paragraphs :)).
