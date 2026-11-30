@@ -13,6 +13,7 @@ namespace WindowsBootscreenSimulatorPlus
         public required byte[] Graphic { get; init; }
         public required int LoopFrame { get; init; }
         public required int FrameDelay { get; init; }
+        public required bool InitialDelay { get; init; }
         bool terminate = false;
         public Win7()
         {
@@ -32,7 +33,7 @@ namespace WindowsBootscreenSimulatorPlus
             CroppedBitmap?[] frames = new CroppedBitmap?[105];
             new Thread(() =>
             {
-                Thread.Sleep(5000);
+                if (InitialDelay) Thread.Sleep(5000);
                 if (!terminate)
                 {
                     Dispatcher.Invoke(() =>

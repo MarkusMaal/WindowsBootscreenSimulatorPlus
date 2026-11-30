@@ -112,8 +112,27 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Throbber", Properties.Resources.vista_golden_throbber, true);
             Templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsVistaOrb, "Windows Vista (logo)");
+            newTemplate.SetValue("Logo 1", Properties.Resources.vista_1, true);
+            newTemplate.SetValue("Logo 2", Properties.Resources.vista_2, true);
+            newTemplate.SetValue("Logo 3", Properties.Resources.vista_3, true);
+            newTemplate.SetValue("Logo 4", Properties.Resources.vista_4, true);
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsVistaNative, "Windows Vista (alternate)");
+            newTemplate.SetValue("Graphic", Properties.Resources.vistahiberpng, true);
+            newTemplate.SetValue("Foreground", Colors.LightGray);
+            newTemplate.SetValue("Startup text", "Starting Windows...");
+            Templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7, "Windows 7");
             newTemplate.SetValue("Graphic", Properties.Resources.activity_compressed, true);
+            newTemplate.SetValue("Startup text", "Starting Windows");
+            newTemplate.SetValue("Resuming text", "Resuming Windows");
+            newTemplate.SetValue("Copyright", "© Microsoft Corporation");
+            newTemplate.SetValue("Background", Colors.Black);
+            newTemplate.SetValue("Foreground", Colors.White);
+            newTemplate.SetValue("Secondary", Colors.DimGray);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.x/10");

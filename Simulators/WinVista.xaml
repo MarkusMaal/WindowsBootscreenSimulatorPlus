@@ -1,0 +1,22 @@
+﻿<Window x:Class="WindowsBootscreenSimulatorPlus.Simulators.WinVista"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Simulators" Background="Black"
+        mc:Ignorable="d" KeyDown="Window_KeyDown" MouseRightButtonUp="Window_MouseRightButtonUp" MouseDoubleClick="Window_MouseDoubleClick"
+        Title="Windows Vista bootscreen simulator" Height="768" Width="1024">
+
+    <Viewbox Stretch="Uniform" Name="VBox"
+     SnapsToDevicePixels="True"
+     UseLayoutRounding="True"
+     RenderOptions.EdgeMode="Unspecified"
+     RenderOptions.BitmapScalingMode="HighQuality">
+        <Grid Background="Black" Width="1024" Height="768">
+            <Image Name="Graphic" HorizontalAlignment="Left" VerticalAlignment="Top" Source="/Resources/vistahiberpng.png"></Image>
+            <TextBlock Name="BottomText" Foreground="LightGray" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                       FontFamily="Lucida Console" Text="Starting Windows..." FontSize="20"
+                       Margin="0,45"></TextBlock>
+        </Grid>
+    </Viewbox>
+</Window>

@@ -212,4 +212,22 @@
     <value>..\Resources\Windows-XP-SP1-Professional-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     <comment>Professional Windows XP bootscreen</comment>
   </data>
+  <data name="vista_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vista1.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="vista_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vista2.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="vista_3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vista3.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="vista_4" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vista4.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="vistahiberpng" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vistahiberpng.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="vistart" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vistart.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

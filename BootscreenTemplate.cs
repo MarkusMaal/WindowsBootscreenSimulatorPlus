@@ -6,6 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using WindowsBootscreenSimulatorPlus.Simulators;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -20,7 +21,9 @@ namespace WindowsBootscreenSimulatorPlus
             WindowsNT,
             WindowsXPVista,
             Windows1to2,
-            Windows3
+            Windows3,
+            WindowsVistaOrb,
+            WindowsVistaNative
         }
 
         [JsonInclude]
@@ -195,6 +198,17 @@ namespace WindowsBootscreenSimulatorPlus
                     w10.Win11Mode = GetBoolValue("FlatLogo");
                     w10.InitialDelay = GetIntValue("Delay");
                     break;
+                case Simulator.WindowsVistaOrb:
+                    w = new VistaOrb()
+                    {
+                        AutoClose = GetBoolValue("Autoclose"),
+                        PlaySound = GetBoolValue("Play startup sound"),
+                        Orb1Source = new MemoryStream(GetImageValue("Logo 1")),
+                        Orb2Source = new MemoryStream(GetImageValue("Logo 2")),
+                        Orb3Source = new MemoryStream(GetImageValue("Logo 3")),
+                        Orb4Source = new MemoryStream(GetImageValue("Logo 4")),
+                    };
+                    break;
                 case Simulator.WindowsXPVista:
                     var xpGraphic = GetImageValue("Graphic");
                     var throbber = GetImageValue("Throbber");
@@ -285,16 +299,39 @@ namespace WindowsBootscreenSimulatorPlus
                         Foreground = new SolidColorBrush(GetColorValue("Foreground"))
                     };
                     break;
+                case Simulator.WindowsVistaNative:
+                    w = new WinVista();
+                    var (wvg, msv) = GetImage("Graphic");
+                    if (w is WinVista wv)
+                    {
+                        wv.Graphic.Source = wvg;
+                        wv.BottomText.Text = GetStringValue("Startup text");
+                        wv.BottomText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
+                    }
+                    w.Closed += (_, _) =>
+                    {
+                        msv.Close();
+                    };
+                    break;
                 case Simulator.Windows7:
                     w = new Win7()
                     {
                         Graphic = GetImageValue("Graphic"),
                         LoopFrame = GetIntValue("Loop start frame"),
-                        FrameDelay = GetIntValue("Frame delay (ms)")
+                        FrameDelay = GetIntValue("Frame delay (ms)"),
+                        InitialDelay = !GetBoolValue("Resume from hibernation")
                     };
+                    if (w is Win7 w7)
+                    {
+                        w7.StartupText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text") : GetStringValue("Startup text");
+                        w7.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
+                        w7.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
+                        w7.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
+                        w7.CopyrightText.Text = GetStringValue("Copyright");
+                    }
                     break;
                 case Simulator.Windows1to2:
-                    w = new Simulators.Win1()
+                    w = new Win1()
                     {
                         LogoData = GetDataValue("Logo"),
                         OSName = GetStringValue("Operating system"),
@@ -307,7 +344,7 @@ namespace WindowsBootscreenSimulatorPlus
                     };
                     break;
                 case Simulator.Windows3:
-                    w = new Simulators.Win3()
+                    w = new Win3()
                     {
                         OS = GetStringValue("Operating system"),
                         Version = GetStringValue("Version"),
@@ -364,6 +401,7 @@ namespace WindowsBootscreenSimulatorPlus
                 case Simulator.Windows7:
                     SetValue("Loop start frame", 60);
                     SetValue("Frame delay (ms)", 80);
+                    SetValue("Resume from hibernation", false);
                     break;
                 case Simulator.Windows9x:
                     HideValue("Invert");
@@ -373,6 +411,10 @@ namespace WindowsBootscreenSimulatorPlus
                 case Simulator.Windows1to2:
                     SetValue("Stretch", true);
                     SetValue("Frame delay (ms)", 64);
+                    break;
+                case Simulator.WindowsVistaOrb:
+                    SetValue("Autoclose", true);
+                    SetValue("Play startup sound", true);
                     break;
             }
             HideValue("FriendlyName");
