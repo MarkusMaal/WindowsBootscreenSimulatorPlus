@@ -323,8 +323,11 @@ namespace WindowsBootscreenSimulatorPlus
                         wv.Graphic.Source = wvg;
                         wv.BottomText.Text = GetStringValue("Startup text");
                         wv.BottomText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
-                        wv.BottomText.FontFamily = new FontFamily(GetFontValue("Bottom text font")?.FontFamily);
-                        wv.BottomText.FontSize = GetFontValue("Bottom text font")?.FontSize ?? 0.0;
+                        if (GetFontValue("Bottom text font") != null)
+                        {
+                            wv.BottomText.FontFamily = new FontFamily(GetFontValue("Bottom text font")?.FontFamily);
+                            wv.BottomText.FontSize = GetFontValue("Bottom text font")?.FontSize ?? 0.0;
+                        }
                     }
                     w.Closed += (_, _) =>
                     {
@@ -346,10 +349,13 @@ namespace WindowsBootscreenSimulatorPlus
                         w7.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
                         w7.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
                         w7.CopyrightText.Text = GetStringValue("Copyright");
-                        w7.StartupText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
-                        w7.StartupText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
-                        w7.CopyrightText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
-                        w7.CopyrightText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
+                        if (GetFontValue("Center text font") != null && GetFontValue("Copyright text font") != null)
+                        {
+                            w7.StartupText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
+                            w7.StartupText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
+                            w7.CopyrightText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
+                            w7.CopyrightText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
+                        }
                     }
                     break;
                 case Simulator.Windows1to2:
@@ -381,12 +387,15 @@ namespace WindowsBootscreenSimulatorPlus
 
                     if (w is Win3 w3)
                     {
-                        w3.CenterText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
-                        w3.CenterText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
-                        w3.VersionText.FontFamily = new FontFamily(GetFontValue("Version text font")?.FontFamily);
-                        w3.VersionText.FontSize = GetFontValue("Version text font")?.FontSize ?? 0.0;
-                        w3.BottomText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
-                        w3.BottomText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
+                        if (!GetBoolValue("ThreePointOne") && GetFontValue("Center text font") != null && GetFontValue("Version text font") != null && GetFontValue("Copyright font") != null)
+                        {
+                            w3.CenterText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
+                            w3.CenterText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
+                            w3.VersionText.FontFamily = new FontFamily(GetFontValue("Version text font")?.FontFamily);
+                            w3.VersionText.FontSize = GetFontValue("Version text font")?.FontSize ?? 0.0;
+                            w3.BottomText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
+                            w3.BottomText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
+                        }
                     }
                     break;
             }

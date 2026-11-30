@@ -19,7 +19,7 @@ namespace WindowsBootscreenSimulatorPlus
         public required byte[] Throbber { get; init; }
         public required byte[] Graphic { get; init; }
         public required int FadeInFrameDelay { get; init; }
-        public required int ThrobberFrameDelay { get; init; }
+        public required int ThrobberFrameDelay { get; set; }
 
         public WinXP()
         {
@@ -32,6 +32,10 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void AnimateBar()
         {
+            if (ThrobberFrameDelay == -1)
+            {
+                ThrobberFrameDelay = 100;
+            }
             DispatcherTimer dispatcherTimer = new()
             {
                 Interval = TimeSpan.FromMilliseconds(ThrobberFrameDelay)

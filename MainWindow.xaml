@@ -14,35 +14,11 @@
         TextElement.Foreground="{DynamicResource MaterialDesignBody}" Icon="/Resources/logo.png"
         Title="Windows Bootscreen Simulator Plus" Height="450" Width="800"
         Style="{StaticResource MaterialDesignWindow}"
-        Closing="Window_Closing" Closed="Window_Closed"
+        Closed="Window_Closed"
         DataContext="{Binding RelativeSource={RelativeSource Self}}">
 
     <Grid>
         <materialDesign:DrawerHost IsLeftDrawerOpen="False">
-            <!--<materialDesign:DrawerHost.LeftDrawerContent>
-                <DockPanel MinWidth="212">
-                    <ToggleButton Style="{StaticResource MaterialDesignHamburgerToggleButton}" 
-                            DockPanel.Dock="Top" Name="ToggleArrow"
-                            HorizontalAlignment="Right" Margin="16"
-                            IsChecked="{Binding ElementName=MenuToggleButton, Path=IsChecked, Mode=TwoWay}" />
-                    <Menu>
-                        <Menu.Resources>
-                        </Menu.Resources>
-                        <Menu.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <VirtualizingStackPanel />
-                            </ItemsPanelTemplate>
-                        </Menu.ItemsPanel>
-                        <MenuItem Header="Simulator" Click="TabSwitch">
-                        </MenuItem>
-                        <MenuItem Header="Settings" Click="TabSwitch">
-                        </MenuItem>
-                        <MenuItem Header="About" Click="TabSwitch">
-                        </MenuItem>
-                    </Menu>
-                </DockPanel>
-            </materialDesign:DrawerHost.LeftDrawerContent>-->
-
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -56,8 +32,6 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition />
                         </Grid.ColumnDefinitions>
-                        <!--<ToggleButton Style="{StaticResource MaterialDesignHamburgerToggleButton}" IsChecked="False"
-                                Name="MenuToggleButton" Grid.Column="0"/>-->
                         <Grid Grid.Column="1">
                             <Label HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontSize="20" FontFamily="Segoe UI Semilight">Windows Bootscreen Simulator Plus</Label>
                         </Grid>

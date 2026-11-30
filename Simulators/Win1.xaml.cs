@@ -58,6 +58,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
             var outputWidth = 81;
             var pixels = new byte[outputWidth * 36];
+            if (LogoData.Length == 0) return;
             var scanLine1 = LogoData.Take(67 * 36 / 2).ToArray();
             var scanLine2 = LogoData.Skip(67 * 36 / 2).Take(67 * 36 / 2).ToArray();
 
@@ -77,7 +78,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                     }
                     else
                     {
-                        pixels[(y+1) * outputWidth - 67 + x - shift] = scanLine2[67 * (y / 2) + x];
+                        pixels[(y + 1) * outputWidth - 67 + x - shift] = scanLine2[67 * (y / 2) + x];
                     }
                 }
             }

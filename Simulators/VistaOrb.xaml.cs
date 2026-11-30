@@ -39,7 +39,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
-
+            if (Orb1Source.Length == 0 || Orb2Source.Length == 0 || Orb3Source.Length == 0 || Orb4Source.Length == 0) return;
             BitmapImage bmp = new();
 
             bmp.BeginInit();

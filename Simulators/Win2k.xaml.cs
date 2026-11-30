@@ -63,6 +63,7 @@ namespace WindowsBootscreenSimulatorPlus
 
             });
 
+            if (increments.Length < 1) return;
             dispatcherTimer.Interval = new TimeSpan(0, 0, 0, 0, increments[0]);
 
             dispatcherTimer.Start();

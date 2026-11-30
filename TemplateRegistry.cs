@@ -137,7 +137,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsVistaNative, "Windows Vista (alternate)");
             newTemplate.SetValue("Graphic", Properties.Resources.vistahiberpng, true);
             newTemplate.SetValue("Foreground", Colors.LightGray);
-            newTemplate.SetValue("Startup text", "Starting Windows...");
+            newTemplate.SetValue("Startup text", "Starting Windows Vista");
             newTemplate.SetValue("Bottom text font", new BootscreenTemplate.TemplateFont
             {
                 FontFamily = "Lucida Console",
@@ -161,7 +161,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Copyright font", new BootscreenTemplate.TemplateFont
             {
                 FontFamily = "Calibri",
-                FontSize = 15,
+                FontSize = 16,
             });
             Templates.Add(newTemplate);
 

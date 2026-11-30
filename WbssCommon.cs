@@ -38,7 +38,7 @@ namespace WindowsBootscreenSimulatorPlus
             w.Close();
         }
 
-        public static BitmapSource DrawCharacters(Color background, Color foreground, string[] lines, int width, int height)
+        public static BitmapSource? DrawCharacters(Color background, Color foreground, string[] lines, int width, int height)
         {
             letterCache.Clear();
             var pixels = new byte[width * height * 3];
@@ -94,7 +94,13 @@ namespace WindowsBootscreenSimulatorPlus
                 }
                 if (finished >= 1) break; // I have no idea why this works or why this value is never above a 1, so I'm not touching this
             }
-            return BitmapSource.Create(width, height, 1.0, 1.0, PixelFormats.Rgb24, null, pixels.ToArray(), width * 3);
+            try
+            {
+                return BitmapSource.Create(width, height, 1.0, 1.0, PixelFormats.Rgb24, null, pixels.ToArray(), width * 3);
+            } catch (ArgumentException)
+            {
+                return null;
+            }
         }
 
         public static bool[,]? GetLetter(char letter)

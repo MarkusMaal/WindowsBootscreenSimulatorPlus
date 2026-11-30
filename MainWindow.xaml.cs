@@ -18,12 +18,8 @@ namespace WindowsBootscreenSimulatorPlus
     /// </summary>
     public partial class MainWindow : Window
     {
-        private readonly string? cfgFile = System.IO.Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WBSSP", "Config.json");
-        private readonly string? cfgDir;
-
         public MainWindow()
         {
-            cfgDir = new FileInfo(cfgFile).Directory?.FullName;
             InitializeComponent();
         }
 
@@ -39,22 +35,6 @@ namespace WindowsBootscreenSimulatorPlus
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             var tr = ((App)Application.Current).TemplateRegistry;
-            /*if (cfgFile != null)
-            {
-                if (!Directory.Exists(cfgDir) && cfgDir != null)
-                {
-                    Directory.CreateDirectory(cfgDir);
-                }
-                if (!File.Exists(cfgFile))
-                {
-                    tr.InitDefaultTemplates();
-                    File.WriteAllText(cfgFile, tr.Serialize());
-                }
-                else
-                {
-                    tr.Deserialize(File.ReadAllText(cfgFile));
-                }
-            }*/
             if (FindName("TmpView") is TemplatesView tv)
             {
                 tv.Templates = new System.Collections.ObjectModel.ObservableCollection<BootscreenTemplate>(tr.Templates);
@@ -411,12 +391,6 @@ namespace WindowsBootscreenSimulatorPlus
                 sp.Children.Add(btn);
                 Mw1.TemplateImages.Children.Add(sp);
             }
-        }
-
-        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
-        {
-            if (cfgFile == null) return;
-            //File.WriteAllText(cfgFile, ((App)Application.Current).TemplateRegistry.Serialize());
         }
 
         public void Refresh()

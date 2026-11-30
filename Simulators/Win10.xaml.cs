@@ -27,6 +27,7 @@ namespace WindowsBootscreenSimulatorPlus
         }
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            if (LogoSize <= 0) return;
             ElevenLoader.Width = DoubleSize;
             ElevenLoader.Height = DoubleSize;
             TenLoader.Width = LogoSize;

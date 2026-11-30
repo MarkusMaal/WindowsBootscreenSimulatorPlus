@@ -38,10 +38,16 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        animationBitmap.BeginInit();
-                        animationBitmap.CacheOption = BitmapCacheOption.OnLoad;
-                        animationBitmap.StreamSource = ms;
-                        animationBitmap.EndInit();
+                        try
+                        {
+                            animationBitmap.BeginInit();
+                            animationBitmap.CacheOption = BitmapCacheOption.OnLoad;
+                            animationBitmap.StreamSource = ms;
+                            animationBitmap.EndInit();
+                        } catch (NotSupportedException)
+                        {
+                            return;
+                        }
                         for (int i = 0; i < 105; i++)
                         {
                             try
@@ -72,6 +78,8 @@ namespace WindowsBootscreenSimulatorPlus
                     Thread.Sleep(delay);
                     Dispatcher.Invoke(() =>
                     {
+                        if (i < 0) return;
+                        if (i >= frames.Length) return;
                         GlowFunAnimation.Source = frames[i];
                     });
                     i++;
