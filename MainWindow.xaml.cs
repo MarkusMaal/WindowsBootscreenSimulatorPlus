@@ -193,6 +193,8 @@ namespace WindowsBootscreenSimulatorPlus
                     {
                         sCB.Content = "Save color";
                     }
+                    cD.Background = this.Background;
+                    cD.Foreground = this.Foreground;
                     cD.Height *= 1.25;
 
                     if (cD.ShowDialog() == true)
@@ -234,6 +236,73 @@ namespace WindowsBootscreenSimulatorPlus
                 };
                 txt.SetValue(Grid.RowProperty, 1);
                 sp.Children.Add(txt);
+                Mw1.TemplateStrings.Children.Add(sp);
+            }
+
+            foreach (var key in bsT.GetAllFontKeys())
+            {
+                var sp = new Grid()
+                {
+                    Margin = new Thickness(10),
+                    HorizontalAlignment = HorizontalAlignment.Left,
+                };
+                sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
+                sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
+                var lbl = new Label
+                {
+                    Content = $"{key}: {bsT.GetFontValue(key)?.FontFamily}, {bsT.GetFontValue(key)?.FontSize}pt"
+                };
+                lbl.SetValue(Grid.RowProperty, 0);
+                sp.Children.Add(lbl);
+                var btn = new Button()
+                {
+                    Content = "Change",
+                    HorizontalAlignment = HorizontalAlignment.Left,
+                    HorizontalContentAlignment = HorizontalAlignment.Left,
+                    Margin = new Thickness(0,5,0,0)
+                };
+                btn.Click += (_, _) =>
+                {
+                    FontDialog fontDialog = new();
+                    var font = bsT.GetFontValue(key);
+                    fontDialog.SelectedFont = new Font()
+                    {
+                        FontFamily = new FontFamily(font?.FontFamily),
+                        FontSize = font?.FontSize ?? 0.0,
+                    };
+                    fontDialog.Language = System.Windows.Markup.XmlLanguage.Empty;
+                    fontDialog.Background = this.Background;
+                    fontDialog.Foreground = this.Foreground;
+                    if (fontDialog.Content is not Grid grd) return;
+                    if (grd.Children[0] is not Grid grd2) return;
+                    if (grd2.Children[0] is not FontPickerControl fpc) return;
+                    if (fpc.Content is not Grid grd3) return;
+                    if (grd3.Children[1] is not Grid grd4) return;
+                    if (grd4.Children[0] is not GroupBox gb) return;
+                    gb.Visibility = Visibility.Collapsed;
+                    if (grd4.Children[1] is not Grid grd5) return;
+                    if (grd5.Children[0] is not Grid grd6) return;
+                    if (grd6.Children[1] is not ComboBox cb) return;
+                    for (int i = 0; i < cb.Items.Count; i++)
+                    {
+                        if (cb.Items[i] is not ComboBoxItem cbi || (cbi.Tag.ToString() != "en")) continue;
+                        cb.SelectedIndex = i;
+                        break;
+                    }
+                    fontDialog.Tag = "en";
+                    fontDialog.Height *= 1.25;
+                    if (fontDialog.ShowDialog() == true)
+                    {
+                        bsT.SetValue(key, new BootscreenTemplate.TemplateFont()
+                        {
+                            FontFamily = fontDialog.SelectedFont.FontFamily.ToString(),
+                            FontSize = fontDialog.SelectedFont.FontSize,
+                        });
+                        lbl.Content = $"{key}: {bsT.GetFontValue(key)?.FontFamily}, {bsT.GetFontValue(key)?.FontSize}pt";
+                    }
+                };
+                btn.SetValue(Grid.RowProperty, 1);
+                sp.Children.Add(btn);
                 Mw1.TemplateStrings.Children.Add(sp);
             }
 

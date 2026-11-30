@@ -54,6 +54,9 @@ namespace WindowsBootscreenSimulatorPlus
         private Dictionary<string, Color> Colors { get; set; } = [];
 
         [JsonInclude]
+        private Dictionary<string, TemplateFont> Fonts { get; set; } = [];
+
+        [JsonInclude]
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0044:Add readonly modifier", Justification = "Cannot be included due to JSON de-serialization process relying on the fact that this value is writable")]
         private List<string> HiddenValues = [];
 
@@ -92,6 +95,7 @@ namespace WindowsBootscreenSimulatorPlus
         public void SetValue(string key, bool value) => Bools[key] = value;
         public void SetValue(string key, Color value) => Colors[key] = value;
         public void SetValue(string key, TemplateChoice value) => Choices[key] = value;
+        public void SetValue(string key, TemplateFont value) => Fonts[key] = value;
 
         public string GetStringValue(string key) => Strings.TryGetValue(key, out var value) ? value : "";
         public byte[] GetDataValue(string key) => Data.TryGetValue(key, out var value) ? value : [];
@@ -121,6 +125,7 @@ namespace WindowsBootscreenSimulatorPlus
         public bool GetBoolValue(string key) => Bools.TryGetValue(key, out var val) && val;
         public Color GetColorValue(string key) => Colors.TryGetValue(key, out var val) ? val : Color.FromArgb(255, 0, 0, 0);
         public TemplateChoice? GetChoice(string key) => Choices.TryGetValue(key, out var val) ? val : null;
+        public TemplateFont? GetFontValue(string key) => Fonts.TryGetValue(key, out var value) ? value : null;
 
         public string[] GetAllStringKeys() => [.. Strings.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllDataKeys() => [.. Data.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
@@ -130,6 +135,7 @@ namespace WindowsBootscreenSimulatorPlus
         public string[] GetAllBoolKeys() => [.. Bools.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllColorKeys() => [.. Colors.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllChoiceKeys() => [.. Choices.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
+        public string[] GetAllFontKeys() => [.. Fonts.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
 
         public Simulator GetSimulatorType() => SimulatorType;
         public void SetSimulatorType(Simulator type) => SimulatorType = type;
@@ -151,6 +157,15 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 return $"[TemplateChoice, Values=[{string.Join(',', Values)}], SelectedIndex={SelectedIndex}]";
             }
+        }
+
+        public struct TemplateFont
+        {
+            [JsonInclude]
+            public string FontFamily { get; set; }
+
+            [JsonInclude]
+            public double FontSize { get; set; }
         }
 
         /// <summary>
@@ -192,7 +207,8 @@ namespace WindowsBootscreenSimulatorPlus
                         LogoColor = GetColorValue("Logo"),
                         Background = new SolidColorBrush(GetColorValue("Background")),
                         Foreground = new SolidColorBrush(GetColorValue("Foreground")),
-                        ModernLoader = GetBoolValue("Modern loading bar")
+                        ModernLoader = GetBoolValue("Modern loading bar"),
+                        LogoSize = GetIntValue("Loading bar size")
                     };
                     if (w is not Win10 w10) break;
                     w10.Win11Mode = GetBoolValue("FlatLogo");
@@ -307,6 +323,8 @@ namespace WindowsBootscreenSimulatorPlus
                         wv.Graphic.Source = wvg;
                         wv.BottomText.Text = GetStringValue("Startup text");
                         wv.BottomText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
+                        wv.BottomText.FontFamily = new FontFamily(GetFontValue("Bottom text font")?.FontFamily);
+                        wv.BottomText.FontSize = GetFontValue("Bottom text font")?.FontSize ?? 0.0;
                     }
                     w.Closed += (_, _) =>
                     {
@@ -328,6 +346,10 @@ namespace WindowsBootscreenSimulatorPlus
                         w7.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
                         w7.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
                         w7.CopyrightText.Text = GetStringValue("Copyright");
+                        w7.StartupText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
+                        w7.StartupText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
+                        w7.CopyrightText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
+                        w7.CopyrightText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
                     }
                     break;
                 case Simulator.Windows1to2:
@@ -356,6 +378,16 @@ namespace WindowsBootscreenSimulatorPlus
                         Shading = GetColorValue("Shading"),
                         ThreePointOne = GetBoolValue("ThreePointOne")
                     };
+
+                    if (w is Win3 w3)
+                    {
+                        w3.CenterText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
+                        w3.CenterText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
+                        w3.VersionText.FontFamily = new FontFamily(GetFontValue("Version text font")?.FontFamily);
+                        w3.VersionText.FontSize = GetFontValue("Version text font")?.FontSize ?? 0.0;
+                        w3.BottomText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
+                        w3.BottomText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
+                    }
                     break;
             }
             w.WindowStyle = GetBoolValue("Fullscreen") ? WindowStyle.None : WindowStyle.SingleBorderWindow;
@@ -381,6 +413,7 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Delay", 4900);
                     SetValue("Foreground", Color.FromRgb(255, 255, 255));
                     SetValue("Background", Color.FromRgb(0, 0, 0));
+                    SetValue("Loading bar size", 15);
                     HideValue("Delay");
                     break;
                 case Simulator.Windows2000:

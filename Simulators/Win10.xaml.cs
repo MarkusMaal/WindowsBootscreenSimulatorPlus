@@ -19,12 +19,18 @@ namespace WindowsBootscreenSimulatorPlus
         internal Color Grad2 { get; init; }
         internal Color LogoColor { get; init; }
         internal bool ModernLoader { get; init; }
+        public required int LogoSize { get; init;}
+        private int DoubleSize => LogoSize * 2;
         public Win10()
         {
             InitializeComponent();
         }
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            ElevenLoader.Width = DoubleSize;
+            ElevenLoader.Height = DoubleSize;
+            TenLoader.Width = LogoSize;
+            TenLoader.Height = LogoSize;
             SquareLogo.Visibility = Win11Mode ? Visibility.Visible : Visibility.Collapsed;
             TiltLogo.Visibility = !Win11Mode ? Visibility.Visible : Visibility.Collapsed;
             if (!Win11Mode)

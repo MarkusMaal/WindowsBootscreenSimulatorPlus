@@ -46,6 +46,21 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Operating system", "Windows");
             newTemplate.SetValue("Version", "Version 3.0");
             newTemplate.SetValue("Copyright", "Copyright © Microsoft Corporation 1985-1990. All Rights Reserved.");
+            newTemplate.SetValue("Center text font", new BootscreenTemplate.TemplateFont
+            {
+                FontFamily = "Times New Roman",
+                FontSize = 48,
+            });
+            newTemplate.SetValue("Version text font", new BootscreenTemplate.TemplateFont
+            {
+                FontFamily = "Times New Roman",
+                FontSize = 18,
+            });
+            newTemplate.SetValue("Copyright font", new BootscreenTemplate.TemplateFont
+            {
+                FontFamily = "Times New Roman",
+                FontSize = 13,
+            });
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows3, "Windows 3.1x");
@@ -123,6 +138,11 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Graphic", Properties.Resources.vistahiberpng, true);
             newTemplate.SetValue("Foreground", Colors.LightGray);
             newTemplate.SetValue("Startup text", "Starting Windows...");
+            newTemplate.SetValue("Bottom text font", new BootscreenTemplate.TemplateFont
+            {
+                FontFamily = "Lucida Console",
+                FontSize = 20,
+            });
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7, "Windows 7");
@@ -133,6 +153,16 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Background", Colors.Black);
             newTemplate.SetValue("Foreground", Colors.White);
             newTemplate.SetValue("Secondary", Colors.DimGray);
+            newTemplate.SetValue("Center text font", new BootscreenTemplate.TemplateFont
+            {
+                FontFamily = "Calibri",
+                FontSize = 27,
+            });
+            newTemplate.SetValue("Copyright font", new BootscreenTemplate.TemplateFont
+            {
+                FontFamily = "Calibri",
+                FontSize = 15,
+            });
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.x/10");
