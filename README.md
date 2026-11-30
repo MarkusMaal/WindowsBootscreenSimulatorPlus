@@ -12,6 +12,7 @@ Simulate various bootscreens from different Windows versions! This program aims 
 * Ability to switch between server and professional bootscreens for Windows 2000
 * Ability to enable fade-in simulation for XP and Vista simulators
 * Ability to customize colors for certain boot screens
+* Ability to customize fonts for certain boot screens
 * Ability to change frame delays for certain boot screens
 * Ability to change the rate at which the progress bar on the Windows 2000 boot screen fills up
 * Preset/template system
@@ -19,7 +20,7 @@ Simulate various bootscreens from different Windows versions! This program aims 
 * About screen
 
 ## Note
-The project is currently in development and about 59% of the features are not implementated yet.
+The project is currently in development and about 58% of the features are not implementated yet.
 
 ## License
 This project uses MIT license, which allows you to use the project however you like. Please see full details under LICENSE.txt (it's only a few paragraphs :)).
