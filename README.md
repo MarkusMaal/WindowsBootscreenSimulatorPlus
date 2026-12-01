@@ -17,10 +17,12 @@ Simulate various bootscreens from different Windows versions! This program aims 
 * Ability to change the rate at which the progress bar on the Windows 2000 boot screen fills up
 * Preset/template system
 * Import/export settings
+* Switch between light and dark themes
+* Switch between bitmap scaling modes
 * About screen
 
 ## Note
-The project is currently in development and about 58% of the features are not implementated yet.
+The project is currently in development and about 56% of the features are not implementated yet.
 
 ## License
 This project uses MIT license, which allows you to use the project however you like. Please see full details under LICENSE.txt (it's only a few paragraphs :)).
