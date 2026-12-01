@@ -162,7 +162,7 @@ namespace WindowsBootscreenSimulatorPlus
             throbberC.Source = null;
         }
 
-        private void Window_MouseRightButtonUp(object sender, MouseButtonEventArgs e) => WbssCommon.ResetWindow(this, new Size(673, 532));
+        private void Window_MouseRightButtonUp(object sender, MouseButtonEventArgs e) => WbssCommon.ResetWindow(this, new Size(656, 519));
         public void Window_KeyDown(object sender, KeyEventArgs e) => WbssCommon.CheckKey(this, e);
         private void Window_MouseDoubleClick(object sender, MouseButtonEventArgs e) => WbssCommon.MouseDoubleClick(this);
     }

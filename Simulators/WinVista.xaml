@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Simulators" Background="Black"
         mc:Ignorable="d" KeyDown="Window_KeyDown" MouseRightButtonUp="Window_MouseRightButtonUp" MouseDoubleClick="Window_MouseDoubleClick"
-        Title="Windows Vista bootscreen simulator" Height="768" Width="1024">
+        Title="Windows Vista bootscreen simulator" Height="768" Width="1024" Loaded="Window_Loaded">
 
     <Viewbox Stretch="Uniform" Name="VBox"
      SnapsToDevicePixels="True"
@@ -13,9 +13,34 @@
      RenderOptions.EdgeMode="Unspecified"
      RenderOptions.BitmapScalingMode="HighQuality">
         <Grid Background="Black" Width="1024" Height="768">
-            <Image Name="Graphic" HorizontalAlignment="Left" VerticalAlignment="Top" Source="/Resources/vistahiberpng.png"></Image>
-            <TextBlock Name="BottomText" Foreground="LightGray" HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                       FontFamily="Lucida Console" Text="Starting Windows..." FontSize="20"
+            <Image Name="Graphic" Width="1024" Height="768" HorizontalAlignment="Center" VerticalAlignment="Center" d:Source="/Resources/vistahiberpng.png"></Image>
+            <Grid VerticalAlignment="Bottom" Margin="0,100" Width="160" Height="16">
+                <Image Name="Bar" Width="160" Height="15" d:Source="/Resources/vistahiberbar.png" VerticalAlignment="Center">
+                    <Image.Clip>
+                        <RectangleGeometry Rect="2,0,156,15" />
+                    </Image.Clip>
+                </Image>
+                <Image Name="Glow" Margin="0,0,0,1" Height="15" Width="160" VerticalAlignment="Stretch" d:Source="/Resources/vista_fullw_glowbar.png">
+                    <Image.RenderTransform>
+                        <TranslateTransform x:Name="LoaderPosition" X="0" />
+                    </Image.RenderTransform>
+                    <Image.Clip>
+                        <RectangleGeometry x:Name="LoaderClipping" Rect="20,0,160,15" />
+                    </Image.Clip>
+                </Image>
+                <Image Name="BarL" Width="160" Height="15" d:Source="/Resources/vistahiberbar.png" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <Image.Clip>
+                        <RectangleGeometry Rect="0,0,2,15" />
+                    </Image.Clip>
+                </Image>
+                <Image Name="BarR" Width="160" Height="15" d:Source="/Resources/vistahiberbar.png" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Image.Clip>
+                        <RectangleGeometry Rect="158,0,2,15" />
+                    </Image.Clip>
+                </Image>
+            </Grid>
+            <TextBlock Name="BottomText" Foreground="LightGray" HorizontalAlignment="Center" VerticalAlignment="Bottom" RenderOptions.EdgeMode="Aliased"
+                       FontFamily="Lucida Console" d:Text="Resuming Windows..." FontSize="20" d:Visibility="Visible" Visibility="Hidden"
                        Margin="0,45"></TextBlock>
         </Grid>
     </Viewbox>

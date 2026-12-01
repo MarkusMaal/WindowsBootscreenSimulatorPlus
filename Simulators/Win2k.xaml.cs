@@ -12,6 +12,7 @@ namespace WindowsBootscreenSimulatorPlus
     /// </summary>
     public partial class Win2k : Window
     {
+        public TimeSpan Duration { get; set; }
         public Color progressColor = Color.FromArgb(0xFF, 0x00, 0x28, 0x9C);
         public int[] increments = new int[19];
 
@@ -22,9 +23,10 @@ namespace WindowsBootscreenSimulatorPlus
             InitializeComponent();
         }
 
-        private void AnimateBar(int time)
+        private void AnimateBar()
         {
-            DoubleAnimation da = new(0, -640, new Duration(TimeSpan.FromSeconds(time)));
+            if (Duration < TimeSpan.FromSeconds(0)) Duration = TimeSpan.FromMilliseconds(5000);
+            DoubleAnimation da = new(-640, 0, new Duration(Duration));
 
             StackPanel[] images = [Slit];
             DoubleAnimation[] animations = [da];
@@ -44,7 +46,7 @@ namespace WindowsBootscreenSimulatorPlus
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             SetDots();
-            AnimateBar(5);
+            AnimateBar();
         }
 
         private void SetDots()

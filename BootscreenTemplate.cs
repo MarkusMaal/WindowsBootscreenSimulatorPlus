@@ -286,6 +286,7 @@ namespace WindowsBootscreenSimulatorPlus
                     var (w2kss, ms2) = GetImage("Slit (server)");
                     var (w2kg, ms3) = GetImage("Graphic");
                     var (w2ks, ms4) = GetImage("Slit");
+                    w2k.Duration = TimeSpan.FromMilliseconds(GetIntValue("Slit animation duration (ms)"));
                     if (GetBoolValue("Server boot screen"))
                     {
                         w2k.LogoImage.Source = w2kgs;
@@ -318,13 +319,29 @@ namespace WindowsBootscreenSimulatorPlus
                     };
                     break;
                 case Simulator.WindowsVistaNative:
-                    w = new WinVista();
+                    var selVar = GetChoice("Variant")?.SelectedValue;
+
                     var (wvg, msv) = GetImage("Graphic");
+                    var (gvr, ms6) = GetImage("Graphic (RTM)");
+                    var (hbg, ms7) = GetImage("Progress bar");
+                    var (hgg, ms8) = GetImage("Progress bar (glow)");
+                    w = new WinVista()
+                    {
+                        ShowBottomText = selVar == "RTM" || GetBoolValue("Resume from hibernation"),
+                        Hibernation = GetBoolValue("Resume from hibernation")
+                    };
                     if (w is WinVista wv)
                     {
-                        wv.Graphic.Source = wvg;
-                        wv.BottomText.Text = GetStringValue("Startup text");
+                        wv.Graphic.Source = selVar == "RTM" ? gvr : wvg;
+                        wv.BottomText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text") : GetStringValue("Startup text");
                         wv.BottomText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
+                        if (GetBoolValue("Resume from hibernation"))
+                        {
+                            wv.Bar.Source = hbg;
+                            wv.BarL.Source = hbg;
+                            wv.BarR.Source = hbg;
+                            wv.Glow.Source = hgg;
+                        }
                         if (GetFontValue("Bottom text font") != null)
                         {
                             wv.BottomText.FontFamily = new FontFamily(GetFontValue("Bottom text font")?.FontFamily);
@@ -334,6 +351,9 @@ namespace WindowsBootscreenSimulatorPlus
                     w.Closed += (_, _) =>
                     {
                         msv.Close();
+                        ms6.Close();
+                        ms7.Close();
+                        ms8.Close();
                     };
                     break;
                 case Simulator.Windows7:

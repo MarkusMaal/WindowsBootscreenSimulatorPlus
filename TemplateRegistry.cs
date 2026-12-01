@@ -101,6 +101,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Slit (server)", Properties.Resources.slit2kserver, true);
             newTemplate.SetValue("Progress (Professional)", Color.FromArgb(0xFF, 0x00, 0x28, 0x9C));
             newTemplate.SetValue("Progress (Server)", Color.FromArgb(0xFF, 0x30, 0x30, 0x98));
+            newTemplate.SetValue("Slit animation duration (ms)", 5000);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows XP");
@@ -135,10 +136,20 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Logo 4", Properties.Resources.vista_4, true);
             Templates.Add(newTemplate);
 
-            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsVistaNative, "Windows Vista (alternate)");
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsVistaNative, "Windows Vista (aurora)");
             newTemplate.SetValue("Graphic", Properties.Resources.vistahiberpng, true);
+            newTemplate.SetValue("Graphic (RTM)", Properties.Resources.vistartmaurora, true);
             newTemplate.SetValue("Foreground", Colors.LightGray);
             newTemplate.SetValue("Startup text", "Starting Windows Vista");
+            newTemplate.SetValue("Resuming text", "Resuming Windows...");
+            newTemplate.SetValue("Resume from hibernation", false);
+            newTemplate.SetValue("Progress bar", Properties.Resources.vistahiberbar, true);
+            newTemplate.SetValue("Progress bar (glow)", Properties.Resources.vista_fullw_glowbar, true);
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["RTM", "SP1/SP2"]
+            });
             newTemplate.SetValue("Bottom text font", new BootscreenTemplate.TemplateFont
             {
                 FontFamily = "Lucida Console",

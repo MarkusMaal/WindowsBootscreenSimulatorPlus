@@ -13,13 +13,15 @@
        UseLayoutRounding="True"
        RenderOptions.EdgeMode="Aliased"
        RenderOptions.BitmapScalingMode="NearestNeighbor">
-        <Grid Width="320" Height="100">
-            <Image Width="320" Height="18" Name="LogoTest"
-               Stretch="Fill"
-               HorizontalAlignment="Left" VerticalAlignment="Top"
-               Margin="0, 17, 0, 0"></Image>
-            <Image Name="CenterText" Width="72" Height="8" Margin="0,15,0,0" Stretch="Fill"></Image>
-            <Image Name="BottomText" Width="255" Height="8" Stretch="Fill" VerticalAlignment="Bottom"></Image>
-        </Grid>
+        <Viewbox Stretch="Fill" Width="320" Height="200" VerticalAlignment="Center">
+            <Grid Width="320" Height="100">
+                <Image Width="320" Height="18" Name="LogoTest"
+                   Stretch="Fill"
+                   HorizontalAlignment="Left" VerticalAlignment="Top"
+                   Margin="0, 17, 0, 0"></Image>
+                <Image Name="CenterText" Width="72" Height="8" Margin="0,15,0,0" Stretch="Fill"></Image>
+                <Image Name="BottomText" Width="255" Height="8" Stretch="Fill" VerticalAlignment="Bottom"></Image>
+            </Grid>
+        </Viewbox>
     </Viewbox>
 </Window>

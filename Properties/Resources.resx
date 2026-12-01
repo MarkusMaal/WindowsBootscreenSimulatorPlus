@@ -230,4 +230,16 @@
   <data name="vistart" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\vistart.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="vistahiberbar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vistahiberbar.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="vistahibershine" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vistahibershine.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="vistartmaurora" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vistartmaurora.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="vista_fullw_glowbar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vista_fullw_glowbar.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

@@ -212,9 +212,29 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] vista_fullw_glowbar {
+            get {
+                object obj = ResourceManager.GetObject("vista_fullw_glowbar", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] vista_golden_throbber {
             get {
                 object obj = ResourceManager.GetObject("vista_golden_throbber", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] vistahiberbar {
+            get {
+                object obj = ResourceManager.GetObject("vistahiberbar", resourceCulture);
                 return ((byte[])(obj));
             }
         }
@@ -230,11 +250,31 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] vistahibershine {
+            get {
+                object obj = ResourceManager.GetObject("vistahibershine", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
         /// </summary>
         public static System.IO.UnmanagedMemoryStream vistart {
             get {
                 return ResourceManager.GetStream("vistart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] vistartmaurora {
+            get {
+                object obj = ResourceManager.GetObject("vistartmaurora", resourceCulture);
+                return ((byte[])(obj));
             }
         }
         

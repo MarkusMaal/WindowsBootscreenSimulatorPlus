@@ -373,7 +373,7 @@ namespace WindowsBootscreenSimulatorPlus
                             bmp.BeginInit();
                             bmp.StreamSource = ms;
                             bmp.EndInit();
-                            if (bmp.PixelHeight > 800)
+                            if (bsT.Type == BootscreenTemplate.Simulator.Windows7)
                             {
                                 CroppedBitmap cbmp = new(bmp, new Int32Rect(0, bmp.PixelHeight - 200, Math.Min(bmp.PixelWidth, 200), bmp.PixelWidth));
                                 img.Source = cbmp;
