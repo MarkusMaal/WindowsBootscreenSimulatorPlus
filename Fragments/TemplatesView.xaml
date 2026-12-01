@@ -18,53 +18,59 @@
         </Grid.ColumnDefinitions>
         <DataGrid Name="TemplatesListView" Grid.Row="0" Margin="0, 10, 0, 0" ItemsSource="{Binding Templates}" BorderThickness="0"  KeyDown="TemplatesListView_KeyDown" CanUserAddRows="False" AutoGenerateColumns="True" CurrentCellChanged="TemplatesListView_CurrentCellChanged">
         </DataGrid>
+        <ScrollViewer Grid.Column="0" Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="120">
+            <WrapPanel Margin="0,10">
+                <Button Margin="5" Content="Remove" Click="Remove_Click">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                            <Setter Property="Button.IsEnabled" Value="True" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=TemplatesListView, Path=SelectedIndex}" Value="-1">
+                                    <Setter Property="Button.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button Name="ClearButton" Margin="5" Click="ClearButton_Click">Clear all</Button>
+                <Button Name="RestoreDefaultsButton" Click="RestoreDefaultsButton_Click" Margin="5">Restore defaults</Button>
+                <Button Name="ExportButton" Click="ExportButton_Click" Margin="5">Export</Button>
+                <Button Name="ImportButton" Margin="5" Click="ImportButton_Click">Import</Button>
+            </WrapPanel>
+        </ScrollViewer>
+        <ScrollViewer Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical" Margin="20">
+                <TextBlock Grid.Column="1" Grid.Row="0" FontSize="20" TextAlignment="Center">Add new</TextBlock>
+                <Grid Margin="0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Margin="0,0,10,0">Name</TextBlock>
+                    <TextBox Grid.Column="1" Name="NewPresetName" TextChanged="NewPresetName_TextChanged"></TextBox>
+                </Grid>
+                <Grid Margin="0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Margin="0,0,10,0">Base template</TextBlock>
+                    <ComboBox Grid.Column="1" Name="NewPresetComboBox" ItemsSource="{Binding BaseTemplates}" SelectionChanged="NewPresetComboBox_SelectionChanged"></ComboBox>
+                </Grid>
+                <Grid Margin="0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Margin="0,0,10,0">Simulator</TextBlock>
+                    <ComboBox IsEnabled="{Binding ElementName=ManualSimulatorCheckBox, Path=IsChecked}" Grid.Column="1" Name="NewPresetOsComboBox" ItemsSource="{Binding Systems}"></ComboBox>
+                </Grid>
+                <CheckBox Margin="0,10" Name="ManualSimulatorCheckBox">Specify simulator manually</CheckBox>
+                <Button Click="AddPresetButton_Click" Name="AddPresetButton" Margin="10,0" Content="Add" Width="100" HorizontalAlignment="Left" IsEnabled="False"/>
+            </StackPanel>
+        </ScrollViewer>
+
         <GridSplitter Grid.Column="1" Grid.RowSpan="2" HorizontalAlignment="Left" VerticalAlignment="Stretch" ShowsPreview="True" Width="5"></GridSplitter>
-        <WrapPanel Grid.Column="0" Grid.Row="1" Margin="0,10">
-            <Button Margin="5" Content="Remove" Click="Remove_Click">
-                <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
-                        <Setter Property="Button.IsEnabled" Value="True" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding ElementName=TemplatesListView, Path=SelectedIndex}" Value="-1">
-                                <Setter Property="Button.IsEnabled" Value="False" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
-            <Button Name="ClearButton" Margin="5" Click="ClearButton_Click">Clear all</Button>
-            <Button Name="RestoreDefaultsButton" Click="RestoreDefaultsButton_Click" Margin="5">Restore defaults</Button>
-            <Button Name="ExportButton" Click="ExportButton_Click" Margin="5">Export</Button>
-            <Button Name="ImportButton" Margin="5" Click="ImportButton_Click">Import</Button>
-        </WrapPanel>
-        <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Margin="20">
-            <TextBlock Grid.Column="1" Grid.Row="0" FontSize="20" TextAlignment="Center">Add new</TextBlock>
-            <Grid Margin="0,10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="100"></ColumnDefinition>
-                    <ColumnDefinition Width="*"></ColumnDefinition>
-                </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Margin="0,0,10,0">Name</TextBlock>
-                <TextBox Grid.Column="1" Name="NewPresetName" TextChanged="NewPresetName_TextChanged"></TextBox>
-            </Grid>
-            <Grid Margin="0,10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="100"></ColumnDefinition>
-                    <ColumnDefinition Width="*"></ColumnDefinition>
-                </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Margin="0,0,10,0">Base template</TextBlock>
-                <ComboBox Grid.Column="1" Name="NewPresetComboBox" ItemsSource="{Binding BaseTemplates}" SelectionChanged="NewPresetComboBox_SelectionChanged"></ComboBox>
-            </Grid>
-            <Grid Margin="0,10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="100"></ColumnDefinition>
-                    <ColumnDefinition Width="*"></ColumnDefinition>
-                </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Margin="0,0,10,0">Simulator</TextBlock>
-                <ComboBox IsEnabled="{Binding ElementName=ManualSimulatorCheckBox, Path=IsChecked}" Grid.Column="1" Name="NewPresetOsComboBox" ItemsSource="{Binding Systems}"></ComboBox>
-            </Grid>
-            <CheckBox Margin="0,10" Name="ManualSimulatorCheckBox">Specify simulator manually</CheckBox>
-            <Button Click="AddPresetButton_Click" Name="AddPresetButton" Margin="10,0" Content="Add" Width="100" HorizontalAlignment="Left" IsEnabled="False"/>
-        </StackPanel>
+        <GridSplitter Grid.Column="0" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Top" ShowsPreview="True" Height="5"></GridSplitter>
     </Grid>
 </UserControl>

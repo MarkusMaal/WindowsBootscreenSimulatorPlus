@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using System.Windows;
 using System.Windows.Media;
 
 namespace WindowsBootscreenSimulatorPlus
@@ -180,7 +181,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         public string[] GetTemplates() => [.. Templates.Select(p => p.GetStringValue("FriendlyName"))];
 
-        public void Simulate(int idx) => Templates[idx].Show();
+        public void Simulate(int idx, Window parent) => Templates[idx].Show(parent);
 
         public string Serialize(bool indent) => JsonSerializer.Serialize(Templates, new JsonSerializerOptions() { WriteIndented = indent });
 

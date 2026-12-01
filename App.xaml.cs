@@ -1,4 +1,5 @@
-﻿using System.Data;
+﻿using MaterialDesignThemes.Wpf;
+using System.Data;
 using System.Windows;
 
 namespace WindowsBootscreenSimulatorPlus
@@ -9,6 +10,8 @@ namespace WindowsBootscreenSimulatorPlus
     public partial class App : Application
     {
         public TemplateRegistry TemplateRegistry = new();
+        public UserPreferences UserPreferences = new();
+        public static Theme DefaultTheme { get; } = new PaletteHelper().GetTheme();
         /// <summary>
         /// Terminates the app if every window is closed (i.e. kills orphaned threads).
         /// This ensures the application doesn't stay running in the background.

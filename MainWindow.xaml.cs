@@ -35,18 +35,32 @@ namespace WindowsBootscreenSimulatorPlus
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             var tr = ((App)Application.Current).TemplateRegistry;
+            var up = ((App)Application.Current).UserPreferences;
             if (FindName("TmpView") is TemplatesView tv)
             {
                 tv.Templates = new System.Collections.ObjectModel.ObservableCollection<BootscreenTemplate>(tr.Templates);
             }
             tr.InitDefaultTemplates();
+            up.Load();
             Refresh();
+            PaletteHelper paletteHelper = new();
+            var theme = paletteHelper.GetTheme();
+            switch (up.SelectedTheme)
+            {
+                case UserPreferences.Theme.Dark:
+                    theme.SetDarkTheme();
+                    break;
+                case UserPreferences.Theme.Light:
+                    theme.SetLightTheme();
+                    break;
+            }
+            paletteHelper.SetTheme(theme);
         }
 
         public void Button_Click(object sender, RoutedEventArgs e)
         {
             if (Mw1.OsList.SelectedIndex == -1) return;
-            ((App)Application.Current).TemplateRegistry.Simulate(Mw1.OsList.SelectedIndex);
+            ((App)Application.Current).TemplateRegistry.Simulate(Mw1.OsList.SelectedIndex, this);
         }
 
         public void OsSwitch()
@@ -404,6 +418,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Window_Closed(object sender, EventArgs e)
         {
+            ((App)Application.Current).UserPreferences.Save();
             App.CheckWindows();
         }
     }

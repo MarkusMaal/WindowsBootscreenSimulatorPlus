@@ -1,0 +1,68 @@
+﻿using System.Windows;
+using System.Windows.Controls;
+
+namespace WindowsBootscreenSimulatorPlus.Fragments
+{
+    /// <summary>
+    /// Interaction logic for Settings.xaml
+    /// </summary>
+    public partial class Settings : UserControl
+    {
+        public Settings()
+        {
+            InitializeComponent();
+        }
+
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            var up = ((App)Application.Current).UserPreferences;
+            RootStackPanel.Children.Clear();
+            var bwp = new WrapPanel()
+            {
+            };
+            foreach (var key in up.Bools.Keys)
+            {
+                var cb = new CheckBox()
+                {
+                    IsChecked = up.Bools[key],
+                    Content = key
+                };
+                cb.Checked += (_, _) => up.Bools[key] = cb.IsChecked ?? false;
+                cb.Unchecked += (_, _) => up.Bools[key] = cb.IsChecked ?? false;
+                bwp.Children.Add(cb);
+            }
+            RootStackPanel.Children.Add(bwp);
+            foreach (var key in up.Enums.Keys)
+            {
+                var humanNames = UserPreferences.HumanizeEnumValues(up.Enums[key].GetType());
+                RootStackPanel.Children.Add(new Label()
+                {
+                    Content = key,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    Foreground = Foreground
+                });
+                var i = 0;
+                var wrapPanel = new WrapPanel();
+                foreach (var enumVal in UserPreferences.GetEnumValues(up.Enums[key].GetType()))
+                {
+                    var rb = new RadioButton()
+                    {
+                        IsChecked = Convert.ToInt32(up.Enums[key]) == i,
+                        Content = humanNames[i]
+                    };
+                    var t = up.Enums[key].GetType();
+                    var localI = i;
+                    rb.Checked += (_, _) =>
+                    {
+                        up.SetEnumValue(key, localI);
+                        UserControl_Loaded(sender, e);
+                    };
+                    wrapPanel.Children.Add(rb);
+                    
+                    i++;
+                }
+                RootStackPanel.Children.Add(wrapPanel);
+            }
+        }
+    }
+}

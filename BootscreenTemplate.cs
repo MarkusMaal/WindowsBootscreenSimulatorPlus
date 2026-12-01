@@ -6,6 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using TaskDialogInterop;
 using WindowsBootscreenSimulatorPlus.Simulators;
 
 namespace WindowsBootscreenSimulatorPlus
@@ -193,9 +194,10 @@ namespace WindowsBootscreenSimulatorPlus
         /// <summary>
         /// Runs the simulator
         /// </summary>
-        public void Show()
+        public void Show(Window parent)
         {
-            var formCursor = GetBoolValue("Show cursor") ? Cursors.Arrow : Cursors.None;
+            var up = ((App)Application.Current).UserPreferences;
+            var formCursor = up.Bools["Show cursor"] ? Cursors.Arrow : Cursors.None;
             Window w = new();
             switch (SimulatorType)
             {
@@ -398,11 +400,37 @@ namespace WindowsBootscreenSimulatorPlus
                         }
                     }
                     break;
+                default:
+                    TaskDialogOptions config = new()
+                    {
+                        Owner = Window.GetWindow(parent),
+                        MainInstruction = "Simulator error",
+                        Content = "This simulator has not been implemented in this version of Windows Bootscreen Simulator Plus",
+                        CustomButtons = ["OK"],
+                        MainIcon = TaskDialogIcon.Error,
+                        Title = "Windows Bootscreen Simulator Plus"
+                    };
+                    TaskDialog.Show(config);
+                    return;
             }
-            w.WindowStyle = GetBoolValue("Fullscreen") ? WindowStyle.None : WindowStyle.SingleBorderWindow;
-            w.WindowState = GetBoolValue("Fullscreen") ? WindowState.Maximized : WindowState.Normal;
-            if (w.FindName("VBox") is Viewbox vb)  
-                vb.Stretch = GetBoolValue("Stretch") ? Stretch.Fill : Stretch.Uniform;
+            w.WindowStyle = up.Bools["Fullscreen"] ? WindowStyle.None : WindowStyle.SingleBorderWindow;
+            w.WindowState = up.Bools["Fullscreen"] ? WindowState.Maximized : WindowState.Normal;
+            if (w.FindName("VBox") is Viewbox vb)
+            {
+                vb.Stretch = up.Bools["Stretch"] ? Stretch.Fill : Stretch.Uniform;
+
+                if (up.Enums["Scale filtering"] is UserPreferences.ScaleFilter sf)
+                {
+                    if (sf == UserPreferences.ScaleFilter.NearestNeighbor)
+                    {
+                        RenderOptions.SetBitmapScalingMode(vb, BitmapScalingMode.NearestNeighbor);
+                    }
+                    else if (sf == UserPreferences.ScaleFilter.HighQuality)
+                    {
+                        RenderOptions.SetBitmapScalingMode(vb, BitmapScalingMode.HighQuality);
+                    }
+                }
+            }
             w.Cursor = formCursor;
             w.Closed += (_, _) => App.CheckWindows();
             w.Show();
@@ -413,9 +441,6 @@ namespace WindowsBootscreenSimulatorPlus
         /// </summary>
         private void InitializeSimulator()
         {
-            SetValue("Stretch", false);
-            SetValue("Fullscreen", false);
-            SetValue("Show cursor", true);
             switch (SimulatorType)
             {
                 case Simulator.WindowsMetro:
@@ -451,7 +476,6 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Frame delay (ms)", 100);
                     break;
                 case Simulator.Windows1to2:
-                    SetValue("Stretch", true);
                     SetValue("Frame delay (ms)", 64);
                     break;
                 case Simulator.WindowsVistaOrb:

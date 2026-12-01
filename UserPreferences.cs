@@ -1,0 +1,147 @@
+﻿using MaterialDesignThemes.Wpf;
+using Microsoft.Win32;
+using System.Diagnostics;
+using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
+
+namespace WindowsBootscreenSimulatorPlus
+{
+    public partial class UserPreferences
+    {
+        [JsonInclude]
+        public Dictionary<string, bool> Bools = [];
+        [JsonIgnore]
+        public Dictionary<string, Enum> Enums = [];
+
+        [JsonInclude]
+        public Theme SelectedTheme
+        {
+            get => (Theme)Enums["Theme preference"];
+            set => Enums["Theme preference"] = value;
+        }
+
+        [JsonInclude]
+        public ScaleFilter SelectedScaleMode
+        {
+            get => (ScaleFilter)Enums["Scale filtering"];
+            set => Enums["Scale filtering"] = value;
+        }
+
+        public enum Theme
+        {
+            Dark,
+            Light
+        };
+
+        public enum ScaleFilter
+        {
+            Auto,
+            NearestNeighbor,
+            HighQuality
+        };
+
+        public UserPreferences()
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+            var value = key?.GetValue("AppsUseLightTheme") is int i && i > 0;
+            Bools.Add("Stretch", true);
+            Bools.Add("Fullscreen", false);
+            Bools.Add("Show cursor", true);
+            Enums.Add("Theme preference", value ? Theme.Light : Theme.Dark);
+            Enums.Add("Scale filtering", ScaleFilter.Auto);
+        }
+
+        public void SetEnumValue(string key, int value)
+        {
+            var c = Enums[key];
+            if (c is Theme)
+            {
+                c = (Theme)value;
+
+                PaletteHelper paletteHelper = new();
+                var theme = paletteHelper.GetTheme();
+                switch ((Theme)value)
+                {
+                    case Theme.Dark:
+                        theme.SetDarkTheme();
+                        break;
+                    case Theme.Light:
+                        theme.SetLightTheme();
+                        break;
+                }
+                paletteHelper.SetTheme(theme);
+            }
+            if (c is ScaleFilter) c = (ScaleFilter)value;
+            Enums[key] = c;
+        }
+
+        public static string[] GetEnumValues(Type en)
+        {
+            var values = new List<string>();
+            foreach (var v in Enum.GetValues(en))
+            {
+                if (v == null) continue;
+                values.Add(v.ToString()!);
+            }
+            return [.. values];
+        }
+
+        public static string[] HumanizeEnumValues(Type en) => [.. (GetEnumValues(en).Select(p => Letters().Replace(p, m => $"{m.Value[0]} {char.ToLower(m.Value[1])}")))];
+
+        [GeneratedRegex("[a-z][A-Z]")]
+        private static partial Regex Letters();
+
+
+        public void Load()
+        {
+            var settingsFile = new FileInfo(Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WBSSP", "Preferences.json"));
+            if (!Directory.Exists(settingsFile.Directory!.FullName))
+            {
+                Directory.CreateDirectory(settingsFile.Directory!.FullName);
+            }
+            if (!File.Exists(settingsFile.FullName)) return;
+            try
+            {
+                using var tr = File.OpenText(settingsFile.FullName);
+                Deserialize(tr.ReadToEnd());
+                tr.Close();
+            }
+            catch (UnauthorizedAccessException)
+            {
+                Debug.WriteLine("Cannot open preferences file for reading! Default settings will be used.");
+            }
+        }
+
+        public void Save()
+        {
+            var saveData = Serialize();
+            var settingsFile = new FileInfo(Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WBSSP", "Preferences.json"));
+            if (!Directory.Exists(settingsFile.Directory!.FullName))
+            {
+                Directory.CreateDirectory(settingsFile.Directory!.FullName);
+            }
+            try
+            { 
+                using var tw = File.CreateText(settingsFile.FullName);
+                tw.Write(saveData);
+                tw.Close();
+            }
+            catch (UnauthorizedAccessException)
+            {
+                Debug.WriteLine("Cannot open preferences file for writing! Changes to any preference have not been saved.");
+            }
+        }
+
+        private string Serialize() => JsonSerializer.Serialize(this, JsonSerializerOptions.Default);
+
+        private void Deserialize(string jsonData)
+        {
+            UserPreferences? data = JsonSerializer.Deserialize<UserPreferences>(jsonData) ?? null;
+            if (data == null) return;
+            Bools = data.Bools;
+            Enums = data.Enums;
+        }
+    }
+}

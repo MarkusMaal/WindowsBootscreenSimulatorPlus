@@ -47,8 +47,15 @@
                     <TabItem Grid.Row="1" Header="Progress bars" Name="Progressors">
                         <frg:ProgressTuner x:Name="PrgView"></frg:ProgressTuner>
                     </TabItem>
+                    <TabItem Grid.Row="1" Header="Preferences" Name="Preferences">
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <frg:Settings x:Name="PrefView"></frg:Settings>
+                        </ScrollViewer>
+                    </TabItem>
                     <TabItem Grid.Row="1" Header="About" Name="About" >
-                        <uc:About></uc:About>
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <uc:About></uc:About>
+                        </ScrollViewer>
                     </TabItem>
                 </TabControl>
             </Grid>
