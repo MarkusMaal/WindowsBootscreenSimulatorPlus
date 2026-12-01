@@ -22,7 +22,7 @@ Simulate various bootscreens from different Windows versions! This program aims 
 * About screen
 
 ## Note
-The project is currently in development and about 56% of the features are not implementated yet.
+The project is currently in development and about 52% of the features are not implementated yet.
 
 ## License
 This project uses MIT license, which allows you to use the project however you like. Please see full details under LICENSE.txt (it's only a few paragraphs :)).
