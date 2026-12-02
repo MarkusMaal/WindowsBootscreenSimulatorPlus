@@ -40,7 +40,6 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 tv.Templates = new System.Collections.ObjectModel.ObservableCollection<BootscreenTemplate>(tr.Templates);
             }
-            tr.InitDefaultTemplates();
             up.Load();
             Refresh();
             PaletteHelper paletteHelper = new();

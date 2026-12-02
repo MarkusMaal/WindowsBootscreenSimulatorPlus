@@ -1,6 +1,12 @@
 ﻿using MaterialDesignThemes.Wpf;
 using System.Data;
+using System.IO;
+using System.IO.Compression;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
 using System.Windows;
+using TaskDialogInterop;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -12,6 +18,17 @@ namespace WindowsBootscreenSimulatorPlus
         public TemplateRegistry TemplateRegistry = new();
         public UserPreferences UserPreferences = new();
         public static Theme DefaultTheme { get; } = new PaletteHelper().GetTheme();
+        public static bool ShowMain { get; set; }
+        private enum ArgTypes
+        {
+            FileName,
+            TemplateIndex,
+            BoolStretch,
+            BoolFullscreen,
+            BoolCursor,
+            ScaleFilter,
+            Timeout
+        }
         /// <summary>
         /// Terminates the app if every window is closed (i.e. kills orphaned threads).
         /// This ensures the application doesn't stay running in the background.
@@ -20,6 +37,209 @@ namespace WindowsBootscreenSimulatorPlus
         {
             if (Current.Windows.Cast<Window>().Where(win => win.IsLoaded).ToArray().Length == 0)
                 Environment.Exit(0);
+        }
+
+        private void Application_Startup(object sender, StartupEventArgs e)
+        {
+            var context = ArgTypes.FileName;
+            var simIdx = -1;
+            var autoClose = -1;
+            ShowMain = true;
+            foreach (var arg in e.Args)
+            {
+                switch (arg)
+                {
+                    case "/?":
+
+                        TaskDialogOptions fileErr = new()
+                        {
+                            Owner = MainWindow,
+                            MainInstruction = "Command line arguments",
+                            Content = """
+                            /? - Show command line arguments
+                            /f [filename] - Template file to load (/f is optional if other arguments are omitted)
+                            /s [index] - Simulate bootscreen at the specified index
+                            /bs - Stretch boot screen (only used if running with /s flag)
+                            /bf - Enable full screen mode (only used if running with /s flag)
+                            /bh - Hide cursor (only used if running with /s flag)
+                            /filter - Specify scale filtering mode (requires /s flag, valid values include: NearestNeighbor, HighQuality)
+                            /t [milliseconds] - Close the simulator after specified amount of time (required /s flag)
+                            """,
+                            CommonButtons = TaskDialogCommonButtons.OK,
+                            MainIcon = TaskDialogIcon.Information
+                        };
+                        TaskDialog.Show(fileErr);
+                        break;
+                    case "/f":
+                        context = ArgTypes.FileName;
+                        break;
+                    case "/t":
+                        context = ArgTypes.Timeout;
+                        break;
+                    case "/s":
+                        context = ArgTypes.TemplateIndex;
+                        ShowMain = false;
+                        break;
+                    case "/bs":
+                        UserPreferences.Bools["Stretch"] = true;
+                        break;
+                    case "/bf":
+                        UserPreferences.Bools["Fullscreen"] = true;
+                        break;
+                    case "/bh":
+                        UserPreferences.Bools["Show cursor"] = false;
+                        break;
+                    case "/filter":
+                        context = ArgTypes.ScaleFilter;
+                        break;
+                    default:
+                        switch (context)
+                        {
+                            case ArgTypes.FileName:
+                                ImportTemplates(arg);
+                                break;
+                            case ArgTypes.TemplateIndex:
+                                if (int.TryParse(arg, out var value) && value >= 0 && value < TemplateRegistry.Templates.Count) {
+                                    simIdx = value;
+                                    break;
+                                }
+                                ShowError("Simulator value was not in the valid range");
+                                break;
+                            case ArgTypes.ScaleFilter:
+                                UserPreferences.Enums["Scale filtering"] = arg == "NearestNeighbor" ? UserPreferences.ScaleFilter.NearestNeighbor : arg == "HighQuality" ? UserPreferences.ScaleFilter.HighQuality : UserPreferences.ScaleFilter.Auto;
+                                break;
+                            case ArgTypes.Timeout:
+                                if (int.TryParse(arg, out var v2) && v2 > 0)
+                                {
+                                    autoClose = v2;
+                                    break;
+                                }
+                                ShowError("Timeout value was not in the valid range");
+                                break;
+                        }
+                        break;
+                }
+            }
+            if (simIdx > -1)
+            {
+                MainWindow = TemplateRegistry.Templates[simIdx].CreateWindow(null);
+                MainWindow.Show();
+                if (autoClose > 0)
+                {
+                    new Thread(() =>
+                    {
+                        Thread.Sleep(autoClose);
+                        Dispatcher.Invoke(() =>
+                        {
+                            MainWindow.Close();
+                        });
+                    }).Start();
+                }
+            } else
+            {
+                MainWindow = new MainWindow();
+                MainWindow.Show();
+            }
+        }
+
+        private void ShowError(string message)
+        {
+            TaskDialogOptions fileErr = new()
+            {
+                Owner = MainWindow,
+                MainInstruction = "Error",
+                Content = message,
+                CommonButtons = TaskDialogCommonButtons.OK,
+                MainIcon = TaskDialogIcon.Error
+            };
+            TaskDialog.Show(fileErr);
+        }
+
+        public void ImportTemplates(string arg)
+        {
+
+            if (!File.Exists(arg))
+            {
+                ShowError("The file specified does not exist");
+                return;
+            }
+            var content = "";
+            if (new FileInfo(arg).Extension.Equals(".json", StringComparison.InvariantCultureIgnoreCase))
+            {
+                var fileHandle = File.OpenText(arg);
+                content = fileHandle.ReadToEnd();
+                fileHandle.Close();
+            }
+            else
+            {
+                uint jsonLength = 0;
+                short minorVer = 0;
+                short majorVer = 0;
+                using FileStream ofs = File.OpenRead(arg);
+                var buffer = new byte[4];
+                ofs.Position = 0x14;
+                ofs.ReadExactly(buffer);
+                majorVer = BitConverter.ToInt16(buffer.Take(2).ToArray());
+                minorVer = BitConverter.ToInt16(buffer.Skip(2).Take(2).ToArray());
+                ofs.Position += 4;
+                ofs.ReadExactly(buffer);
+                jsonLength = BitConverter.ToUInt32(buffer);
+                ofs.Position = 0x28;
+                var offlineSum = new byte[32];
+                ofs.ReadExactly(offlineSum);
+                ofs.Position = 0x48;
+                buffer = new byte[ofs.Length - ofs.Position];
+                ofs.ReadExactly(buffer);
+                var onlineSum = SHA256.HashData(buffer);
+                if (!onlineSum.SequenceEqual(offlineSum))
+                {
+                    throw new InvalidDataException("Incorrect SHA256 checksum. The file may be corrupt or created with a newer version of Windows Bootscreen Simulator Plus.\r\n\r\nMinimum version: " + majorVer + "." + minorVer);
+                }
+                if (majorVer > Assembly.GetExecutingAssembly().GetName().Version?.Major)
+                {
+                    throw new NotImplementedException("This file was created for a newer version of Windows Bootscreen Simulator Plus and it's incompatible with this release.\r\n\r\nMinimum version: " + majorVer + "." + minorVer);
+                }
+                if (minorVer > Assembly.GetExecutingAssembly().GetName().Version?.Minor)
+                {
+                    TaskDialogOptions compWarnConfig = new()
+                    {
+                        Owner = MainWindow,
+                        MainInstruction = "Warning",
+                        Content = $"The file was created for a newer version of Windows Bootscreen Simulator Plus than you're currently using. You may try to open it, but it will be missing features present in newer versions of Windows Bootscreen Simulator Plus. Are you sure you want to continue?\r\n\r\nMinimum version: {majorVer}.{minorVer}",
+                        CommonButtons = TaskDialogCommonButtons.YesNo,
+                        MainIcon = TaskDialogIcon.Warning
+                    };
+                    var res = TaskDialog.Show(compWarnConfig);
+                    if (res.Result == TaskDialogSimpleResult.No)
+                    {
+                        return;
+                    }
+                }
+                ofs.Position = 0x48;
+                using (BrotliStream stream = new(ofs, CompressionMode.Decompress))
+                {
+                    const int size = 4096;
+                    buffer = new byte[size];
+                    using MemoryStream memory = new();
+                    int count = 0;
+                    do
+                    {
+                        count = stream.Read(buffer, 0, size);
+                        if (count > 0) memory.Write(buffer, 0, count);
+                    }
+                    while (count > 0);
+                    content = Encoding.UTF8.GetString(memory.ToArray());
+                    memory.Close();
+                }
+                if (content.Length != jsonLength)
+                {
+                    throw new InvalidDataException("JSON data length is invalid");
+                }
+                ofs.Close();
+            }
+            TemplateRegistry.Deserialize(content);
+            if (MainWindow is MainWindow mw)
+                mw.Refresh();
         }
     }
 

@@ -194,8 +194,15 @@ namespace WindowsBootscreenSimulatorPlus
         /// <summary>
         /// Runs the simulator
         /// </summary>
-        public void Show(Window parent)
+        public void Show(Window? parent)
         {
+            var w = CreateWindow(parent);
+            w.Show();
+        }
+
+        public Window CreateWindow(Window? parent)
+        {
+
             var up = ((App)Application.Current).UserPreferences;
             var formCursor = up.Bools["Show cursor"] ? Cursors.Arrow : Cursors.None;
             Window w = new();
@@ -293,7 +300,8 @@ namespace WindowsBootscreenSimulatorPlus
                         w2k.SlitA.Source = w2kss;
                         w2k.SlitB.Source = w2kss;
                         w2k.progressColor = GetColorValue("Progress (Server)");
-                    } else
+                    }
+                    else
                     {
                         w2k.LogoImage.Source = w2kg;
                         w2k.SlitA.Source = w2ks;
@@ -431,7 +439,7 @@ namespace WindowsBootscreenSimulatorPlus
                         Title = "Windows Bootscreen Simulator Plus"
                     };
                     TaskDialog.Show(config);
-                    return;
+                    return w;
             }
             w.WindowStyle = up.Bools["Fullscreen"] ? WindowStyle.None : WindowStyle.SingleBorderWindow;
             w.WindowState = up.Bools["Fullscreen"] ? WindowState.Maximized : WindowState.Normal;
@@ -453,7 +461,7 @@ namespace WindowsBootscreenSimulatorPlus
             }
             w.Cursor = formCursor;
             w.Closed += (_, _) => App.CheckWindows();
-            w.Show();
+            return w;
         }
 
         /// <summary>

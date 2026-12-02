@@ -45,8 +45,8 @@ namespace WindowsBootscreenSimulatorPlus
         public UserPreferences()
         {
             using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
-            var value = key?.GetValue("AppsUseLightTheme") is int i && i > 0;
-            Bools.Add("Stretch", true);
+            var value = key == null || key?.GetValue("AppsUseLightTheme") is int i && i > 0;
+            Bools.Add("Stretch", false);
             Bools.Add("Fullscreen", false);
             Bools.Add("Show cursor", true);
             Enums.Add("Theme preference", value ? Theme.Light : Theme.Dark);
