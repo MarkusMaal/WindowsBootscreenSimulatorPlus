@@ -14,48 +14,48 @@
     RenderOptions.EdgeMode="Unspecified"
     RenderOptions.BitmapScalingMode="HighQuality">
         <Grid Name="RootGrid" Width="1024" Height="768">
-            <Rectangle Name="SquareLogo" Width="130" Height="130" Margin="0,192,0,0" VerticalAlignment="Top" Visibility="Visible">
-                <Rectangle.Fill>
-                    <LinearGradientBrush>
-                        <GradientStop Color="#1493DF" Offset="0"></GradientStop>
-                        <GradientStop Color="#0077D3" Offset="1"></GradientStop>
-                    </LinearGradientBrush>
-                </Rectangle.Fill>
-            </Rectangle>
-            <Viewport3D Name="TiltLogo" Width="150" Height="150" Margin="5,180,0,0" VerticalAlignment="Top" Visibility="Collapsed">
-                <Viewport3D.Camera>
-                    <PerspectiveCamera Position="-0.28 0, 2.4" />
-                </Viewport3D.Camera>
-                <Viewport2DVisual3D>
-                    <Viewport2DVisual3D.Transform>
-                        <RotateTransform3D>
-                            <RotateTransform3D.Rotation>
-                                <QuaternionRotation3D x:Name="rotate" Quaternion="0, 0, -0.71, 0.4" />
-                            </RotateTransform3D.Rotation>
-                        </RotateTransform3D>
-                    </Viewport2DVisual3D.Transform>
-                    <Viewport2DVisual3D.Geometry>
-                        <MeshGeometry3D Positions="-1.5,1,0 -1,-2.026,0 1,-2.0,0 1.5,1.043,0"
-                                TextureCoordinates="0,0 0,1 1,1 1,0"
-                                TriangleIndices="0 1 2 0 2 3" />
-                    </Viewport2DVisual3D.Geometry>
-                    <Viewport2DVisual3D.Material>
-                        <DiffuseMaterial Viewport2DVisual3D.IsVisualHostMaterial="True" />
-                    </Viewport2DVisual3D.Material>
-                    <Rectangle Name="TiltRect" Fill="#00ccff" Width="100" Height="100"/>
-                </Viewport2DVisual3D>
-                <ModelVisual3D>
-                    <ModelVisual3D.Content>
-                        <AmbientLight Color="White" />
-                    </ModelVisual3D.Content>
-                </ModelVisual3D>
-            </Viewport3D>
-            <Rectangle Name="CrossRect1" Fill="Black" Width="2" Height="140" Margin="0,190,0,0" VerticalAlignment="Top"></Rectangle>
-            <Rectangle Name="CrossRect2" Fill="Black" Width="2" Height="140" Margin="150,255,0,0" VerticalAlignment="Top">
-                <Rectangle.RenderTransform>
-                    <RotateTransform Angle="90" />
-                </Rectangle.RenderTransform>
-            </Rectangle>
+            <Viewbox Name="LogoBox" Height="130" Width="130" Margin="0,0,0,260">
+                <Grid>
+                <Rectangle Name="SquareLogo" Width="130" Height="130" Margin="0,0,0,0" VerticalAlignment="Top" Visibility="Visible">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush>
+                            <GradientStop Color="#1493DF" Offset="0"></GradientStop>
+                            <GradientStop Color="#0077D3" Offset="1"></GradientStop>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <Viewport3D Name="TiltLogo" Width="150" Height="150" Margin="0,-10,0,0" VerticalAlignment="Top" Visibility="Collapsed">
+                    <Viewport3D.Camera>
+                        <PerspectiveCamera Position="-0.28 0, 2.4" />
+                    </Viewport3D.Camera>
+                    <Viewport2DVisual3D>
+                        <Viewport2DVisual3D.Transform>
+                            <RotateTransform3D>
+                                <RotateTransform3D.Rotation>
+                                    <QuaternionRotation3D x:Name="rotate" Quaternion="0, 0, -0.71, 0.4" />
+                                </RotateTransform3D.Rotation>
+                            </RotateTransform3D>
+                        </Viewport2DVisual3D.Transform>
+                        <Viewport2DVisual3D.Geometry>
+                            <MeshGeometry3D Positions="-1.5,1,0 -1,-2.026,0 1,-2.0,0 1.5,1.043,0"
+                                    TextureCoordinates="0,0 0,1 1,1 1,0"
+                                    TriangleIndices="0 1 2 0 2 3" />
+                        </Viewport2DVisual3D.Geometry>
+                        <Viewport2DVisual3D.Material>
+                            <DiffuseMaterial Viewport2DVisual3D.IsVisualHostMaterial="True" />
+                        </Viewport2DVisual3D.Material>
+                        <Rectangle Name="TiltRect" Fill="#00ccff" Width="100" Height="100"/>
+                    </Viewport2DVisual3D>
+                    <ModelVisual3D>
+                        <ModelVisual3D.Content>
+                            <AmbientLight Color="White" />
+                        </ModelVisual3D.Content>
+                    </ModelVisual3D>
+                </Viewport3D>
+                <Rectangle Name="CrossRect1" Fill="Black" Width="2" Height="130" Margin="0,0,0,0" VerticalAlignment="Top"></Rectangle>
+                <Rectangle Name="CrossRect2" Fill="Black" Height="2" Width="130" Margin="0,65,0,0" VerticalAlignment="Top"></Rectangle>
+                </Grid>
+            </Viewbox>
             <Viewbox Name="ElevenLoader" Margin="11,0,0,140" VerticalAlignment="Bottom" Width="30" Height="30">
                 <ProgressBar x:Name="SunValleyLoader" Value="60" Width="25" Height="25" HorizontalAlignment="Center" VerticalAlignment="Center"
                          Style="{StaticResource MaterialDesignCircularProgressBar}" Foreground="White" Visibility="Collapsed" d:Visibility="Visible">

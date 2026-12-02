@@ -44,10 +44,20 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 var pixels = new byte[640 * 480 * 3];
                 GetPhysicallyInstalledSystemMemory(out long memKb);
-                string[] bootscreenText = [
-                    OsInfo,
+                string[] bootscreenText = [];
+                try
+                {
+                    bootscreenText = [
+                        OsInfo,
                     string.Format(HardInfo, memKb / 1024)
-                ];
+                    ];
+                } catch (FormatException)
+                {
+                    bootscreenText = [
+                        OsInfo,
+                        HardInfo
+                    ];
+                }
                 try
                 {
                     Dispatcher.Invoke(() =>

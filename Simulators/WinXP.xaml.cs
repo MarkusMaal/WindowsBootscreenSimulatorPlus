@@ -20,6 +20,7 @@ namespace WindowsBootscreenSimulatorPlus
         public required byte[] Graphic { get; init; }
         public required int FadeInFrameDelay { get; init; }
         public required int ThrobberFrameDelay { get; set; }
+        public required int Segments { get; set; }
 
         public WinXP()
         {
@@ -40,31 +41,32 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 Interval = TimeSpan.FromMilliseconds(ThrobberFrameDelay)
             };
+            if (Segments > 15) Segments = 15;
             dispatcherTimer.Tick += (sender, e) =>
             {
-                if ((pos - 4 > 0) && (pos - 4 < 16))
+                if ((pos - 4 > 0) && (pos - 4 < (Segments+1)))
                 {
                     ((Image)this.FindName("Throbber" + (pos - 4).ToString())).Source = null;
                 }
-                if ((pos - 3 > 0) && (pos - 3 < 16))
+                if ((pos - 3 > 0) && (pos - 3 < (Segments + 1)))
                 {
                     ((Image)this.FindName("Throbber" + (pos - 3).ToString())).Source = throbberA?.Source;
                 }
-                if ((pos - 2 > 0) && (pos - 2 < 16))
+                if ((pos - 2 > 0) && (pos - 2 < (Segments + 1)))
                 {
                     ((Image)this.FindName("Throbber" + (pos - 2).ToString())).Source = throbberB?.Source;
                 }
-                if ((pos - 1 > 0) && (pos - 1 < 16))
+                if ((pos - 1 > 0) && (pos - 1 < (Segments + 1)))
                 {
                     ((Image)this.FindName("Throbber" + (pos - 1).ToString())).Source = throbberC?.Source;
                 }
-                if ((pos > 0) && (pos < 16))
+                if ((pos > 0) && (pos < (Segments + 1)))
                 {
                     ((Image)this.FindName("Throbber" + (pos).ToString())).Source = null;
                 }
 
                 pos++;
-                if (pos == 20)
+                if (pos == (Segments + 1) + 5)
                 {
                     pos = 1;
                 }

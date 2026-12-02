@@ -197,10 +197,10 @@ namespace WindowsBootscreenSimulatorPlus
         public void Show(Window? parent)
         {
             var w = CreateWindow(parent);
-            w.Show();
+            w?.Show();
         }
 
-        public Window CreateWindow(Window? parent)
+        public Window? CreateWindow(Window? parent)
         {
 
             var up = ((App)Application.Current).UserPreferences;
@@ -217,7 +217,10 @@ namespace WindowsBootscreenSimulatorPlus
                         Background = new SolidColorBrush(GetColorValue("Background")),
                         Foreground = new SolidColorBrush(GetColorValue("Foreground")),
                         ModernLoader = GetBoolValue("Modern loading bar"),
-                        LogoSize = GetIntValue("Loading bar size")
+                        LogoSize = GetIntValue("Loading bar size"),
+                        DotSize = GetIntValue("Dot size"),
+                        WinLogoSize = GetIntValue("Logo size"),
+                        LineThickness = GetIntValue("Line thickness")
                     };
                     if (w is not Win10 w10) break;
                     w10.Win11Mode = GetBoolValue("FlatLogo");
@@ -264,7 +267,15 @@ namespace WindowsBootscreenSimulatorPlus
                         FadeIn = GetBoolValue("Simulate fade-in"),
                         FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)"),
                         ThrobberFrameDelay = GetIntValue("Throbber frame delay (ms)"),
+                        Segments = GetIntValue("Segment count")
                     };
+                    if (w is WinXP wxp)
+                    {
+                        if (GetIntValue("Vertical throbber margin") >= 0 && GetIntValue("Horizontal throbber magin") >=0)
+                            wxp.ThrobberBar.Margin = new Thickness(GetIntValue("Horizontal throbber margin"), GetIntValue("Vertical throbber margin"), 0, 0);
+                        if (GetIntValue("Segment count") >= 0)
+                            wxp.ThrobberBar.Clip = new RectangleGeometry(new Rect(0, 0, 8 * GetIntValue("Segment count"), 9));
+                    }
                     break;
                 case Simulator.Windows9x:
                     w = new Win98()
@@ -439,7 +450,7 @@ namespace WindowsBootscreenSimulatorPlus
                         Title = "Windows Bootscreen Simulator Plus"
                     };
                     TaskDialog.Show(config);
-                    return w;
+                    return null;
             }
             w.WindowStyle = up.Bools["Fullscreen"] ? WindowStyle.None : WindowStyle.SingleBorderWindow;
             w.WindowState = up.Bools["Fullscreen"] ? WindowState.Maximized : WindowState.Normal;
@@ -476,6 +487,7 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Foreground", Color.FromRgb(255, 255, 255));
                     SetValue("Background", Color.FromRgb(0, 0, 0));
                     SetValue("Loading bar size", 15);
+                    SetValue("Line thickness", 2);
                     HideValue("Delay");
                     break;
                 case Simulator.Windows2000:
@@ -492,6 +504,9 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Simulate fade-in", true);
                     SetValue("Fade-in frame delay (ms)", 100);
                     SetValue("Throbber frame delay (ms)", 50);
+                    SetValue("Vertical throbber margin", 354);
+                    SetValue("Horizontal throbber margin", 259);
+                    SetValue("Segment count", 15);
                     break;
                 case Simulator.Windows7:
                     SetValue("Loop start frame", 60);

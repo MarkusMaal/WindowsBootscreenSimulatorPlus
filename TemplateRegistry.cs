@@ -179,6 +179,8 @@ namespace WindowsBootscreenSimulatorPlus
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.x/10");
             newTemplate.SetValue("Logo", Color.FromRgb(0x00, 0xCC, 0xFF));
+            newTemplate.SetValue("Dot size", 4);
+            newTemplate.SetValue("Logo size", 150);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 11");
@@ -187,6 +189,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Logo gradient A", Color.FromRgb(0x14, 0x93, 0xDF));
             newTemplate.SetValue("Logo gradient B", Color.FromRgb(0x00, 0x77, 0xD3));
             newTemplate.SetValue("Modern loading bar", true);
+            newTemplate.SetValue("Logo size", 130);
             Templates.Add(newTemplate);
         }
 

@@ -21,6 +21,10 @@ namespace WindowsBootscreenSimulatorPlus
         internal bool ModernLoader { get; init; }
         public required int LogoSize { get; init;}
         private int DoubleSize => LogoSize * 2;
+        public int DotSize { get; init; }
+        public int WinLogoSize { get; init; }
+        public int LineThickness { get; init; }
+
         public Win10()
         {
             InitializeComponent();
@@ -32,8 +36,23 @@ namespace WindowsBootscreenSimulatorPlus
             ElevenLoader.Height = DoubleSize;
             TenLoader.Width = LogoSize;
             TenLoader.Height = LogoSize;
+            LogoBox.Width = WinLogoSize;
+            LogoBox.Height = WinLogoSize;
+            CrossRect1.Width = LineThickness;
+            CrossRect2.Height = LineThickness;
             SquareLogo.Visibility = Win11Mode ? Visibility.Visible : Visibility.Collapsed;
             TiltLogo.Visibility = !Win11Mode ? Visibility.Visible : Visibility.Collapsed;
+            if (DotSize >= 0)
+            {
+                for (int i = 1; i <= 5; i++)
+                {
+                    if (FindName($"Dot{i}Ellipse") is Ellipse ellipse)
+                    {
+                        ellipse.Width = DotSize * 0.5;
+                        ellipse.Height = DotSize * 0.5;
+                    }
+                }
+            }
             if (!Win11Mode)
             {
                 TiltRect.Fill = new SolidColorBrush(LogoColor);

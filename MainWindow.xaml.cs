@@ -152,7 +152,7 @@ namespace WindowsBootscreenSimulatorPlus
                     else
                         cb.Value = e.OldValue;
                 };
-                cb.Margin = new Thickness(0, 0, 10, 0);
+                cb.Margin = new Thickness(0, 0, 10, 10);
                 Mw1.TemplateNumbers.Children.Add(l);
                 Mw1.TemplateNumbers.Children.Add(cb);
             }
@@ -330,7 +330,7 @@ namespace WindowsBootscreenSimulatorPlus
                     Margin = new Thickness(5, 5, 0, 0),
                     Stretch = Stretch.Uniform,
                 };
-                if (bmp.PixelHeight > 800)
+                if (bsT.Type == BootscreenTemplate.Simulator.Windows7)
                 {
                     CroppedBitmap cbmp = new(bmp, new Int32Rect(0, bmp.PixelHeight - 200, Math.Min(bmp.PixelWidth, 200), bmp.PixelWidth));
                     img.Source = cbmp;
