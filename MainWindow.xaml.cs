@@ -424,5 +424,85 @@ namespace WindowsBootscreenSimulatorPlus
             ((App)Application.Current).UserPreferences.Save();
             App.CheckWindows();
         }
+
+        private string[] DataCheck(DragEventArgs e)
+        {
+            e.Effects = DragDropEffects.None;
+            DropText.Foreground = new SolidColorBrush(Colors.Yellow);
+            DropBorder.Opacity = 0;
+            if (!e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                DropText.Text = "Unsupported data format";
+                return [];
+            }
+            if (e.Data.GetData(DataFormats.FileDrop) is not string[] data)
+            {
+                DropText.Text = "Unsupported file drop object";
+                return [];
+            }
+            if (data.Length != 1)
+            {
+                DropText.Text = "Cannot import multiple files";
+                return [];
+            }
+            if (Directory.Exists(data[0]))
+            {
+                DropText.Text = "Cannot import folders";
+                return [];
+            }
+            if (!File.Exists(data[0]))
+            {
+                DropText.Text = "File does not exist";
+                return [];
+            }
+            if (!new FileInfo(data[0]).Extension.Equals(".json", StringComparison.InvariantCultureIgnoreCase) &&
+                !new FileInfo(data[0]).Extension.Equals(".cbst", StringComparison.InvariantCultureIgnoreCase))
+            {
+                DropText.Text = "File type is not supported";
+                return [];
+            }
+            DropBorder.Opacity = 0.5;
+            e.Effects = DragDropEffects.Copy | DragDropEffects.Move;
+            DropText.Text = "Drop to import this file";
+            DropText.Foreground = new SolidColorBrush(Colors.WhiteSmoke);
+            return data;
+        }
+
+        private void Window_DragEnter(object sender, DragEventArgs e)
+        {
+            DragOverLay.Visibility = Visibility.Visible;
+            DataCheck(e);
+        }
+
+        private void Window_DragLeave(object sender, DragEventArgs e)
+        {
+            DragOverLay.Visibility = Visibility.Collapsed;
+        }
+
+        private void Window_Drop(object sender, DragEventArgs e)
+        {
+            foreach (var name in DataCheck(e))
+            {
+                try
+                {
+                    ((App)Application.Current).ImportTemplates(name);
+                    var tr = ((App)Application.Current).TemplateRegistry;
+                    if (FindName("TmpView") is TemplatesView tv)
+                    {
+                        tv.Templates = new System.Collections.ObjectModel.ObservableCollection<BootscreenTemplate>(tr.Templates);
+                    }
+                } catch (Exception ex)
+                {
+                    TemplatesView.ShowError(this, ex);
+                }
+            }
+            DragOverLay.Visibility = Visibility.Collapsed;
+
+        }
+
+        private void Window_DragOver(object sender, DragEventArgs e)
+        {
+            DataCheck(e);
+        }
     }
 }
