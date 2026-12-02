@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
+﻿using System.Reflection;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace WindowsBootscreenSimulatorPlus
@@ -79,6 +77,20 @@ namespace WindowsBootscreenSimulatorPlus
         public About()
         {
             InitializeComponent();
+        }
+
+        private void UpdateCheckButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (Application.Current is not App app) return;
+            UpdateCheckButton.IsEnabled = false;
+            new Thread(async () =>
+            {
+                await app.CheckUpdateAsync(true);
+                Dispatcher.Invoke(() =>
+                {
+                    UpdateCheckButton.IsEnabled = true;
+                });
+            }).Start();
         }
     }
 }

@@ -33,6 +33,7 @@
             <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">
                 Trademark rights and the copyright of the various graphics and logos belong to their respective owners. This program comes with ABSOLUTELY NO WARRANTY and is provided AS IS.
             </TextBlock>
+            <Button Margin="0,10" HorizontalAlignment="Left" Name="UpdateCheckButton" Click="UpdateCheckButton_Click">Check for updates</Button>
         </StackPanel>
     </Grid>
 </UserControl>

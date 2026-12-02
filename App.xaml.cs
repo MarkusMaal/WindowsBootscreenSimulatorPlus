@@ -1,5 +1,7 @@
 ﻿using MaterialDesignThemes.Wpf;
+using Octokit;
 using System.Data;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
@@ -13,7 +15,7 @@ namespace WindowsBootscreenSimulatorPlus
     /// <summary>
     /// Interaction logic for App.xaml
     /// </summary>
-    public partial class App : Application
+    public partial class App : System.Windows.Application
     {
         public TemplateRegistry TemplateRegistry = new();
         public UserPreferences UserPreferences = new();
@@ -37,6 +39,92 @@ namespace WindowsBootscreenSimulatorPlus
         {
             if (Current.Windows.Cast<Window>().Where(win => win.IsLoaded).ToArray().Length == 0)
                 Environment.Exit(0);
+        }
+
+        public async Task CheckUpdateAsync(bool interactive)
+        {
+            try
+            {
+                var genericCulture = new System.Globalization.CultureInfo("en-US");
+                var github = new GitHubClient(new ProductHeaderValue("WindowsBootscreenSimulatorPlus"));
+                var releases = await github.Repository.Release.GetAll("MarkusMaal", "WindowsBootscreenSimulatorPlus");
+                var assemblyVer = Assembly.GetExecutingAssembly().GetName().Version;
+                var majorVer = assemblyVer?.Major;
+                var minorVer = assemblyVer?.Minor;
+                var maxVer = 0.0;
+                var maxUrl = "";
+                var changes = "";
+                var cpuArchitecture = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString().ToLower();
+                foreach (var release in releases)
+                {
+
+                    if (double.TryParse(release.TagName, genericCulture, out var result) && result >= maxVer)
+                    {
+                        maxVer = result;
+                        maxUrl = release.Assets.First(p => p.Name.EndsWith($"_{cpuArchitecture}.exe")).BrowserDownloadUrl;
+                        changes = release.Body.Split('\n')[0].TrimEnd('\r'); 
+                    }
+                }
+                if (!double.TryParse($"{majorVer}.{minorVer}", genericCulture, out var assVer)) return;
+                Dispatcher.Invoke(() =>
+                {
+                    if (maxVer > assVer)
+                    {
+                        TaskDialogOptions opt = new()
+                        {
+                            Owner = MainWindow,
+                            MainInstruction = "Update available",
+                            Content = $"There is a new version of Windows Bootscreen Simulator Plus ({maxVer.ToString(genericCulture)}) available.\r\n\r\nWhat's new?\r\n{changes}\r\n\r\nWould like to download it now?",
+                            CommonButtons = TaskDialogCommonButtons.YesNo,
+                            MainIcon = TaskDialogIcon.Information
+                        };
+                        if (TaskDialog.Show(opt).Result == TaskDialogSimpleResult.Yes)
+                        {
+                            Process.Start(new ProcessStartInfo
+                            {
+                                FileName = maxUrl,
+                                UseShellExecute = true
+                            });
+                        }
+                    }
+                    else if (interactive)
+                    {
+                        TaskDialogOptions opt = new()
+                        {
+                            Owner = MainWindow,
+                            MainInstruction = "No updates available",
+                            Content = "This version of Windows Bootscreen Simulator Plus is up to date.",
+                            CommonButtons = TaskDialogCommonButtons.OK,
+                            MainIcon = TaskDialogIcon.Information
+                        };
+                        TaskDialog.Show(opt);
+                    } else
+                    {
+                        Debug.WriteLine("[DEBUG] Update check passed - this version is up to date");
+                    }
+                });
+            } catch (System.Net.Http.HttpRequestException ex)
+            {
+                if (!interactive)
+                {
+                    Debug.WriteLine("[ERROR] Update check fail: " + ex.Message);
+                    return;
+                }
+
+                Dispatcher.Invoke(() =>
+                {
+                    TaskDialogOptions opt = new()
+                    {
+                        Owner = MainWindow,
+                        MainInstruction = "Error checking for updates",
+                        Content = "Make sure you are connected to a network and have access to the internet.",
+                        FooterText = ex.Source + ": " + ex.Message,
+                        CommonButtons = TaskDialogCommonButtons.OK,
+                        MainIcon = TaskDialogIcon.Error
+                    };
+                    TaskDialog.Show(opt);
+                });
+            }
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)

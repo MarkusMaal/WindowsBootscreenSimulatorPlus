@@ -49,6 +49,7 @@ namespace WindowsBootscreenSimulatorPlus
             Bools.Add("Stretch", false);
             Bools.Add("Fullscreen", false);
             Bools.Add("Show cursor", true);
+            Bools.Add("Automatically check for updates", true);
             Enums.Add("Theme preference", value ? Theme.Light : Theme.Dark);
             Enums.Add("Scale filtering", ScaleFilter.Auto);
         }
@@ -142,6 +143,7 @@ namespace WindowsBootscreenSimulatorPlus
             if (data == null) return;
             Bools = data.Bools;
             Enums = data.Enums;
+            Bools.TryAdd("Automatically check for updates", true);
         }
     }
 }

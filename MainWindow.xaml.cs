@@ -41,6 +41,10 @@ namespace WindowsBootscreenSimulatorPlus
                 tv.Templates = new System.Collections.ObjectModel.ObservableCollection<BootscreenTemplate>(tr.Templates);
             }
             up.Load();
+            if (up.Bools["Automatically check for updates"])
+            {
+                _ = ((App)Application.Current).CheckUpdateAsync(false);
+            }
             Refresh();
             PaletteHelper paletteHelper = new();
             var theme = paletteHelper.GetTheme();
