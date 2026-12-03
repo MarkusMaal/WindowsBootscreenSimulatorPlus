@@ -21,10 +21,11 @@ Simulate various bootscreens from different Windows versions! This program aims 
 * Switch between light and dark themes
 * Switch between bitmap scaling modes
 * Command line arguments for scripting purposes
+* Screenshot with F2
 * About screen
 
 ## Note
-The project is currently in development and about 50% of the features are not implementated yet.
+The project is currently in development and about 49% of the features are not implementated yet.
 
 ## License
 This project uses MIT license, which allows you to use the project however you like. Please see full details under LICENSE.txt (it's only a few paragraphs :)).
