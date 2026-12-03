@@ -49,6 +49,8 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 Dither
             };
 
+            Background = new SolidColorBrush(Colors.Black);
+
             if (ThreePointOne)
             {
                 MsftLogo.Width = logoBitmap.PixelWidth;

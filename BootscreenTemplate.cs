@@ -15,6 +15,7 @@ using FontFamily = System.Windows.Media.FontFamily;
 using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
 using TaskDialog = TaskDialogInterop.TaskDialog;
 using Point = System.Windows.Point;
+using WindowsBootscreenSimulatorPlus.Fragments;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -163,7 +164,7 @@ namespace WindowsBootscreenSimulatorPlus
 
             public override readonly string ToString()
             {
-                return $"[TemplateChoice, Values=[{string.Join(',', Values)}], SelectedIndex={SelectedIndex}]";
+                return $"[TemplateChoice Values=[{string.Join(',', Values)}], SelectedIndex={SelectedIndex}]";
             }
         }
 
@@ -181,9 +182,10 @@ namespace WindowsBootscreenSimulatorPlus
         /// </summary>
         /// <param name="key">Key of Data dictionary</param>
         /// <returns>Two part tuple, first the BitmapImage and then the unclosed memory stream, which the receiver should close when applicable</returns>
-        public (BitmapImage, MemoryStream) GetImage(string key)
+        public (BitmapImage?, MemoryStream?) GetImage(string key)
         {
             var bmp = new BitmapImage();
+            bmp.CreateOptions = BitmapCreateOptions.IgnoreColorProfile;
             bmp.BeginInit();
             var ms = new MemoryStream();
             try
@@ -194,6 +196,7 @@ namespace WindowsBootscreenSimulatorPlus
             } catch (Exception ex)
             {
                 Debug.WriteLine("[DEBUG] ERROR: " + ex.Message);
+                return (null, null);
             }
             return (bmp, ms);
         }
@@ -203,356 +206,384 @@ namespace WindowsBootscreenSimulatorPlus
         /// </summary>
         public void Show(Window? parent)
         {
-            var w = CreateWindow(parent);
-            w?.Show();
+            try
+            {
+                var w = CreateWindow(parent);
+                w?.Show();
+            }
+            catch (System.NotSupportedException)
+            {
+                
+            }
         }
 
         public Window? CreateWindow(Window? parent)
         {
-
-            var up = ((App)Application.Current).UserPreferences;
-            var formCursor = up.Bools["Show cursor"] ? Cursors.Arrow : Cursors.None;
-            Window w = new();
-            switch (SimulatorType)
-            {
-                case Simulator.WindowsMetro:
-                    w = new Win10()
-                    {
-                        Grad1 = GetColorValue("Logo gradient A"),
-                        Grad2 = GetColorValue("Logo gradient B"),
-                        LogoColor = GetColorValue("Logo"),
-                        Background = new SolidColorBrush(GetColorValue("Background")),
-                        Foreground = new SolidColorBrush(GetColorValue("Foreground")),
-                        ModernLoader = GetBoolValue("Modern loading bar"),
-                        LogoSize = GetIntValue("Loading bar size"),
-                        DotSize = GetIntValue("Dot size"),
-                        WinLogoSize = GetIntValue("Logo size"),
-                        LineThickness = GetIntValue("Line thickness")
-                    };
-                    if (w is not Win10 w10) break;
-                    w10.Win11Mode = GetBoolValue("FlatLogo");
-                    w10.InitialDelay = GetIntValue("Delay");
-                    break;
-                case Simulator.WindowsVistaOrb:
-                    w = new VistaOrb()
-                    {
-                        AutoClose = GetBoolValue("Autoclose"),
-                        PlaySound = GetBoolValue("Play startup sound"),
-                        Orb1Source = new MemoryStream(GetImageValue("Logo 1")),
-                        Orb2Source = new MemoryStream(GetImageValue("Logo 2")),
-                        Orb3Source = new MemoryStream(GetImageValue("Logo 3")),
-                        Orb4Source = new MemoryStream(GetImageValue("Logo 4")),
-                    };
-                    break;
-                case Simulator.WindowsXPVista:
-                    var xpGraphic = GetImageValue("Graphic");
-                    var throbber = GetImageValue("Throbber");
-                    var variant = GetChoice("Variant");
-                    if (variant != null)
-                    {
-                        switch (variant?.SelectedValue)
-                        {
-                            case "Generic (SP2+)":
-                                break;
-                            case "Home Edition (RTM/SP1)":
-                                xpGraphic = GetImageValue("Graphic (Home Edition)");
-                                throbber = GetImageValue("Throbber (olive)");
-                                break;
-                            case "Professional (RTM/SP1)":
-                                xpGraphic = GetImageValue("Graphic (Professional)");
-                                break;
-                            case "Setup/Hidden":
-                                xpGraphic = GetImageValue("Graphic (Setup)");
-                                throbber = GetImageValue("Throbber (silver)");
-                                break;
-                        }
-                    }
-                    w = new WinXP()
-                    {
-                        Throbber = throbber,
-                        Graphic = xpGraphic,
-                        FadeIn = GetBoolValue("Simulate fade-in"),
-                        FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)"),
-                        ThrobberFrameDelay = GetIntValue("Throbber frame delay (ms)"),
-                        Segments = GetIntValue("Segment count")
-                    };
-                    if (w is WinXP wxp)
-                    {
-                        if (GetIntValue("Vertical throbber margin") >= 0 && GetIntValue("Horizontal throbber margin") >=0)
-                            wxp.ThrobberBar.Margin = new Thickness(GetIntValue("Horizontal throbber margin"), GetIntValue("Vertical throbber margin"), 0, 0);
-                        if (GetIntValue("Segment count") >= 0)
-                            wxp.ThrobberBar.Clip = new RectangleGeometry(new Rect(0, 0, 8 * GetIntValue("Segment count"), 9));
-                    }
-                    break;
-                case Simulator.Windows9x:
-                    w = new Win98()
-                    {
-                        Win95Mode = GetBoolValue("Invert"),
-                        FrameDelay = GetIntValue("Frame delay (ms)"),
-                        FrameStep = GetIntValue("Frame step (pixels)"),
-                    };
-                    var (graphic, ms) = GetImage("Graphic");
-                    var (slit, mss) = GetImage("Slit");
-
-                    if (w is not Win98 w98) break;
-                    w98.LogoImage.Source = graphic;
-                    w98.Slit1.Source = slit;
-                    w98.Slit2.Source = slit;
-                    w98.Closed += (_, _) =>
-                    {
-                        ms.Close();
-                        mss.Close();
-                    };
-                    break;
-                case Simulator.Windows2000:
-                    w = new Win2k();
-                    if (w is not Win2k w2k) break;
-                    var (w2kgs, ms1) = GetImage("Graphic (server)");
-                    var (w2kss, ms2) = GetImage("Slit (server)");
-                    var (w2kg, ms3) = GetImage("Graphic");
-                    var (w2ks, ms4) = GetImage("Slit");
-                    w2k.Duration = TimeSpan.FromMilliseconds(GetIntValue("Slit animation duration (ms)"));
-                    if (GetBoolValue("Server boot screen"))
-                    {
-                        w2k.LogoImage.Source = w2kgs;
-                        w2k.SlitA.Source = w2kss;
-                        w2k.SlitB.Source = w2kss;
-                        w2k.progressColor = GetColorValue("Progress (Server)");
-                    }
-                    else
-                    {
-                        w2k.LogoImage.Source = w2kg;
-                        w2k.SlitA.Source = w2ks;
-                        w2k.SlitB.Source = w2ks;
-                        w2k.progressColor = GetColorValue("Progress (Professional)");
-                    }
-                    w2k.increments = GetProgressorValue("Blocks progress");
-                    w2k.Closing += (_, _) =>
-                    {
-                        ms1.Close();
-                        ms2.Close();
-                        ms3.Close();
-                        ms4.Close();
-                    };
-                    break;
-                case Simulator.WindowsNT:
-                    w = new WinNT()
-                    {
-                        OsInfo = GetStringValue("OS information"),
-                        HardInfo = GetStringValue("Computer information"),
-                        Background = new SolidColorBrush(GetColorValue("Background")),
-                        Foreground = new SolidColorBrush(GetColorValue("Foreground"))
-                    };
-                    break;
-                case Simulator.WindowsVistaNative:
-                    var selVar = GetChoice("Variant")?.SelectedValue;
-
-                    var (wvg, msv) = GetImage("Graphic");
-                    var (gvr, ms6) = GetImage("Graphic (RTM)");
-                    var (hbg, ms7) = GetImage("Progress bar");
-                    var (hgg, ms8) = GetImage("Progress bar (glow)");
-                    w = new WinVista()
-                    {
-                        ShowBottomText = selVar == "RTM" || GetBoolValue("Resume from hibernation"),
-                        Hibernation = GetBoolValue("Resume from hibernation")
-                    };
-                    if (w is WinVista wv)
-                    {
-                        wv.Graphic.Source = selVar == "RTM" ? gvr : wvg;
-                        wv.BottomText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text") : GetStringValue("Startup text");
-                        wv.BottomText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
-                        if (GetBoolValue("Resume from hibernation"))
-                        {
-                            wv.Bar.Source = hbg;
-                            wv.BarL.Source = hbg;
-                            wv.BarR.Source = hbg;
-                            wv.Glow.Source = hgg;
-                        }
-                        if (GetFontValue("Bottom text font") != null)
-                        {
-                            wv.BottomText.FontFamily = new FontFamily(GetFontValue("Bottom text font")?.FontFamily);
-                            wv.BottomText.FontSize = GetFontValue("Bottom text font")?.FontSize ?? 0.0;
-                        }
-                    }
-                    w.Closed += (_, _) =>
-                    {
-                        msv.Close();
-                        ms6.Close();
-                        ms7.Close();
-                        ms8.Close();
-                    };
-                    break;
-                case Simulator.Windows7:
-                    w = new Win7()
-                    {
-                        Graphic = GetImageValue("Graphic"),
-                        LoopFrame = GetIntValue("Loop start frame"),
-                        FrameDelay = GetIntValue("Frame delay (ms)"),
-                        InitialDelay = !GetBoolValue("Resume from hibernation")
-                    };
-                    if (w is Win7 w7)
-                    {
-                        w7.StartupText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text") : GetStringValue("Startup text");
-                        w7.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
-                        w7.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
-                        w7.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
-                        w7.CopyrightText.Text = GetStringValue("Copyright");
-                        if (GetFontValue("Center text font") != null && GetFontValue("Copyright text font") != null)
-                        {
-                            w7.StartupText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
-                            w7.StartupText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
-                            w7.CopyrightText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
-                            w7.CopyrightText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
-                        }
-                    }
-                    break;
-                case Simulator.Windows1to2:
-                    w = new Win1()
-                    {
-                        LogoData = GetDataValue("Logo"),
-                        OSName = GetStringValue("Operating system"),
-                        Version = GetStringValue("Version"),
-                        Copyright = GetStringValue("Copyright"),
-                        Trademark = GetStringValue("Trademark"),
-                        Background = new SolidColorBrush(GetColorValue("Background")),
-                        Foreground = new SolidColorBrush(GetColorValue("Foreground")),
-                        FrameDelay = GetIntValue("Frame delay (ms)")
-                    };
-                    break;
-                case Simulator.Windows3:
-                    w = new Win3()
-                    {
-                        OS = GetStringValue("Operating system"),
-                        Version = GetStringValue("Version"),
-                        Copyright = GetStringValue("Copyright"),
-                        Graphic = GetImageValue("Graphic"),
-                        Background = new SolidColorBrush(GetColorValue("Background")),
-                        Foreground = new SolidColorBrush(GetColorValue("Foreground")),
-                        Dither = GetColorValue("Dither pattern"),
-                        Shading = GetColorValue("Shading"),
-                        ThreePointOne = GetBoolValue("ThreePointOne")
-                    };
-
-                    if (w is Win3 w3)
-                    {
-                        if (!GetBoolValue("ThreePointOne") && GetFontValue("Center text font") != null && GetFontValue("Version text font") != null && GetFontValue("Copyright font") != null)
-                        {
-                            w3.CenterText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
-                            w3.CenterText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
-                            w3.VersionText.FontFamily = new FontFamily(GetFontValue("Version text font")?.FontFamily);
-                            w3.VersionText.FontSize = GetFontValue("Version text font")?.FontSize ?? 0.0;
-                            w3.BottomText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
-                            w3.BottomText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
-                        }
-                    }
-                    break;
-                default:
-                    TaskDialogOptions config = new()
-                    {
-                        Owner = Window.GetWindow(parent),
-                        MainInstruction = "Simulator error",
-                        Content = "This simulator has not been implemented in this version of Windows Bootscreen Simulator Plus",
-                        CustomButtons = ["OK"],
-                        MainIcon = TaskDialogIcon.Error,
-                        Title = "Windows Bootscreen Simulator Plus"
-                    };
-                    TaskDialog.Show(config);
-                    return null;
-            }
-            if (up.Bools["Blank secondary monitors"])
-            {
-                foreach (var screen in Screen.AllScreens)
+            try { 
+                var up = ((App)Application.Current).UserPreferences;
+                var formCursor = up.Bools["Show cursor"] ? Cursors.Arrow : Cursors.None;
+                Window w = new();
+                switch (SimulatorType)
                 {
-                    if (screen.Primary) continue;
-                    Window bl = CreateBlankWindow(screen, formCursor);
-                    bl.Show();
-                    bl.WindowState = WindowState.Maximized;
-                    bl.MouseRightButtonUp += (_, _) => WbssCommon.OneToOne(w);
-                    bl.KeyDown += (_, e) => WbssCommon.CheckKey(w, e);
-                    bl.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
-                    var closeCall = false;
-                    var ignore = false;
-                    bl.Closing += (_, _) =>
-                    {
-                        if (w.IsVisible && w.IsLoaded && !closeCall && !ignore)
+                    case Simulator.WindowsMetro:
+                        var (bgrtLogo, bgrtStream) = GetImage("Graphic");
+                        w = new Win10()
                         {
-                            closeCall = true;
-                            w.Close();
+                            Grad1 = GetColorValue("Logo gradient A"),
+                            Grad2 = GetColorValue("Logo gradient B"),
+                            LogoColor = GetColorValue("Logo"),
+                            Background = new SolidColorBrush(GetColorValue("Background")),
+                            Foreground = new SolidColorBrush(GetColorValue("Foreground")),
+                            ModernLoader = GetBoolValue("Modern loading bar"),
+                            LogoSize = GetIntValue("Loading bar size"),
+                            DotSize = GetIntValue("Dot size"),
+                            WinLogoSize = GetIntValue("Logo size"),
+                            LineThickness = GetIntValue("Line thickness"),
+                            CustGraphic = GetBoolValue("Enable BGRT"),
+                            SpinnerOffset = GetIntValue("Progress bar offset"),
+                            LogoOffset = GetIntValue("Logo offset"),
+                        };
+                        if (w is not Win10 w10) break;
+                        w10.Win11Mode = GetBoolValue("FlatLogo");
+                        w10.InitialDelay = GetIntValue("Delay");
+                        if (bgrtLogo == null)
+                        {
+                            TemplatesView.ShowError(parent, new FormatException("Image format is not valid. A fallback image will be used instead."), TaskDialogIcon.Warning);
+                            w10.CustGraphic = false;
+                            break;
                         }
-                    };
-                    bl.Closed += (_, _) => App.CheckWindows();
-                    w.Closed += (_, _) =>
-                    {
-                        if (bl.IsVisible && bl.IsLoaded && !closeCall)
+                        w10.BootGraphicData.Source = bgrtLogo;
+                        w.Closed += (_, _) =>
                         {
-                            closeCall = true;
-                            bl.Close();
+                            bgrtStream?.Close();
+                        };
+                        break;
+                    case Simulator.WindowsVistaOrb:
+                        w = new VistaOrb()
+                        {
+                            AutoClose = GetBoolValue("Autoclose"),
+                            PlaySound = GetBoolValue("Play startup sound"),
+                            Orb1Source = new MemoryStream(GetImageValue("Logo 1")),
+                            Orb2Source = new MemoryStream(GetImageValue("Logo 2")),
+                            Orb3Source = new MemoryStream(GetImageValue("Logo 3")),
+                            Orb4Source = new MemoryStream(GetImageValue("Logo 4")),
+                        };
+                        break;
+                    case Simulator.WindowsXPVista:
+                        var xpGraphic = GetImageValue("Graphic");
+                        var throbber = GetImageValue("Throbber");
+                        var variant = GetChoice("Variant");
+                        if (variant != null)
+                        {
+                            switch (variant?.SelectedValue)
+                            {
+                                case "Generic (SP2+)":
+                                    break;
+                                case "Home Edition (RTM/SP1)":
+                                    xpGraphic = GetImageValue("Graphic (Home Edition)");
+                                    throbber = GetImageValue("Throbber (olive)");
+                                    break;
+                                case "Professional (RTM/SP1)":
+                                    xpGraphic = GetImageValue("Graphic (Professional)");
+                                    break;
+                                case "Setup/Hidden":
+                                    xpGraphic = GetImageValue("Graphic (Setup)");
+                                    throbber = GetImageValue("Throbber (silver)");
+                                    break;
+                            }
                         }
-                    };
-
-                    if (!up.Bools["Fullscreen"])
-                    {
-                        ignore = true;
-                        bl.Close();
-                    }
-
-                    w.StateChanged += (_, _) =>
-                    {
-                        if (w.WindowState == WindowState.Maximized && w.WindowStyle == WindowStyle.None)
+                        w = new WinXP()
                         {
-                            ignore = false;
-                            bl = CreateBlankWindow(screen, formCursor);
-                            bl.Show();
-                            bl.WindowState = WindowState.Maximized;
-                            bl.MouseRightButtonUp += (_, _) => WbssCommon.OneToOne(w);
-                            bl.KeyDown += (_, e) => WbssCommon.CheckKey(w, e);
-                            bl.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
+                            Throbber = throbber,
+                            Graphic = xpGraphic,
+                            FadeIn = GetBoolValue("Simulate fade-in"),
+                            FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)"),
+                            ThrobberFrameDelay = GetIntValue("Throbber frame delay (ms)"),
+                            Segments = GetIntValue("Segment count")
+                        };
+                        if (w is WinXP wxp)
+                        {
+                            if (GetIntValue("Vertical throbber margin") >= 0 && GetIntValue("Horizontal throbber margin") >=0)
+                                wxp.ThrobberBar.Margin = new Thickness(GetIntValue("Horizontal throbber margin"), GetIntValue("Vertical throbber margin"), 0, 0);
+                            if (GetIntValue("Segment count") >= 0)
+                                wxp.ThrobberBar.Clip = new RectangleGeometry(new Rect(0, 0, 8 * GetIntValue("Segment count"), 9));
+                        }
+                        break;
+                    case Simulator.Windows9x:
+                        w = new Win98()
+                        {
+                            Win95Mode = GetBoolValue("Invert"),
+                            FrameDelay = GetIntValue("Frame delay (ms)"),
+                            FrameStep = GetIntValue("Frame step (pixels)"),
+                        };
+                        var (graphic, ms) = GetImage("Graphic");
+                        var (slit, mss) = GetImage("Slit");
+
+                        if (w is not Win98 w98) break;
+                        w98.LogoImage.Source = graphic;
+                        w98.Slit1.Source = slit;
+                        w98.Slit2.Source = slit;
+                        w98.Closed += (_, _) =>
+                        {
+                            ms.Close();
+                            mss.Close();
+                        };
+                        break;
+                    case Simulator.Windows2000:
+                        w = new Win2k();
+                        if (w is not Win2k w2k) break;
+                        var (w2kgs, ms1) = GetImage("Graphic (server)");
+                        var (w2kss, ms2) = GetImage("Slit (server)");
+                        var (w2kg, ms3) = GetImage("Graphic");
+                        var (w2ks, ms4) = GetImage("Slit");
+                        w2k.Duration = TimeSpan.FromMilliseconds(GetIntValue("Slit animation duration (ms)"));
+                        if (GetBoolValue("Server boot screen"))
+                        {
+                            w2k.LogoImage.Source = w2kgs;
+                            w2k.SlitA.Source = w2kss;
+                            w2k.SlitB.Source = w2kss;
+                            w2k.progressColor = GetColorValue("Progress (Server)");
                         }
                         else
+                        {
+                            w2k.LogoImage.Source = w2kg;
+                            w2k.SlitA.Source = w2ks;
+                            w2k.SlitB.Source = w2ks;
+                            w2k.progressColor = GetColorValue("Progress (Professional)");
+                        }
+                        w2k.increments = GetProgressorValue("Blocks progress");
+                        w2k.Closing += (_, _) =>
+                        {
+                            ms1.Close();
+                            ms2.Close();
+                            ms3.Close();
+                            ms4.Close();
+                        };
+                        break;
+                    case Simulator.WindowsNT:
+                        w = new WinNT()
+                        {
+                            OsInfo = GetStringValue("OS information"),
+                            HardInfo = GetStringValue("Computer information"),
+                            Background = new SolidColorBrush(GetColorValue("Background")),
+                            Foreground = new SolidColorBrush(GetColorValue("Foreground"))
+                        };
+                        break;
+                    case Simulator.WindowsVistaNative:
+                        var selVar = GetChoice("Variant")?.SelectedValue;
+
+                        var (wvg, msv) = GetImage("Graphic");
+                        var (gvr, ms6) = GetImage("Graphic (RTM)");
+                        var (hbg, ms7) = GetImage("Progress bar");
+                        var (hgg, ms8) = GetImage("Progress bar (glow)");
+                        w = new WinVista()
+                        {
+                            ShowBottomText = selVar == "RTM" || GetBoolValue("Resume from hibernation"),
+                            Hibernation = GetBoolValue("Resume from hibernation")
+                        };
+                        if (w is WinVista wv)
+                        {
+                            wv.Graphic.Source = selVar == "RTM" ? gvr : wvg;
+                            wv.BottomText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text") : GetStringValue("Startup text");
+                            wv.BottomText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
+                            if (GetBoolValue("Resume from hibernation"))
+                            {
+                                wv.Bar.Source = hbg;
+                                wv.BarL.Source = hbg;
+                                wv.BarR.Source = hbg;
+                                wv.Glow.Source = hgg;
+                            }
+                            if (GetFontValue("Bottom text font") != null)
+                            {
+                                wv.BottomText.FontFamily = new FontFamily(GetFontValue("Bottom text font")?.FontFamily);
+                                wv.BottomText.FontSize = GetFontValue("Bottom text font")?.FontSize ?? 0.0;
+                            }
+                        }
+                        w.Closed += (_, _) =>
+                        {
+                            msv.Close();
+                            ms6.Close();
+                            ms7.Close();
+                            ms8.Close();
+                        };
+                        break;
+                    case Simulator.Windows7:
+                        w = new Win7()
+                        {
+                            Graphic = GetImageValue("Graphic"),
+                            LoopFrame = GetIntValue("Loop start frame"),
+                            FrameDelay = GetIntValue("Frame delay (ms)"),
+                            InitialDelay = !GetBoolValue("Resume from hibernation")
+                        };
+                        if (w is Win7 w7)
+                        {
+                            w7.StartupText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text") : GetStringValue("Startup text");
+                            w7.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
+                            w7.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
+                            w7.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
+                            w7.CopyrightText.Text = GetStringValue("Copyright");
+                            if (GetFontValue("Center text font") != null && GetFontValue("Copyright text font") != null)
+                            {
+                                w7.StartupText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
+                                w7.StartupText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
+                                w7.CopyrightText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
+                                w7.CopyrightText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
+                            }
+                        }
+                        break;
+                    case Simulator.Windows1to2:
+                        w = new Win1()
+                        {
+                            LogoData = GetDataValue("Logo"),
+                            OSName = GetStringValue("Operating system"),
+                            Version = GetStringValue("Version"),
+                            Copyright = GetStringValue("Copyright"),
+                            Trademark = GetStringValue("Trademark"),
+                            Background = new SolidColorBrush(GetColorValue("Background")),
+                            Foreground = new SolidColorBrush(GetColorValue("Foreground")),
+                            FrameDelay = GetIntValue("Frame delay (ms)")
+                        };
+                        break;
+                    case Simulator.Windows3:
+                        w = new Win3()
+                        {
+                            OS = GetStringValue("Operating system"),
+                            Version = GetStringValue("Version"),
+                            Copyright = GetStringValue("Copyright"),
+                            Graphic = GetImageValue("Graphic"),
+                            Background = new SolidColorBrush(GetColorValue("Background")),
+                            Foreground = new SolidColorBrush(GetColorValue("Foreground")),
+                            Dither = GetColorValue("Dither pattern"),
+                            Shading = GetColorValue("Shading"),
+                            ThreePointOne = GetBoolValue("ThreePointOne")
+                        };
+
+                        if (w is Win3 w3)
+                        {
+                            if (!GetBoolValue("ThreePointOne") && GetFontValue("Center text font") != null && GetFontValue("Version text font") != null && GetFontValue("Copyright font") != null)
+                            {
+                                w3.CenterText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
+                                w3.CenterText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
+                                w3.VersionText.FontFamily = new FontFamily(GetFontValue("Version text font")?.FontFamily);
+                                w3.VersionText.FontSize = GetFontValue("Version text font")?.FontSize ?? 0.0;
+                                w3.BottomText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
+                                w3.BottomText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
+                            }
+                        }
+                        break;
+                    default:
+                        TaskDialogOptions config = new()
+                        {
+                            Owner = Window.GetWindow(parent),
+                            MainInstruction = "Simulator error",
+                            Content = "This simulator has not been implemented in this version of Windows Bootscreen Simulator Plus",
+                            CustomButtons = ["OK"],
+                            MainIcon = TaskDialogIcon.Error,
+                            Title = "Windows Bootscreen Simulator Plus"
+                        };
+                        TaskDialog.Show(config);
+                        return null;
+                }
+                if (up.Bools["Blank secondary monitors"])
+                {
+                    foreach (var screen in Screen.AllScreens)
+                    {
+                        if (screen.Primary) continue;
+                        Window bl = CreateBlankWindow(screen, formCursor);
+                        bl.Show();
+                        bl.WindowState = WindowState.Maximized;
+                        bl.MouseRightButtonUp += (_, _) => WbssCommon.OneToOne(w);
+                        bl.KeyDown += (_, e) => WbssCommon.CheckKey(w, e);
+                        bl.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
+                        var closeCall = false;
+                        var ignore = false;
+                        bl.Closing += (_, _) =>
+                        {
+                            if (w.IsVisible && w.IsLoaded && !closeCall && !ignore)
+                            {
+                                closeCall = true;
+                                w.Close();
+                            }
+                        };
+                        bl.Closed += (_, _) => App.CheckWindows();
+                        w.Closed += (_, _) =>
+                        {
+                            if (bl.IsVisible && bl.IsLoaded && !closeCall)
+                            {
+                                closeCall = true;
+                                bl.Close();
+                            }
+                        };
+
+                        if (!up.Bools["Fullscreen"])
                         {
                             ignore = true;
                             bl.Close();
                         }
-                    };
-                    if (Screen.PrimaryScreen != null)
-                    {
-                        var bnds = Screen.PrimaryScreen.Bounds;
-                        w.WindowStartupLocation = WindowStartupLocation.Manual;
-                        w.Left = bnds.Left;
-                        w.Top = bnds.Top;
-                    }
-                }
-            }
-            w.WindowStyle = up.Bools["Fullscreen"] ? WindowStyle.None : WindowStyle.SingleBorderWindow;
-            w.WindowState = up.Bools["Fullscreen"] ? WindowState.Maximized : WindowState.Normal;
-            if (w.FindName("VBox") is Viewbox vb)
-            {
-                vb.Stretch = up.SelectedStretchMode switch
-                {
-                    UserPreferences.StretchMode.Fill => Stretch.Fill,
-                    UserPreferences.StretchMode.NoStretch => Stretch.None,
-                    UserPreferences.StretchMode.Uniform => Stretch.Uniform,
-                    _ => Stretch.None
-                };
 
-                if (up.Enums["Scale filtering"] is UserPreferences.ScaleFilter sf)
-                {
-                    if (sf == UserPreferences.ScaleFilter.NearestNeighbor)
-                    {
-                        RenderOptions.SetBitmapScalingMode(vb, BitmapScalingMode.NearestNeighbor);
-                    }
-                    else if (sf == UserPreferences.ScaleFilter.HighQuality)
-                    {
-                        RenderOptions.SetBitmapScalingMode(vb, BitmapScalingMode.HighQuality);
+                        w.StateChanged += (_, _) =>
+                        {
+                            if (w.WindowState == WindowState.Maximized && w.WindowStyle == WindowStyle.None)
+                            {
+                                ignore = false;
+                                bl = CreateBlankWindow(screen, formCursor);
+                                bl.Show();
+                                bl.WindowState = WindowState.Maximized;
+                                bl.MouseRightButtonUp += (_, _) => WbssCommon.OneToOne(w);
+                                bl.KeyDown += (_, e) => WbssCommon.CheckKey(w, e);
+                                bl.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
+                            }
+                            else
+                            {
+                                ignore = true;
+                                bl.Close();
+                            }
+                        };
+                        if (Screen.PrimaryScreen != null)
+                        {
+                            var bnds = Screen.PrimaryScreen.Bounds;
+                            w.WindowStartupLocation = WindowStartupLocation.Manual;
+                            w.Left = bnds.Left;
+                            w.Top = bnds.Top;
+                        }
                     }
                 }
+                w.WindowStyle = up.Bools["Fullscreen"] ? WindowStyle.None : WindowStyle.SingleBorderWindow;
+                w.WindowState = up.Bools["Fullscreen"] ? WindowState.Maximized : WindowState.Normal;
+                if (w.FindName("VBox") is Viewbox vb)
+                {
+                    vb.Stretch = up.SelectedStretchMode switch
+                    {
+                        UserPreferences.StretchMode.Fill => Stretch.Fill,
+                        UserPreferences.StretchMode.NoStretch => Stretch.None,
+                        UserPreferences.StretchMode.Uniform => Stretch.Uniform,
+                        _ => Stretch.None
+                    };
+
+                    if (up.Enums["Scale filtering"] is UserPreferences.ScaleFilter sf)
+                    {
+                        if (sf == UserPreferences.ScaleFilter.NearestNeighbor)
+                        {
+                            RenderOptions.SetBitmapScalingMode(vb, BitmapScalingMode.NearestNeighbor);
+                        }
+                        else if (sf == UserPreferences.ScaleFilter.HighQuality)
+                        {
+                            RenderOptions.SetBitmapScalingMode(vb, BitmapScalingMode.HighQuality);
+                        }
+                    }
+                }
+                w.MouseRightButtonUp += (_, _) => WbssCommon.OneToOne(w);
+                w.KeyDown += (_, e) => WbssCommon.CheckKey(w, e);
+                w.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
+                w.Cursor = formCursor;
+                w.Closed += (_, _) => App.CheckWindows();
+                return w;
             }
-            w.MouseRightButtonUp += (_, _) => WbssCommon.OneToOne(w);
-            w.KeyDown += (_, e) => WbssCommon.CheckKey(w, e);
-            w.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
-            w.Cursor = formCursor;
-            w.Closed += (_, _) => App.CheckWindows();
-            return w;
+            catch (Exception ex)
+            {
+                Program.Crash(ex);
+                return null;
+            }
         }
 
         private Window CreateBlankWindow(Screen screen, System.Windows.Input.Cursor formCursor)
@@ -585,6 +616,10 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Background", Color.FromRgb(0, 0, 0));
                     SetValue("Loading bar size", 15);
                     SetValue("Line thickness", 2);
+                    SetValue("Enable BGRT", false);
+                    SetValue("Graphic", Properties.Resources.dummy, true);
+                    SetValue("Logo offset", 180);
+                    SetValue("Progress bar offset", 140);
                     HideValue("Delay");
                     break;
                 case Simulator.Windows2000:

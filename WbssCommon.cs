@@ -189,6 +189,7 @@ namespace WindowsBootscreenSimulatorPlus
             }
         }
 
+#pragma warning disable CS0162
         public static bool[,]? GetLetter(char letter)
         {
             for (int e = 0; e < 20; e++)
@@ -238,8 +239,10 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     Debug.WriteLine("[DEBUG] Failed to write to character cache!");
                 }
+                return output; // this line is what the warning surpression is for
             }
             return null;
         }
+#pragma warning restore CS0162
     }
 }

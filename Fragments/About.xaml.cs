@@ -94,5 +94,10 @@ namespace WindowsBootscreenSimulatorPlus
                 });
             }).Start();
         }
+
+        private void BugReportButton_Click(object sender, RoutedEventArgs e)
+        {
+            Program.SendReport(null);
+        }
     }
 }

@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using Color = System.Windows.Media.Color;
@@ -24,6 +25,9 @@ namespace WindowsBootscreenSimulatorPlus
         public int DotSize { get; init; }
         public int WinLogoSize { get; init; }
         public int LineThickness { get; init; }
+        public required bool CustGraphic { get; set; }
+        public int LogoOffset { get; init; }
+        public int SpinnerOffset { get; init; }
 
         public Win10()
         {
@@ -31,17 +35,17 @@ namespace WindowsBootscreenSimulatorPlus
         }
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            if (LogoSize <= 0) return;
-            ElevenLoader.Width = DoubleSize;
-            ElevenLoader.Height = DoubleSize;
-            TenLoader.Width = LogoSize;
-            TenLoader.Height = LogoSize;
-            LogoBox.Width = WinLogoSize;
-            LogoBox.Height = WinLogoSize;
-            CrossRect1.Width = LineThickness;
-            CrossRect2.Height = LineThickness;
-            SquareLogo.Visibility = Win11Mode ? Visibility.Visible : Visibility.Collapsed;
-            TiltLogo.Visibility = !Win11Mode ? Visibility.Visible : Visibility.Collapsed;
+            SquareLogo.Visibility = (Win11Mode && !CustGraphic) ? Visibility.Visible : Visibility.Collapsed;
+            TiltLogo.Visibility = (!Win11Mode && !CustGraphic) ? Visibility.Visible : Visibility.Collapsed;
+            BootGraphicData.Visibility = CustGraphic ? Visibility.Visible : Visibility.Collapsed;
+            LogoBox.Margin = new Thickness(0, LogoOffset, 0, 0);
+            ElevenLoader.Margin = new Thickness(0, 0, 0, SpinnerOffset);
+            TenLoader.Margin = new Thickness(0, 0, 0, SpinnerOffset);
+            if (CustGraphic)
+            {
+                CrossRect1.Visibility = Visibility.Hidden;
+                CrossRect2.Visibility = Visibility.Hidden;
+            }
             if (DotSize >= 0)
             {
                 for (int i = 1; i <= 5; i++)
@@ -104,6 +108,15 @@ namespace WindowsBootscreenSimulatorPlus
                     return;
                 }
             }).Start();
+            if (LogoSize <= 0) return;
+            ElevenLoader.Width = DoubleSize;
+            ElevenLoader.Height = DoubleSize;
+            TenLoader.Width = LogoSize;
+            TenLoader.Height = LogoSize;
+            LogoBox.Width = WinLogoSize;
+            LogoBox.Height = WinLogoSize;
+            CrossRect1.Width = LineThickness;
+            CrossRect2.Height = LineThickness;
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)

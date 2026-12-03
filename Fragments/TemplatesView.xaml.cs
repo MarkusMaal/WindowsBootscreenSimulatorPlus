@@ -149,7 +149,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             }
         }
 
-        public static void ShowError(Window w, Exception ex)
+        public static void ShowError(Window w, Exception ex, TaskDialogIcon icon = TaskDialogIcon.Error)
         {
             TaskDialogOptions config = new()
             {
@@ -158,7 +158,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 Content = ex.Message,
                 FooterText = "Source: " + ex.Source,
                 CustomButtons = ["OK"],
-                MainIcon = TaskDialogIcon.Error
+                MainIcon = icon
             };
             TaskDialog.Show(config);
         }

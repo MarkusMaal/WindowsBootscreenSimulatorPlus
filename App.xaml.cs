@@ -67,10 +67,10 @@ namespace WindowsBootscreenSimulatorPlus
                         changes = release.Body.Split('\n')[0].TrimEnd('\r'); 
                     }
                 }
-                if (!double.TryParse($"{majorVer}.{minorVer}", genericCulture, out var assVer)) return;
+                if (!double.TryParse($"{majorVer}.{minorVer}", genericCulture, out var asmVer)) return;
                 Dispatcher.Invoke(() =>
                 {
-                    if (maxVer > assVer)
+                    if (maxVer > asmVer)
                     {
                         TaskDialogOptions opt = new()
                         {

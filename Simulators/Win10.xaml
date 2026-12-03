@@ -14,9 +14,12 @@
     RenderOptions.EdgeMode="Unspecified"
     RenderOptions.BitmapScalingMode="HighQuality">
         <Grid Name="RootGrid" Width="1024" Height="768">
-            <Viewbox Name="LogoBox" Height="130" Width="130" Margin="0,0,0,260">
+            <Viewbox Name="LogoBox" Height="130" Width="130" Margin="0,180,0,0" VerticalAlignment="Top">
                 <Grid>
-                <Rectangle Name="SquareLogo" Width="130" Height="130" Margin="0,0,0,0" VerticalAlignment="Top" Visibility="Visible">
+                <Image Source="/Resources/bug.png" Name="BootGraphicData" Width="130" Height="130" Margin="0,0,0,0" VerticalAlignment="Top" Visibility="Visible">
+                        
+                </Image>
+                <Rectangle Name="SquareLogo" Width="130" Height="130" Margin="0,0,0,0" VerticalAlignment="Top" Visibility="Collapsed">
                     <Rectangle.Fill>
                         <LinearGradientBrush>
                             <GradientStop Color="#1493DF" Offset="0"></GradientStop>
