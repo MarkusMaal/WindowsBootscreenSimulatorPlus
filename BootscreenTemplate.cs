@@ -271,7 +271,7 @@ namespace WindowsBootscreenSimulatorPlus
                     };
                     if (w is WinXP wxp)
                     {
-                        if (GetIntValue("Vertical throbber margin") >= 0 && GetIntValue("Horizontal throbber magin") >=0)
+                        if (GetIntValue("Vertical throbber margin") >= 0 && GetIntValue("Horizontal throbber margin") >=0)
                             wxp.ThrobberBar.Margin = new Thickness(GetIntValue("Horizontal throbber margin"), GetIntValue("Vertical throbber margin"), 0, 0);
                         if (GetIntValue("Segment count") >= 0)
                             wxp.ThrobberBar.Clip = new RectangleGeometry(new Rect(0, 0, 8 * GetIntValue("Segment count"), 9));
@@ -456,7 +456,13 @@ namespace WindowsBootscreenSimulatorPlus
             w.WindowState = up.Bools["Fullscreen"] ? WindowState.Maximized : WindowState.Normal;
             if (w.FindName("VBox") is Viewbox vb)
             {
-                vb.Stretch = up.Bools["Stretch"] ? Stretch.Fill : Stretch.Uniform;
+                vb.Stretch = up.SelectedStretchMode switch
+                {
+                    UserPreferences.StretchMode.Fill => Stretch.Fill,
+                    UserPreferences.StretchMode.NoStretch => Stretch.None,
+                    UserPreferences.StretchMode.Uniform => Stretch.Uniform,
+                    _ => Stretch.None
+                };
 
                 if (up.Enums["Scale filtering"] is UserPreferences.ScaleFilter sf)
                 {
@@ -470,6 +476,9 @@ namespace WindowsBootscreenSimulatorPlus
                     }
                 }
             }
+            w.MouseRightButtonUp += (_, _) => WbssCommon.OneToOne(w);
+            w.KeyDown += (_, e) => WbssCommon.CheckKey(w, e);
+            w.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
             w.Cursor = formCursor;
             w.Closed += (_, _) => App.CheckWindows();
             return w;

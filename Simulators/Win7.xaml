@@ -4,10 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus"
-        mc:Ignorable="d" WindowStyle="None" Loaded="Window_Loaded" KeyDown="Window_KeyDown"
-        Title="Windows 7 Bootscreen Simulator" Width="1024" Height="768" MouseDoubleClick="Window_MouseDoubleClick"
-        Closing="Window_Closing"
-        MouseRightButtonUp="Window_MouseRightButtonUp">
+        mc:Ignorable="d" WindowStyle="None" Loaded="Window_Loaded"
+        Title="Windows 7 Bootscreen Simulator" Width="1024" Height="768"
+        Closing="Window_Closing">
     <Grid Background="Black">
         <Viewbox Stretch="Uniform" Name="VBox"
            SnapsToDevicePixels="True"

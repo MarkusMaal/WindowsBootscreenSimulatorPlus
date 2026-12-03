@@ -29,6 +29,20 @@ namespace WindowsBootscreenSimulatorPlus
             set => Enums["Scale filtering"] = value;
         }
 
+        [JsonInclude]
+        public StretchMode SelectedStretchMode
+        {
+            get => (StretchMode)Enums["Stretch mode"];
+            set => Enums["Stretch mode"] = value;
+        }
+
+        public enum StretchMode
+        {
+            Uniform,
+            Fill,
+            NoStretch
+        };
+
         public enum Theme
         {
             Dark,
@@ -46,10 +60,10 @@ namespace WindowsBootscreenSimulatorPlus
         {
             using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
             var value = key == null || key?.GetValue("AppsUseLightTheme") is int i && i > 0;
-            Bools.Add("Stretch", false);
             Bools.Add("Fullscreen", false);
             Bools.Add("Show cursor", true);
             Bools.Add("Automatically check for updates", true);
+            Enums.Add("Stretch mode", StretchMode.Uniform);
             Enums.Add("Theme preference", value ? Theme.Light : Theme.Dark);
             Enums.Add("Scale filtering", ScaleFilter.Auto);
         }
@@ -75,6 +89,7 @@ namespace WindowsBootscreenSimulatorPlus
                 paletteHelper.SetTheme(theme);
             }
             if (c is ScaleFilter) c = (ScaleFilter)value;
+            if (c is StretchMode) c = (StretchMode)value;
             Enums[key] = c;
         }
 
@@ -143,6 +158,7 @@ namespace WindowsBootscreenSimulatorPlus
             if (data == null) return;
             Bools = data.Bools;
             Enums = data.Enums;
+            Bools.Remove("Stretch");
             Bools.TryAdd("Automatically check for updates", true);
         }
     }

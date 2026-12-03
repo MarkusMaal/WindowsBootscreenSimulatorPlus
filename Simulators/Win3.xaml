@@ -5,9 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Simulators"
         mc:Ignorable="d"  DataContext="{Binding RelativeSource={RelativeSource Self}}"
-        Background="Black" Foreground="White"
-        MouseRightButtonUp="Window_MouseRightButtonUp" MouseDoubleClick="Window_MouseDoubleClick" KeyDown="Window_KeyDown"
-        Title="Windows 3.x bootscreen simulator" Height="480" Width="640" Loaded="Window_Loaded">
+        Background="Black" Foreground="White" Title="Windows 3.x bootscreen simulator"
+        Height="480" Width="640" Loaded="Window_Loaded">
     <Viewbox d:Stretch="Fill" Name="VBox"
        SnapsToDevicePixels="True"
        UseLayoutRounding="True"

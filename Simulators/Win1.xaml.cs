@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -26,12 +25,13 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             var bgCol = ((SolidColorBrush)Background).Color;
             var fgCol = ((SolidColorBrush)Foreground).Color;
             Background = new SolidColorBrush(Colors.Black);
+            BgGrid.Background = new SolidColorBrush(Colors.Black);
             new Thread(() =>
             {
                 Thread.Sleep(128);
                 for (int i = 0; i < 8; i++)
                 {
-                    Dispatcher.Invoke(() => InterleaveLogo(i));
+                    Dispatcher.Invoke(() => InterleaveLogo(i, bgCol));
                     Thread.Sleep(FrameDelay);
                 }
             }).Start();
@@ -48,12 +48,12 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                     var bottomText = WbssCommon.DrawCharacters(bgCol, fgCol, lines, 8 * lines[0].Length, lines.Length * 8);
                     BottomText.Source = bottomText;
                     BottomText.Width = lines[0].Length * 4;
-                    Background = new SolidColorBrush(bgCol);
+                    BgGrid.Background = new SolidColorBrush(bgCol);
                 });
             }).Start();
         }
 
-        private void InterleaveLogo(int shift)
+        private void InterleaveLogo(int shift, Color background)
         {
 
             var outputWidth = 81;
@@ -63,7 +63,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             var scanLine2 = LogoData.Skip(67 * 36 / 2).Take(67 * 36 / 2).ToArray();
 
             List<Color> colorPalette = [];
-            colorPalette.Add(((SolidColorBrush)Background).Color);
+            colorPalette.Add(background);
             colorPalette.Add(Colors.Black);
             colorPalette.Add(Colors.White);
             colorPalette.Add(((SolidColorBrush)Foreground).Color);
@@ -86,9 +86,5 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
             LogoTest.Source = BitmapSource.Create(outputWidth * 4, 36, 1.0, 1.0, PixelFormats.Indexed2, new BitmapPalette(colorPalette), pixels.ToArray(), outputWidth);
         }
-
-        private void Window_MouseRightButtonUp(object sender, MouseButtonEventArgs e) => WbssCommon.ResetWindow(this, new Size(659, 413));
-        public void Window_KeyDown(object sender, KeyEventArgs e) => WbssCommon.CheckKey(this, e);
-        private void Window_MouseDoubleClick(object sender, MouseButtonEventArgs e) => WbssCommon.MouseDoubleClick(this);
     }
 }

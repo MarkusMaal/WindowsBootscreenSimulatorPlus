@@ -1,8 +1,5 @@
-﻿using System.IO;
-using System.Windows;
-using System.Windows.Input;
+﻿using System.Windows;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace WindowsBootscreenSimulatorPlus.Simulators
 {
@@ -18,10 +15,6 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         {
             InitializeComponent();
         }
-
-        private void Window_MouseRightButtonUp(object sender, MouseButtonEventArgs e) => WbssCommon.ResetWindow(this, new Size(1024, 768));
-        public void Window_KeyDown(object sender, KeyEventArgs e) => WbssCommon.CheckKey(this, e);
-        private void Window_MouseDoubleClick(object sender, MouseButtonEventArgs e) => WbssCommon.MouseDoubleClick(this);
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {

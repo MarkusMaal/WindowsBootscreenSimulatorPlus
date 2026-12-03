@@ -1,8 +1,12 @@
-﻿using System.Diagnostics;
+﻿using Microsoft.Win32;
+using System.Diagnostics;
+using System.IO;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using TaskDialogInterop;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -16,6 +20,23 @@ namespace WindowsBootscreenSimulatorPlus
             w.Width = size.Width;
             w.Height = size.Height;
             w.WindowStyle = bck;
+        }
+
+        public static void OneToOne(Window w)
+        {
+            if (w.FindName("VBox") is not Viewbox vb) return;
+            switch (vb.Stretch)
+            {
+                case Stretch.Fill:
+                    vb.Stretch = Stretch.None;
+                    break;
+                case Stretch.None:
+                    vb.Stretch = Stretch.Uniform;
+                    break;
+                case Stretch.Uniform:
+                    vb.Stretch = Stretch.Fill;
+                    break;
+            }
         }
 
         public static void MouseDoubleClick(Window w)
@@ -34,8 +55,58 @@ namespace WindowsBootscreenSimulatorPlus
 
         public static void CheckKey(Window w, KeyEventArgs e)
         {
+            if (e.Key == Key.F2)
+            {
+                if (w.FindName("VBox") is not Viewbox vb) return;
+                if (vb.Child is not Visual v) return;
+                SaveFileDialog ofd = new()
+                {
+                    Filter = "Portable Network Graphics (*.png)|*.png",
+                    InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
+                    Title = "Save screenshot as.."
+                };
+                if (ofd.ShowDialog() != true) return;
+                ScreenShot(ofd.FileName, v);
+            }
             if ((e.Key != Key.Escape) && (e.Key != Key.F7)) return;
             w.Close();
+        }
+
+        public static void ScreenShot(string saveAs, Visual target)
+        {
+            Rect bounds = VisualTreeHelper.GetDescendantBounds(target);
+
+            RenderTargetBitmap renderTargetBitmap = new((int)bounds.Width, (int)bounds.Height, 96, 96, PixelFormats.Pbgra32);
+            renderTargetBitmap.Render(target);
+
+            PngBitmapEncoder png = new();
+            png.Frames.Add(BitmapFrame.Create(renderTargetBitmap));
+            TaskDialogOptions config;
+            try
+            {
+                using Stream stm = File.Create(saveAs);
+                png.Save(stm);
+                stm.Close();
+                config = new()
+                {
+                    Owner = Window.GetWindow(target),
+                    MainInstruction = "Success",
+                    Content = "Screenshot was saved successfully",
+                    CustomButtons = ["OK"],
+                    MainIcon = TaskDialogIcon.Information
+                };
+            } catch (UnauthorizedAccessException)
+            {
+                config = new()
+                {
+                    Owner = Window.GetWindow(target),
+                    MainInstruction = "Screenshot was not saved",
+                    Content = "Make sure you have write access to the destination folder",
+                    CustomButtons = ["OK"],
+                    MainIcon = TaskDialogIcon.Error
+                };
+            }
+            TaskDialog.Show(config);
         }
 
         public static BitmapSource? DrawCharacters(Color background, Color foreground, string[] lines, int width, int height)

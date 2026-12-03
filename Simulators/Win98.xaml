@@ -4,9 +4,8 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus" Icon="/Resources/logo.png"
-        mc:Ignorable="d" WindowStyle="None" Loaded="Window_Loaded" Background="Black" KeyDown="Window_KeyDown"
-        Title="9x Bootscreen Simulator" Height="400" Width="640" MouseDoubleClick="Window_MouseDoubleClick"
-        MouseRightButtonUp="Window_MouseRightButtonUp">
+        mc:Ignorable="d" WindowStyle="None" Loaded="Window_Loaded" Background="Black"
+        Title="9x Bootscreen Simulator" Height="400" Width="640">
     <Viewbox Stretch="Uniform" Name="VBox"
        SnapsToDevicePixels="True"
        UseLayoutRounding="True"
