@@ -68,7 +68,7 @@ namespace WindowsBootscreenSimulatorPlus
                     }
                 }
                 if (!double.TryParse($"{majorVer}.{minorVer}", genericCulture, out var asmVer)) return;
-                asmVer += 0.01 * assemblyVer.Build;
+                asmVer += 0.001 * assemblyVer.Build;
                 Dispatcher.Invoke(() =>
                 {
                     if (maxVer > asmVer)
