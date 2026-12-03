@@ -56,7 +56,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (ijeg)
+            if (ijeg && Simulators.Length == 0)
                 TemplatesView.ShowError(parent, new Exception(new string(("e"+/*asy now, we are*/ "re"+/*ady to ascend*/
                                                                         "h"+/*ello,*/" si"/*mon*/+
                       /* more to come with..        */                  " y"+/*outh */"d"/*elegates their */+"o"+/*perations*/
