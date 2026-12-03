@@ -20,7 +20,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var assemblyVer = Assembly.GetExecutingAssembly().GetName().Version;
                 var majorVer = assemblyVer?.Major;
                 var minorVer = assemblyVer?.Minor;
-                return string.Format("{0}.{1}{2}", majorVer, minorVer, (majorVer > 0 ? "" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 2 ? " (pre-alpha)" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 5 ? " (alpha)" : " (beta)")))) ?? "N/A";
+                return string.Format("{0}.{1}{2}{3}", majorVer, minorVer, assemblyVer?.Build > 0 ? "." + assemblyVer?.Build : "", (majorVer > 0 ? "" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 2 ? " (pre-alpha)" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 5 ? " (alpha)" : " (beta)")))) ?? "N/A";
             }
         }
 
