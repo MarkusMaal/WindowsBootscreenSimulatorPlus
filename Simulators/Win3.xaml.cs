@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
+using Color = System.Windows.Media.Color;
 
 namespace WindowsBootscreenSimulatorPlus.Simulators
 {
@@ -52,8 +53,8 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             {
                 MsftLogo.Width = logoBitmap.PixelWidth;
                 MsftLogo.Height = logoBitmap.PixelHeight;
-                MsftLogo.HorizontalAlignment = HorizontalAlignment.Center;
-                MsftLogo.VerticalAlignment = VerticalAlignment.Center;
+                MsftLogo.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
+                MsftLogo.VerticalAlignment = System.Windows.VerticalAlignment.Center;
                 Win3Grid.Background = new SolidColorBrush(cols[0]);
                 BottomText.Visibility = Visibility.Hidden;
                 RegisteredTrademarkLabel.Visibility = Visibility.Hidden;

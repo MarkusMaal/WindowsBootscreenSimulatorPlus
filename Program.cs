@@ -1,6 +1,8 @@
 ﻿using System.Diagnostics;
 using System.Reflection;
 using TaskDialogInterop;
+using TaskDialog = TaskDialogInterop.TaskDialog;
+using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
 
 namespace WindowsBootscreenSimulatorPlus
 {

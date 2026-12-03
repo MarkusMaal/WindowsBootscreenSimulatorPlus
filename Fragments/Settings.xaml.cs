@@ -1,5 +1,10 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using Application = System.Windows.Application;
+using CheckBox = System.Windows.Controls.CheckBox;
+using Label = System.Windows.Controls.Label;
+using RadioButton = System.Windows.Controls.RadioButton;
+using UserControl = System.Windows.Controls.UserControl;
 
 namespace WindowsBootscreenSimulatorPlus.Fragments
 {

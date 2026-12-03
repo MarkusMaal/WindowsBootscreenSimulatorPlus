@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using Cursors = System.Windows.Input.Cursors;
 
 namespace WindowsBootscreenSimulatorPlus
 {

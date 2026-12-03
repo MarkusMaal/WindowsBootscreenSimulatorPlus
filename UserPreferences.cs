@@ -62,6 +62,8 @@ namespace WindowsBootscreenSimulatorPlus
             var value = key == null || key?.GetValue("AppsUseLightTheme") is int i && i > 0;
             Bools.Add("Fullscreen", false);
             Bools.Add("Show cursor", true);
+            Bools.Add("Enable easter eggs", true);
+            Bools.Add("Blank secondary monitors", false);
             Bools.Add("Automatically check for updates", true);
             Enums.Add("Stretch mode", StretchMode.Uniform);
             Enums.Add("Theme preference", value ? Theme.Light : Theme.Dark);
@@ -160,6 +162,8 @@ namespace WindowsBootscreenSimulatorPlus
             Enums = data.Enums;
             Bools.Remove("Stretch");
             Bools.TryAdd("Automatically check for updates", true);
+            Bools.TryAdd("Enable easter eggs", true);
+            Bools.TryAdd("Blank secondary monitors", false);
         }
     }
 }

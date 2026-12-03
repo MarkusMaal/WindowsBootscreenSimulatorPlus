@@ -1,5 +1,4 @@
-﻿using ColorFontPickerWPF;
-using MaterialDesignThemes.Wpf;
+﻿using MaterialDesignThemes.Wpf;
 using Microsoft.Win32;
 using System.Diagnostics;
 using System.IO;
@@ -10,6 +9,24 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using TaskDialogInterop;
 using WindowsBootscreenSimulatorPlus.Fragments;
+using Application = System.Windows.Application;
+using Button = System.Windows.Controls.Button;
+using CheckBox = System.Windows.Controls.CheckBox;
+using Color = System.Windows.Media.Color;
+using ComboBox = System.Windows.Controls.ComboBox;
+using DataFormats = System.Windows.DataFormats;
+using DragDropEffects = System.Windows.DragDropEffects;
+using DragEventArgs = System.Windows.DragEventArgs;
+using FontFamily = System.Windows.Media.FontFamily;
+using GroupBox = System.Windows.Controls.GroupBox;
+using Image = System.Windows.Controls.Image;
+using Label = System.Windows.Controls.Label;
+using NumericUpDown = MaterialDesignThemes.Wpf.NumericUpDown;
+using OpenFileDialog = Microsoft.Win32.OpenFileDialog;
+using Rectangle = System.Windows.Shapes.Rectangle;
+using TaskDialog = TaskDialogInterop.TaskDialog;
+using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
+using TextBox = System.Windows.Controls.TextBox;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -115,7 +132,7 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     ItemsSource = items,
                     SelectedIndex = bsT.GetChoice(c)?.SelectedIndex ?? -1,
-                    HorizontalAlignment = HorizontalAlignment.Stretch
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Stretch
                 };
 
                 cb.SetValue(Grid.ColumnProperty, 1);
@@ -153,8 +170,10 @@ namespace WindowsBootscreenSimulatorPlus
                         cb.Value = e.OldValue;
                 };
                 cb.Margin = new Thickness(0, 0, 10, 10);
-                Mw1.TemplateNumbers.Children.Add(l);
-                Mw1.TemplateNumbers.Children.Add(cb);
+                var sp = new StackPanel() { Orientation = System.Windows.Controls.Orientation.Horizontal };
+                sp.Children.Add(l);
+                sp.Children.Add(cb);
+                Mw1.TemplateNumbers.Children.Add(sp);
             }
 
             foreach (var key in bsT.GetAllColorKeys())
@@ -162,7 +181,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var sp = new Grid()
                 {
                     Margin = new Thickness(10),
-                    HorizontalAlignment = HorizontalAlignment.Left,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
                 };
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
@@ -181,23 +200,28 @@ namespace WindowsBootscreenSimulatorPlus
                 };
                 rect.MouseUp += (_, _) =>
                 {
-                    ColorDialog cD = new()
+                    var color = bsT.GetColorValue(key);
+                    // process all colors used by this preset as int values for ColorDialog
+                    List<int> intCols = [];
+                    foreach (var cc in bsT.GetAllColorKeys())
                     {
-                        SelectedColor = bsT.GetColorValue(key),
-                        
-                    };
-                    if (((ColorPickerControl)((Grid)((Grid)cD.Content).Children[0]).Children[0]).FindName("SaveColorButton") is Button sCB)
-                    {
-                        sCB.Content = "Save color";
+                        var item = bsT.GetColorValue(cc);
+                        var intCol = (int)item.R;
+                        intCol += item.G * 0x100;
+                        intCol += item.B * 0x10000;
+                        intCols.Add(intCol);
                     }
-                    cD.Background = this.Background;
-                    cD.Foreground = this.Foreground;
-                    cD.Height *= 1.25;
-
-                    if (cD.ShowDialog() == true)
+                    System.Windows.Forms.ColorDialog cD = new()
                     {
-                        bsT.SetValue(key, cD.SelectedColor);
-                        rect.Fill = new SolidColorBrush(cD.SelectedColor);
+                        Color = System.Drawing.Color.FromArgb(color.A, color.R, color.G, color.B),
+                        FullOpen = true,
+                        CustomColors = [.. intCols],
+                    };
+                    if (cD.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+                    {
+                        var outputCol = Color.FromArgb(cD.Color.A, cD.Color.R, cD.Color.G, cD.Color.B);
+                        bsT.SetValue(key, outputCol);
+                        rect.Fill = new SolidColorBrush(outputCol);
                     }
 
                 };
@@ -211,7 +235,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var sp = new Grid()
                 {
                     Margin = new Thickness(10),
-                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Stretch,
                 };
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
@@ -224,7 +248,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var txt = new TextBox()
                 {
                     Text = bsT.GetStringValue(s),
-                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Stretch,
                     Margin = new Thickness(5, 0, 5, 0)
                 };
                 txt.TextChanged += (sender, e) =>
@@ -241,7 +265,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var sp = new Grid()
                 {
                     Margin = new Thickness(10),
-                    HorizontalAlignment = HorizontalAlignment.Left,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
                 };
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
@@ -254,46 +278,28 @@ namespace WindowsBootscreenSimulatorPlus
                 var btn = new Button()
                 {
                     Content = "Change",
-                    HorizontalAlignment = HorizontalAlignment.Left,
-                    HorizontalContentAlignment = HorizontalAlignment.Left,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                    HorizontalContentAlignment = System.Windows.HorizontalAlignment.Left,
                     Margin = new Thickness(0,5,0,0)
                 };
                 btn.Click += (_, _) =>
                 {
-                    FontDialog fontDialog = new();
-                    var font = bsT.GetFontValue(key);
-                    fontDialog.SelectedFont = new Font()
+                    FontDialog fontDialog = new()
                     {
-                        FontFamily = new FontFamily(font?.FontFamily),
-                        FontSize = font?.FontSize ?? 0.0,
+                        AllowScriptChange = false,
+                        AllowVerticalFonts = false,
+                        ShowEffects = false,
+                        ShowApply = false,
+                        FontMustExist = true
                     };
-                    fontDialog.Language = System.Windows.Markup.XmlLanguage.Empty;
-                    fontDialog.Background = this.Background;
-                    fontDialog.Foreground = this.Foreground;
-                    if (fontDialog.Content is not Grid grd) return;
-                    if (grd.Children[0] is not Grid grd2) return;
-                    if (grd2.Children[0] is not FontPickerControl fpc) return;
-                    if (fpc.Content is not Grid grd3) return;
-                    if (grd3.Children[1] is not Grid grd4) return;
-                    if (grd4.Children[0] is not GroupBox gb) return;
-                    gb.Visibility = Visibility.Collapsed;
-                    if (grd4.Children[1] is not Grid grd5) return;
-                    if (grd5.Children[0] is not Grid grd6) return;
-                    if (grd6.Children[1] is not ComboBox cb) return;
-                    for (int i = 0; i < cb.Items.Count; i++)
-                    {
-                        if (cb.Items[i] is not ComboBoxItem cbi || (cbi.Tag.ToString() != "en")) continue;
-                        cb.SelectedIndex = i;
-                        break;
-                    }
-                    fontDialog.Tag = "en";
-                    fontDialog.Height *= 1.25;
-                    if (fontDialog.ShowDialog() == true)
+                    var font = bsT.GetFontValue(key);
+                    fontDialog.Font = new System.Drawing.Font(new System.Drawing.FontFamily(font?.FontFamily ?? ""), (float?)font?.FontSize ?? 8, System.Drawing.FontStyle.Regular);
+                    if (fontDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                     {
                         bsT.SetValue(key, new BootscreenTemplate.TemplateFont()
                         {
-                            FontFamily = fontDialog.SelectedFont.FontFamily.ToString(),
-                            FontSize = fontDialog.SelectedFont.FontSize,
+                            FontFamily = fontDialog.Font.FontFamily.Name,
+                            FontSize = fontDialog.Font.Size,
                         });
                         lbl.Content = $"{key}: {bsT.GetFontValue(key)?.FontFamily}, {bsT.GetFontValue(key)?.FontSize}pt";
                     }
@@ -308,7 +314,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var sp = new Grid()
                 {
                     Margin = new Thickness(10),
-                    HorizontalAlignment = HorizontalAlignment.Left,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
                 };
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
@@ -350,8 +356,8 @@ namespace WindowsBootscreenSimulatorPlus
                 var btn = new Button()
                 {
                     Content = "Replace",
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    HorizontalContentAlignment = HorizontalAlignment.Center,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
+                    HorizontalContentAlignment = System.Windows.HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center,
                 };
                 btn.SetValue(Grid.RowProperty, 1);

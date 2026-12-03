@@ -7,6 +7,12 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using TaskDialogInterop;
+using Color = System.Windows.Media.Color;
+using Size = System.Windows.Size;
+using KeyEventArgs = System.Windows.Input.KeyEventArgs;
+using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
+using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
+using TaskDialog = TaskDialogInterop.TaskDialog;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -43,11 +49,20 @@ namespace WindowsBootscreenSimulatorPlus
         {
             if (w.WindowStyle == WindowStyle.SingleBorderWindow)
             {
+                // move to center of primary screen
+                if (Screen.PrimaryScreen != null)
+                {
+                    w.Left = Screen.PrimaryScreen.Bounds.Left + Screen.PrimaryScreen.Bounds.Width / 2 - w.Width / 2;
+                    w.Top = Screen.PrimaryScreen.Bounds.Top + Screen.PrimaryScreen.Bounds.Height / 2 - w.Height / 2;
+                }
+
+                // fullscreen window
                 w.WindowStyle = WindowStyle.None;
                 w.WindowState = WindowState.Maximized;
             }
             else
             {
+                // restore window
                 w.WindowState = WindowState.Normal;
                 w.WindowStyle = WindowStyle.SingleBorderWindow;
             }
@@ -223,7 +238,6 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     Debug.WriteLine("[DEBUG] Failed to write to character cache!");
                 }
-                return output;
             }
             return null;
         }

@@ -9,6 +9,8 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
 using TaskDialogInterop;
+using TaskDialog = TaskDialogInterop.TaskDialog;
+using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -148,8 +150,11 @@ namespace WindowsBootscreenSimulatorPlus
                             /f [filename] - Template file to load (/f is optional if other arguments are omitted)
                             /s [index] - Simulate bootscreen at the specified index
                             /bs - Stretch boot screen (only used if running with /s flag)
+                            /bn - 1:1 scale boot screen (only used if running with /s flag)
                             /bf - Enable full screen mode (only used if running with /s flag)
                             /bh - Hide cursor (only used if running with /s flag)
+                            /bm - Blank secondary displays (only used if running with /s flag)
+                            /de - Disable easter eggs (only used if running with /s flag)
                             /filter - Specify scale filtering mode (requires /s flag, valid values include: NearestNeighbor, HighQuality)
                             /t [milliseconds] - Close the simulator after specified amount of time (required /s flag)
                             """,
@@ -169,13 +174,22 @@ namespace WindowsBootscreenSimulatorPlus
                         ShowMain = false;
                         break;
                     case "/bs":
-                        UserPreferences.Bools["Stretch"] = true;
+                        UserPreferences.SelectedStretchMode = UserPreferences.StretchMode.Fill;
+                        break;
+                    case "/bn":
+                        UserPreferences.SelectedStretchMode = UserPreferences.StretchMode.NoStretch;
+                        break;
+                    case "/bm":
+                        UserPreferences.Bools["Blank secondary monitors"] = true;
                         break;
                     case "/bf":
                         UserPreferences.Bools["Fullscreen"] = true;
                         break;
                     case "/bh":
                         UserPreferences.Bools["Show cursor"] = false;
+                        break;
+                    case "/de":
+                        UserPreferences.Bools["Enable easter eggs"] = false;
                         break;
                     case "/filter":
                         context = ArgTypes.ScaleFilter;
@@ -211,7 +225,7 @@ namespace WindowsBootscreenSimulatorPlus
             if (simIdx > -1)
             {
                 MainWindow = TemplateRegistry.Templates[simIdx].CreateWindow(null);
-                MainWindow.Show();
+                MainWindow?.Show();
                 if (autoClose > 0)
                 {
                     new Thread(() =>
@@ -219,7 +233,7 @@ namespace WindowsBootscreenSimulatorPlus
                         Thread.Sleep(autoClose);
                         Dispatcher.Invoke(() =>
                         {
-                            MainWindow.Close();
+                            MainWindow?.Close();
                         });
                     }).Start();
                 }

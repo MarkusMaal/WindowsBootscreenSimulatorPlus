@@ -1,6 +1,8 @@
 ﻿using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using Application = System.Windows.Application;
+using UserControl = System.Windows.Controls.UserControl;
 
 namespace WindowsBootscreenSimulatorPlus
 {

@@ -8,6 +8,12 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using TaskDialogInterop;
+using Application = System.Windows.Application;
+using OpenFileDialog = Microsoft.Win32.OpenFileDialog;
+using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
+using TaskDialog = TaskDialogInterop.TaskDialog;
+using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
+using UserControl = System.Windows.Controls.UserControl;
 
 namespace WindowsBootscreenSimulatorPlus.Fragments
 {

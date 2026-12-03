@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
+using Color = System.Windows.Media.Color;
 
 namespace WindowsBootscreenSimulatorPlus
 {

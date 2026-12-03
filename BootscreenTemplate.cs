@@ -8,6 +8,13 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using TaskDialogInterop;
 using WindowsBootscreenSimulatorPlus.Simulators;
+using Color = System.Windows.Media.Color;
+using Application = System.Windows.Application;
+using Cursors = System.Windows.Input.Cursors;
+using FontFamily = System.Windows.Media.FontFamily;
+using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
+using TaskDialog = TaskDialogInterop.TaskDialog;
+using Point = System.Windows.Point;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -452,6 +459,70 @@ namespace WindowsBootscreenSimulatorPlus
                     TaskDialog.Show(config);
                     return null;
             }
+            if (up.Bools["Blank secondary monitors"])
+            {
+                foreach (var screen in Screen.AllScreens)
+                {
+                    if (screen.Primary) continue;
+                    Window bl = CreateBlankWindow(screen, formCursor);
+                    bl.Show();
+                    bl.WindowState = WindowState.Maximized;
+                    bl.MouseRightButtonUp += (_, _) => WbssCommon.OneToOne(w);
+                    bl.KeyDown += (_, e) => WbssCommon.CheckKey(w, e);
+                    bl.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
+                    var closeCall = false;
+                    var ignore = false;
+                    bl.Closing += (_, _) =>
+                    {
+                        if (w.IsVisible && w.IsLoaded && !closeCall && !ignore)
+                        {
+                            closeCall = true;
+                            w.Close();
+                        }
+                    };
+                    bl.Closed += (_, _) => App.CheckWindows();
+                    w.Closed += (_, _) =>
+                    {
+                        if (bl.IsVisible && bl.IsLoaded && !closeCall)
+                        {
+                            closeCall = true;
+                            bl.Close();
+                        }
+                    };
+
+                    if (!up.Bools["Fullscreen"])
+                    {
+                        ignore = true;
+                        bl.Close();
+                    }
+
+                    w.StateChanged += (_, _) =>
+                    {
+                        if (w.WindowState == WindowState.Maximized && w.WindowStyle == WindowStyle.None)
+                        {
+                            ignore = false;
+                            bl = CreateBlankWindow(screen, formCursor);
+                            bl.Show();
+                            bl.WindowState = WindowState.Maximized;
+                            bl.MouseRightButtonUp += (_, _) => WbssCommon.OneToOne(w);
+                            bl.KeyDown += (_, e) => WbssCommon.CheckKey(w, e);
+                            bl.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
+                        }
+                        else
+                        {
+                            ignore = true;
+                            bl.Close();
+                        }
+                    };
+                    if (Screen.PrimaryScreen != null)
+                    {
+                        var bnds = Screen.PrimaryScreen.Bounds;
+                        w.WindowStartupLocation = WindowStartupLocation.Manual;
+                        w.Left = bnds.Left;
+                        w.Top = bnds.Top;
+                    }
+                }
+            }
             w.WindowStyle = up.Bools["Fullscreen"] ? WindowStyle.None : WindowStyle.SingleBorderWindow;
             w.WindowState = up.Bools["Fullscreen"] ? WindowState.Maximized : WindowState.Normal;
             if (w.FindName("VBox") is Viewbox vb)
@@ -482,6 +553,23 @@ namespace WindowsBootscreenSimulatorPlus
             w.Cursor = formCursor;
             w.Closed += (_, _) => App.CheckWindows();
             return w;
+        }
+
+        private Window CreateBlankWindow(Screen screen, System.Windows.Input.Cursor formCursor)
+        {
+            return new Window()
+            {
+                WindowStartupLocation = WindowStartupLocation.Manual,
+                Left = screen.Bounds.Left,
+                Top = screen.Bounds.Top,
+                Width = screen.Bounds.Width,
+                Height = screen.Bounds.Height,
+                WindowStyle = WindowStyle.None,
+                Cursor = formCursor,
+                Background = new SolidColorBrush(Color.FromArgb(255, 0, 0, 0)),
+                ShowInTaskbar = false,
+                ShowActivated = false
+            };
         }
 
         /// <summary>
