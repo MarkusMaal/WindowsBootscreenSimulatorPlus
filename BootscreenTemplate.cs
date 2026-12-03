@@ -32,7 +32,8 @@ namespace WindowsBootscreenSimulatorPlus
             Windows1to2,
             Windows3,
             WindowsVistaOrb,
-            WindowsVistaNative
+            WindowsVistaNative,
+            PaletteCycleSimulator
         }
 
         [JsonInclude]
@@ -318,11 +319,38 @@ namespace WindowsBootscreenSimulatorPlus
                         };
                         var (graphic, ms) = GetImage("Graphic");
                         var (slit, mss) = GetImage("Slit");
+                        var variant95 = GetChoice("Variant");
 
                         if (w is not Win98 w98) break;
                         w98.LogoImage.Source = graphic;
                         w98.Slit1.Source = slit;
                         w98.Slit2.Source = slit;
+                        if (variant95 != null)
+                        {
+                            ms.Close();
+                            if (variant95?.SelectedValue == "Plus")
+                            {
+                                (graphic, ms) = GetImage("Graphic (Plus)");
+                            } else if (variant95?.SelectedValue == "Internet Explorer")
+                            {
+                                (graphic, ms) = GetImage("Graphic (IE)");
+                                mss.Close();
+                                (slit, mss) = GetImage("Slit (alternate)");
+                                w98.Win95Mode = false;
+                                w98.Slit1.Source = slit;
+                                w98.Slit2.Source = slit;
+                            } else
+                            {
+                                (graphic, ms) = GetImage("Graphic");
+                            }
+                            w98.LogoImage.Source = graphic;
+                        }
+                        w98.Slit1.Height = slit.Height;
+                        w98.Slit1.Width = slit.Width;
+                        w98.Slit2.Height = slit.Height;
+                        w98.Slit2.Width = slit.Width;
+                        w98.LogoImage.Height = Math.Min(graphic.Height, 393);
+                        w98.LogoImage.Width = 640;
                         w98.Closed += (_, _) =>
                         {
                             ms.Close();
@@ -470,6 +498,13 @@ namespace WindowsBootscreenSimulatorPlus
                                 w3.BottomText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
                             }
                         }
+                        break;
+                    case Simulator.PaletteCycleSimulator:
+                        w = new PalCycle()
+                        {
+                            GraphicData = GetImageValue("Graphic"),
+                            Delay = GetIntValue("Frame delay (ms)")
+                        };
                         break;
                     default:
                         TaskDialogOptions config = new()
@@ -656,6 +691,9 @@ namespace WindowsBootscreenSimulatorPlus
                 case Simulator.WindowsVistaOrb:
                     SetValue("Autoclose", true);
                     SetValue("Play startup sound", true);
+                    break;
+                case Simulator.PaletteCycleSimulator:
+                    SetValue("Frame delay (ms)", 100);
                     break;
             }
             HideValue("FriendlyName");

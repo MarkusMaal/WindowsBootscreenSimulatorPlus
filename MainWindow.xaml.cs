@@ -366,7 +366,7 @@ namespace WindowsBootscreenSimulatorPlus
 
                     OpenFileDialog ofd = new()
                     {
-                        Filter = "Image files (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe",
+                        Filter = "Image files (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe|Windows 9x bootscreen files (*.sys)|*.sys",
                         Title = "Choose replacement graphic",
                         InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)
                     };

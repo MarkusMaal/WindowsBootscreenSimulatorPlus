@@ -11,7 +11,7 @@
        UseLayoutRounding="True"
        RenderOptions.EdgeMode="Aliased"
        RenderOptions.BitmapScalingMode="NearestNeighbor">
-        <Grid Width="640" Height="400">
+        <Grid Width="640">
             <Grid Width="1280">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"></RowDefinition>
@@ -21,7 +21,7 @@
                     <ColumnDefinition Width="640"></ColumnDefinition>
                     <ColumnDefinition Width="640"></ColumnDefinition>
                 </Grid.ColumnDefinitions>
-                <Image Grid.Row="0" x:Name="LogoImage" HorizontalAlignment="Left" Height="393" Source="/Resources/Windows-98-4.10.1998-Boot.png" Stretch="UniformToFill" Width="640"/>
+                <Image Grid.Row="0" x:Name="LogoImage" HorizontalAlignment="Left" Height="393" Source="/Resources/Windows-98-4.10.1998-Boot.png" Stretch="Fill" Width="640"/>
                 <Image Name="Slit1" Grid.Row="1" Grid.Column="0" Source="/Resources/slit.png" Stretch="Fill" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Height="7" />
                 <Image Name="Slit2" Grid.Row="1" Grid.Column="1" Source="/Resources/slit.png" Stretch="Fill" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Height="7" />
             </Grid>

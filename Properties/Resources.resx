@@ -249,4 +249,16 @@
     <value>..\Resources\dummy.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     <comment>Empty image placeholder</comment>
   </data>
+  <data name="Win95Plus" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win95Plus.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win95OSR2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win95OSR2.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win98Plus" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win98Plus.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="win95setup" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\win95setup.dat;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

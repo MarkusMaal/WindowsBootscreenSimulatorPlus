@@ -74,8 +74,20 @@ namespace WindowsBootscreenSimulatorPlus
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows9x, "Windows 95");
             newTemplate.SetValue("Graphic", Properties.Resources.Win95Boot, true);
+            newTemplate.SetValue("Graphic (Plus)", Properties.Resources.Win95Plus, true);
+            newTemplate.SetValue("Graphic (IE)", Properties.Resources.Win95OSR2, true);
             newTemplate.SetValue("Slit", Properties.Resources.slit95, true);
+            newTemplate.SetValue("Slit (alternate)", Properties.Resources.slit, true);
             newTemplate.SetValue("Invert", true);
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["Standard", "Plus", "Internet Explorer"]
+            });
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.PaletteCycleSimulator, "Windows 95 (first boot)");
+            newTemplate.SetValue("Graphic", Properties.Resources.win95setup, true);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 4");
@@ -87,6 +99,12 @@ namespace WindowsBootscreenSimulatorPlus
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows9x, "Windows 98");
             newTemplate.SetValue("Graphic", Properties.Resources.Windows_98_4_10_1998_Boot, true);
+            newTemplate.SetValue("Graphic (Plus)", Properties.Resources.Win98Plus, true);
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["Standard", "Plus"]
+            });
             newTemplate.SetValue("Slit", Properties.Resources.slit, true);
             Templates.Add(newTemplate);
 

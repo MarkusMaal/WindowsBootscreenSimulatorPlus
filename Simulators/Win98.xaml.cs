@@ -11,7 +11,7 @@ namespace WindowsBootscreenSimulatorPlus
     {
         public required int FrameStep { get; init; }
         public required int FrameDelay { get; init; }
-        internal bool Win95Mode { get; init; }
+        internal bool Win95Mode { get; set; }
 
         public Win98()
         {

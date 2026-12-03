@@ -321,6 +321,46 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Win95OSR2 {
+            get {
+                object obj = ResourceManager.GetObject("Win95OSR2", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win95Plus {
+            get {
+                object obj = ResourceManager.GetObject("Win95Plus", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] win95setup {
+            get {
+                object obj = ResourceManager.GetObject("win95setup", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win98Plus {
+            get {
+                object obj = ResourceManager.GetObject("Win98Plus", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Windows_2000_CopyProgress {
             get {
                 object obj = ResourceManager.GetObject("Windows-2000-CopyProgress", resourceCulture);
