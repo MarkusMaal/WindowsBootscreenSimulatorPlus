@@ -15,7 +15,7 @@
             <ColumnDefinition Width="100" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <Label Grid.Row="0" Grid.Column="0">Selected preset</Label>
+        <Label Name="SelectedPresetLabel" Grid.Row="0" Grid.Column="0">Selected preset</Label>
         <ComboBox Margin="10,0" Grid.Row="0" Grid.Column="1" Name="SelectedProgressTemplate" SelectionChanged="SelectedProgressTemplate_SelectionChanged"></ComboBox>
         <Grid Grid.Row="1" Grid.ColumnSpan="2" Grid.Column="0" Margin="10">
             <Grid.ColumnDefinitions>

@@ -1,0 +1,14 @@
+﻿<Window x:Class="WindowsBootscreenSimulatorPlus.Updater"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus"
+        mc:Ignorable="d" Loaded="Window_Loaded"
+        Title="Updater" Height="150" Width="400">
+    <Grid Margin="20">
+        <Label>Downloading update</Label>
+        <ProgressBar Name="DownloadProgress" Minimum="0" Maximum="100" />
+        <Label Name="ProgressLabel" VerticalAlignment="Bottom">0 kB downloaded</Label>
+    </Grid>
+</Window>

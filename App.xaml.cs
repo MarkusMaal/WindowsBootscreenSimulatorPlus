@@ -83,11 +83,26 @@ namespace WindowsBootscreenSimulatorPlus
                         };
                         if (TaskDialog.Show(opt).Result == TaskDialogSimpleResult.Yes)
                         {
-                            Process.Start(new ProcessStartInfo
+                            var updater = new Updater()
                             {
-                                FileName = maxUrl,
-                                UseShellExecute = true
-                            });
+                                DownloadUrl = maxUrl,
+                                Background = MainWindow.Background
+                            };
+                            updater.Show();
+                            MainWindow.Close();
+                            updater.Closing += (_, _) =>
+                            {
+                                var exePath = System.Windows.Forms.Application.ExecutablePath;
+                                File.Move(exePath, "DELETE_ME");
+                                File.SetAttributes("DELETE_ME", FileAttributes.Hidden);
+                                File.Move("dload.dat", exePath);
+                                Process.Start(new ProcessStartInfo(exePath)
+                                {
+                                    UseShellExecute = true,
+                                    Arguments = "/update"
+                                });
+                                Environment.Exit(0);
+                            };
                         }
                     }
                     else if (interactive)
@@ -135,6 +150,7 @@ namespace WindowsBootscreenSimulatorPlus
             var context = ArgTypes.FileName;
             var simIdx = -1;
             var autoClose = -1;
+            var updateMsg = false;
             ShowMain = true;
             foreach (var arg in e.Args)
             {
@@ -195,6 +211,9 @@ namespace WindowsBootscreenSimulatorPlus
                     case "/filter":
                         context = ArgTypes.ScaleFilter;
                         break;
+                    case "/update":
+                        updateMsg = true;
+                        break;
                     default:
                         switch (context)
                         {
@@ -241,6 +260,27 @@ namespace WindowsBootscreenSimulatorPlus
             } else
             {
                 MainWindow = new MainWindow();
+                if (updateMsg)
+                {
+                    MainWindow.Loaded += (_, _) =>
+                    {
+                        new Thread(() =>
+                        {
+                            Thread.Sleep(500);
+                            Dispatcher.Invoke(() =>
+                            {
+                                TaskDialogOptions opt = new()
+                                {
+                                    Owner = MainWindow,
+                                    MainInstruction = "Update successful",
+                                    CommonButtons = TaskDialogCommonButtons.OK,
+                                    MainIcon = TaskDialogIcon.Information
+                                };
+                                TaskDialog.Show(opt);
+                            });
+                        }).Start();
+                    };
+                }
                 MainWindow.Show();
             }
         }

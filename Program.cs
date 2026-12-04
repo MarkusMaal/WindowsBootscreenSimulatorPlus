@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.IO;
 using System.Reflection;
 using TaskDialogInterop;
 using TaskDialog = TaskDialogInterop.TaskDialog;
@@ -15,6 +16,8 @@ namespace WindowsBootscreenSimulatorPlus
         {
             try
             {
+                if (File.Exists("DELETE_ME")) File.Delete("DELETE_ME");
+                if (File.Exists("dload.dat")) File.Delete("dload.dat");
                 App app = new();
                 app.InitializeComponent();
                 Application.EnableVisualStyles(); // makes ColorDialog and FontDialog look nicer

@@ -38,10 +38,24 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         {
             SelectedProgressTemplate.Items.Clear();
             if (Application.Current is not App app) return;
+            var nm = "";
             foreach (var tmp in app.TemplateRegistry.Templates.Where(p => p.GetAllProgressorKeys().Length > 0))
             {
-                SelectedProgressTemplate.Items.Add(tmp.GetStringValue("FriendlyName"));
+                nm = tmp.GetStringValue("FriendlyName");
+                SelectedProgressTemplate.Items.Add(nm);
             }
+            SelectedProgressTemplate.Visibility = Visibility.Visible;
+            SelectedPresetLabel.SetValue(Grid.ColumnSpanProperty, 1);
+            if (SelectedProgressTemplate.Items.Count > 1) return;
+            SelectedProgressTemplate.Visibility = Visibility.Collapsed;
+            SelectedProgressTemplate.SelectedIndex = 0;
+            SelectedPresetLabel.SetValue(Grid.ColumnSpanProperty, 2);
+            if (SelectedProgressTemplate.Items.Count == 0)
+            {
+                SelectedPresetLabel.Content = "Not available";
+                return;
+            }
+            SelectedPresetLabel.Content = $"Selected preset: {SelectedProgressTemplate.SelectedItem.ToString()}";
         }
 
         private void ReloadSelection()
