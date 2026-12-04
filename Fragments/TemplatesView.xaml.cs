@@ -54,6 +54,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         private void NewPresetName_TextChanged(object sender, TextChangedEventArgs e)
         {
             AddPresetButton.IsEnabled = NewPresetName.Text != null && NewPresetName.Text.Length > 0 && NewPresetComboBox.SelectedIndex != -1;
+            AddFromLogoButton.IsEnabled = NewPresetName.Text != null && NewPresetName.Text.Length > 0;
         }
 
         private void AddPresetButton_Click(object sender, RoutedEventArgs e)
@@ -212,6 +213,41 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             ((App)Application.Current).TemplateRegistry.Templates.Clear();
             ((App)Application.Current).TemplateRegistry.Templates.AddRange(Templates);
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
+        }
+
+        private void AddFromLogoButton_Click(object sender, RoutedEventArgs e)
+        {
+
+            OpenFileDialog ofd = new()
+            {
+                Filter = "Windows 9x bootscreen files (*.sys,*.bmp)|*.sys;*.bmp",
+                Title = "Import from LOGO.SYS",
+                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
+            };
+            if (ofd.ShowDialog() == true)
+            {
+                BootscreenTemplate tmp = new BootscreenTemplate(BootscreenTemplate.Simulator.PaletteCycleSimulator, NewPresetName.Text);
+                var data = File.ReadAllBytes(ofd.FileName);
+                if (BitConverter.ToInt32(data.Skip(0x32).Take(4).ToArray()) == 0) // some patching for early Chicago builds
+                {
+                    var lastColor = BitConverter.ToUInt32(data.Skip(10).Take(4).ToArray()) - 4;
+                    if (data[lastColor] != 0 || data[lastColor + 1] != 0 || data[lastColor + 2] != 0 || data[lastColor + 3] != 0) goto notChicago;
+                    tmp.SetValue("Chicago", true);
+                    tmp.HideValue("Chicago");
+                    tmp.SetValue("Frame delay (ms)", 150);
+                    data[0x32] = 0xEB;
+                    data[lastColor] = 0xFF;
+                    data[lastColor + 2] = 0xFF;
+                notChicago:;
+                }
+                tmp.SetValue("Graphic", data, true);
+                ((App)Application.Current).TemplateRegistry.Templates.Add(tmp);
+                NewPresetName.Text = "";
+                NewPresetOsComboBox.SelectedIndex = -1;
+                NewPresetComboBox.SelectedIndex = -1;
+                Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.Templates);
+                if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
+            }
         }
     }
 }

@@ -370,6 +370,8 @@ namespace WindowsBootscreenSimulatorPlus
                         Title = "Choose replacement graphic",
                         InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)
                     };
+                    if (bsT.Type == BootscreenTemplate.Simulator.PaletteCycleSimulator)
+                        ofd.Filter = "Windows 9x bootscreen files (*.sys)|*.sys|Image files (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe";
                     if (ofd.ShowDialog() == true)
                     {
                         var backup = bsT.GetImageValue(key);

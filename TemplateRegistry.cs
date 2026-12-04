@@ -90,6 +90,13 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Graphic", Properties.Resources.win95setup, true);
             Templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.PaletteCycleSimulator, "Windows Chicago");
+            newTemplate.SetValue("Graphic", Properties.Resources.Chicago58sBoot, true);
+            newTemplate.SetValue("Chicago", true);
+            newTemplate.HideValue("Chicago");
+            newTemplate.SetValue("Frame delay (ms)", 150);
+            Templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 4");
             newTemplate.SetValue("OS information", "Microsoft (R) Windows NT (TM) Version 4.0 (Build 1381: Service Pack 4).");
             newTemplate.SetValue("Computer information", "1 System Processor [{0} MB Memory]");
@@ -123,6 +130,20 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Slit animation duration (ms)", 5000);
             Templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsWhistler, "Windows Whistler (Beta 2)");
+            newTemplate.SetValue("Graphic", Properties.Resources.Whistler24282469Boot, true);
+            newTemplate.SetValue("Simulate fade-in", true);
+            newTemplate.SetValue("Simulate fade-out", true);
+            newTemplate.SetValue("Fade-in frame delay (ms)", 100);
+            newTemplate.SetValue("Fade-out frame delay (ms)", 50);
+            newTemplate.SetValue("Segment frame delay (ms)", 100);
+            newTemplate.SetValue("Segment fade offset (ms)", 150);
+            newTemplate.SetValue("Segment (red)", Color.FromRgb(0xFA, 0x30, 0x0C));
+            newTemplate.SetValue("Segment (green)", Color.FromRgb(0x67, 0xBE, 0x32));
+            newTemplate.SetValue("Segment (blue)", Color.FromRgb(0x1C, 0x90, 0xC0));
+            newTemplate.SetValue("Segment (yellow)", Color.FromRgb(0xED, 0xBF, 0x0E));
+            Templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows XP");
             newTemplate.SetValue("Graphic", Properties.Resources.Windows_XP_SP2_Boot, true);
             newTemplate.SetValue("Graphic (Home Edition)", Properties.Resources.Windows_XP_SP1_Home_Boot, true);
@@ -144,8 +165,15 @@ namespace WindowsBootscreenSimulatorPlus
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Vista (logoless)");
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["RTM", "Build 5308.6"]
+            });
             newTemplate.SetValue("Graphic", Properties.Resources.WindowsVista_RTM_Boot, true);
+            newTemplate.SetValue("Graphic (Beta)", Properties.Resources.WindowsVista_Beta_Boot, true);
             newTemplate.SetValue("Throbber", Properties.Resources.vista_golden_throbber, true);
+            newTemplate.SetValue("Throbber (Beta)", Properties.Resources.vista_beta_throbber, true);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsVistaOrb, "Windows Vista (logo)");

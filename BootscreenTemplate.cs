@@ -33,7 +33,8 @@ namespace WindowsBootscreenSimulatorPlus
             Windows3,
             WindowsVistaOrb,
             WindowsVistaNative,
-            PaletteCycleSimulator
+            PaletteCycleSimulator,
+            WindowsWhistler
         }
 
         [JsonInclude]
@@ -279,6 +280,7 @@ namespace WindowsBootscreenSimulatorPlus
                             switch (variant?.SelectedValue)
                             {
                                 case "Generic (SP2+)":
+                                case "RTM":
                                     break;
                                 case "Home Edition (RTM/SP1)":
                                     xpGraphic = GetImageValue("Graphic (Home Edition)");
@@ -290,6 +292,10 @@ namespace WindowsBootscreenSimulatorPlus
                                 case "Setup/Hidden":
                                     xpGraphic = GetImageValue("Graphic (Setup)");
                                     throbber = GetImageValue("Throbber (silver)");
+                                    break;
+                                case "Build 5308.6":
+                                    xpGraphic = GetImageValue("Graphic (Beta)");
+                                    throbber = GetImageValue("Throbber (Beta)");
                                     break;
                             }
                         }
@@ -503,8 +509,30 @@ namespace WindowsBootscreenSimulatorPlus
                         w = new PalCycle()
                         {
                             GraphicData = GetImageValue("Graphic"),
-                            Delay = GetIntValue("Frame delay (ms)")
+                            Delay = GetIntValue("Frame delay (ms)"),
+                            Chicago = GetBoolValue("Chicago")
                         };
+                        break;
+                    case Simulator.WindowsWhistler:
+                        var (wwg, msw) = GetImage("Graphic");
+                        w = new WinWhistler()
+                        {
+                            Colors = [GetColorValue("Segment (red)"), GetColorValue("Segment (green)"), GetColorValue("Segment (blue)"), GetColorValue("Segment (yellow)")],
+                            FadeIn = GetBoolValue("Simulate fade-in"),
+                            FadeOut = GetBoolValue("Simulate fade-out"),
+                            FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)"),
+                            FadeOutFrameDelay = GetIntValue("Fade-out frame delay (ms)"),
+                            SegmentDelay = GetIntValue("Segment frame delay (ms)"),
+                            SegmentOffset = GetIntValue("Segment fade offset (ms)")
+                        };
+                        if (w is WinWhistler ww)
+                        {
+                            ww.GraphicImage.Source = wwg;
+                            ww.Closed += (_, _) =>
+                            {
+                                msw.Close();
+                            };
+                        }
                         break;
                     default:
                         TaskDialogOptions config = new()

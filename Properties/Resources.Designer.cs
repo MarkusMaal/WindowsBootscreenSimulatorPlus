@@ -83,6 +83,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Chicago58sBoot {
+            get {
+                object obj = ResourceManager.GetObject("Chicago58sBoot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] dummy {
             get {
                 object obj = ResourceManager.GetObject("dummy", resourceCulture);
@@ -232,6 +242,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] vista_beta_throbber {
+            get {
+                object obj = ResourceManager.GetObject("vista_beta_throbber", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] vista_fullw_glowbar {
             get {
                 object obj = ResourceManager.GetObject("vista_fullw_glowbar", resourceCulture);
@@ -294,6 +314,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         public static byte[] vistartmaurora {
             get {
                 object obj = ResourceManager.GetObject("vistartmaurora", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Whistler24282469Boot {
+            get {
+                object obj = ResourceManager.GetObject("Whistler24282469Boot", resourceCulture);
                 return ((byte[])(obj));
             }
         }
@@ -454,6 +484,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         public static byte[] Windows_XP_SP2_Boot {
             get {
                 object obj = ResourceManager.GetObject("Windows-XP-SP2-Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] WindowsVista_Beta_Boot {
+            get {
+                object obj = ResourceManager.GetObject("WindowsVista-Beta-Boot", resourceCulture);
                 return ((byte[])(obj));
             }
         }

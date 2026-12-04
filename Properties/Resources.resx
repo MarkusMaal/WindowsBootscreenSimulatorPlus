@@ -261,4 +261,19 @@
   <data name="win95setup" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\win95setup.dat;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="Whistler24282469Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Whistler24282469Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <comment>Windows XP Beta 2 boot screen</comment>
+  </data>
+  <data name="WindowsVista-Beta-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\WindowsVista-Beta-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <comment>Windows Vista Beta bootscreen</comment>
+  </data>
+  <data name="vista_beta_throbber" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\vista_beta_throbber.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Chicago58sBoot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Chicago58sBoot.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <comment>Windows Chicago build 58s Boot Screen Data</comment>
+  </data>
 </root>

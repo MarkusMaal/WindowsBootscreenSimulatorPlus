@@ -94,7 +94,7 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     if (FadeIn)
                     {
-                        Thread.Sleep(5 * FadeInFrameDelay);
+                        Thread.Sleep(5 * Math.Max(FadeInFrameDelay, 1));
                         var levels = 16.0;
                         for (int i = 0; i < (int)levels; i++)
                         {
