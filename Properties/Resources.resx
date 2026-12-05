@@ -276,4 +276,31 @@
     <value>..\Resources\Chicago58sBoot.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     <comment>Windows Chicago build 58s Boot Screen Data</comment>
   </data>
+  <data name="Whistler2419-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Whistler2419-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="WhistlerBeta1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\WhistlerBeta1.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="WhistlerHighlight" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\WhistlerHighlight.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Whistler2257_BootScreen" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Whistler2257_BootScreen.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Whistler2474" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Whistler2474.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Neptune" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Neptune.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="slitneptune" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\slitneptune.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Windows-XP-PreRelease-Home-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Windows-XP-PreRelease-Home-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Windows-XP-PreRelease-Professional-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Windows-XP-PreRelease-Professional-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

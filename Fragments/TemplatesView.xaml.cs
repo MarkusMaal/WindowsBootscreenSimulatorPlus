@@ -28,8 +28,8 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             this.DataContext = this;
         }
 
-        public string[] BaseTemplates => [.. new TemplateRegistry().Templates.Select(s => s.GetStringValue("FriendlyName"))];
-        public string[] Systems => Enum.GetNames(typeof(BootscreenTemplate.Simulator));
+        public static string[] BaseTemplates => [.. new TemplateRegistry().Templates.Select(s => s.GetStringValue("FriendlyName"))];
+        public static string[] Systems => Enum.GetNames(typeof(BootscreenTemplate.Simulator));
 
         public ObservableCollection<BootscreenTemplate> Templates
         {
@@ -150,7 +150,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             }
         }
 
-        public static void ShowError(Window w, Exception ex, TaskDialogIcon icon = TaskDialogIcon.Error)
+        public static void ShowError(Window? w, Exception ex, TaskDialogIcon icon = TaskDialogIcon.Error)
         {
             TaskDialogOptions config = new()
             {
@@ -226,7 +226,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             };
             if (ofd.ShowDialog() == true)
             {
-                BootscreenTemplate tmp = new BootscreenTemplate(BootscreenTemplate.Simulator.PaletteCycleSimulator, NewPresetName.Text);
+                BootscreenTemplate tmp = new(BootscreenTemplate.Simulator.PaletteCycleSimulator, NewPresetName.Text);
                 var data = File.ReadAllBytes(ofd.FileName);
                 if (BitConverter.ToInt32(data.Skip(0x32).Take(4).ToArray()) == 0) // some patching for early Chicago builds
                 {

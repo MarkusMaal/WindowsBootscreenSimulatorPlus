@@ -121,15 +121,53 @@ namespace WindowsBootscreenSimulatorPlus
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows 2000");
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["Professional", "Server Family", "Whistler build 2257"]
+            });
             newTemplate.SetValue("Graphic", Properties.Resources.Windows_2000_Pro, true);
             newTemplate.SetValue("Slit", Properties.Resources.slit2k, true);
             newTemplate.SetValue("Graphic (server)", Properties.Resources.Windows_2000_Server, true);
+            newTemplate.SetValue("Graphic (Whistler)", Properties.Resources.Whistler2257_BootScreen, true);
             newTemplate.SetValue("Slit (server)", Properties.Resources.slit2kserver, true);
             newTemplate.SetValue("Progress (Professional)", Color.FromArgb(0xFF, 0x00, 0x28, 0x9C));
             newTemplate.SetValue("Progress (Server)", Color.FromArgb(0xFF, 0x30, 0x30, 0x98));
             newTemplate.SetValue("Slit animation duration (ms)", 5000);
             Templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows Neptune (Build 5111)");
+            newTemplate.SetValue("Fast boot", false);
+            newTemplate.SetValue("Graphic", Properties.Resources.Neptune, true);
+            newTemplate.SetValue("Slit", Properties.Resources.slitneptune, true);
+            newTemplate.SetValue("Progress", Color.FromArgb(0xFF, 0x00, 0x48, 0xBF));
+            newTemplate.SetValue("Progress (fast boot)", Color.FromArgb(0xFF, 0x69, 0xC6, 0x38));
+            newTemplate.SetValue("Slit animation duration (ms)", 5000);
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsWhistler, "Windows Whistler (Beta 1)");
+            newTemplate.SetValue("Graphic", Properties.Resources.WhistlerBeta1, true);
+            newTemplate.SetValue("Throbber", Properties.Resources.WhistlerHighlight, true);
+            newTemplate.SetValue("Throbber frame delay (ms)", 100);
+            newTemplate.SetValue("Beta1", true);
+            newTemplate.HideValue("Beta1");
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsWhistler, "Windows Whistler (Build 2419)");
+            newTemplate.SetValue("Graphic", Properties.Resources.Whistler2419_Boot, true);
+            newTemplate.SetValue("Simulate fade-in", true);
+            newTemplate.SetValue("Simulate fade-out", true);
+            newTemplate.SetValue("Fade-in frame delay (ms)", 100);
+            newTemplate.SetValue("Fade-out frame delay (ms)", 50);
+            newTemplate.SetValue("Segment frame delay (ms)", 100);
+            newTemplate.SetValue("Segment fade offset (ms)", 150);
+            newTemplate.SetValue("Segment (red)", Color.FromRgb(0xFA, 0x30, 0x0C));
+            newTemplate.SetValue("Segment (green)", Color.FromRgb(0x67, 0xBE, 0x32));
+            newTemplate.SetValue("Segment (blue)", Color.FromRgb(0x1C, 0x90, 0xC0));
+            newTemplate.SetValue("Segment (yellow)", Color.FromRgb(0xED, 0xBF, 0x0E));
+            newTemplate.SetValue("AltMode", true);
+            newTemplate.HideValue("AltMode");
+            Templates.Add(newTemplate);
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsWhistler, "Windows Whistler (Beta 2)");
             newTemplate.SetValue("Graphic", Properties.Resources.Whistler24282469Boot, true);
             newTemplate.SetValue("Simulate fade-in", true);
@@ -142,6 +180,25 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Segment (green)", Color.FromRgb(0x67, 0xBE, 0x32));
             newTemplate.SetValue("Segment (blue)", Color.FromRgb(0x1C, 0x90, 0xC0));
             newTemplate.SetValue("Segment (yellow)", Color.FromRgb(0xED, 0xBF, 0x0E));
+            Templates.Add(newTemplate);
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsWhistler, "Windows Whistler (Build 2474)");
+            newTemplate.SetValue("Graphic", Properties.Resources.Whistler2474, true);
+            newTemplate.SetValue("Simulate fade-in", true);
+            newTemplate.SetValue("Fade-in frame delay (ms)", 100);
+            newTemplate.SetValue("Fade frame delay (ms)", 100);
+            newTemplate.SetValue("Build2474", true);
+            newTemplate.HideValue("Build2474");
+            Templates.Add(newTemplate);
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Whistler (Build 2481)");
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["Home Edition", "Professional"]
+            });
+            newTemplate.SetValue("Graphic (Home Edition)", Properties.Resources.Windows_XP_PreRelease_Home_Boot, true);
+            newTemplate.SetValue("Graphic (Professional)", Properties.Resources.Windows_XP_PreRelease_Professional_Boot, true);
+            newTemplate.SetValue("Throbber", Properties.Resources.xp_blue_throbber, true);
+            newTemplate.SetValue("Throbber (olive)", Properties.Resources.xp_olive_throbber, true);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows XP");

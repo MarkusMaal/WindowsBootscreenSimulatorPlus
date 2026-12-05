@@ -26,8 +26,8 @@ namespace WindowsBootscreenSimulatorPlus
     /// </summary>
     public partial class Updater : Window
     {
-        private WebClient webClient;               // Our WebClient that will be doing the downloading for us
-        private readonly Stopwatch sw = new Stopwatch();    // The stopwatch which we will be using to calculate the download speed
+        private WebClient? webClient;               // Our WebClient that will be doing the downloading for us
+        private readonly Stopwatch sw = new();    // The stopwatch which we will be using to calculate the download speed
         public required string DownloadUrl { get; init; }
         public bool Result { get; set; }
         public Updater()
@@ -43,7 +43,7 @@ namespace WindowsBootscreenSimulatorPlus
                 webClient.DownloadProgressChanged += new DownloadProgressChangedEventHandler(ProgressChanged);
 
                 // The variable that will be holding the url address (making sure it starts with http://)
-                Uri URL = new Uri(urlAddress);
+                Uri URL = new(urlAddress);
 
                 // Start the stopwatch which we will be using to calculate the download speed
                 sw.Start();

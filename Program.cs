@@ -16,8 +16,14 @@ namespace WindowsBootscreenSimulatorPlus
         {
             try
             {
-                if (File.Exists("DELETE_ME")) File.Delete("DELETE_ME");
-                if (File.Exists("dload.dat")) File.Delete("dload.dat");
+                try
+                {
+                    if (File.Exists("DELETE_ME")) File.Delete("DELETE_ME");
+                    if (File.Exists("dload.dat")) File.Delete("dload.dat");
+                } catch
+                {
+                    Debug.WriteLine("[ERROR] Unable to temporary file. Will try again next time the program starts.");
+                }
                 App app = new();
                 app.InitializeComponent();
                 Application.EnableVisualStyles(); // makes ColorDialog and FontDialog look nicer

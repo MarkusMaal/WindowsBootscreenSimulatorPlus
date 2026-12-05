@@ -141,6 +141,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Neptune {
+            get {
+                object obj = ResourceManager.GetObject("Neptune", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ................ Raster font for the text on the Windows NT boot screen (converted to pixels at runtime)
         ///.........######. Any character past the . symbols is treated as a comment
         ///.........#....#. 
@@ -195,6 +205,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         public static byte[] slit95 {
             get {
                 object obj = ResourceManager.GetObject("slit95", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] slitneptune {
+            get {
+                object obj = ResourceManager.GetObject("slitneptune", resourceCulture);
                 return ((byte[])(obj));
             }
         }
@@ -321,9 +341,59 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Whistler2257_BootScreen {
+            get {
+                object obj = ResourceManager.GetObject("Whistler2257_BootScreen", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Whistler2419_Boot {
+            get {
+                object obj = ResourceManager.GetObject("Whistler2419-Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Whistler24282469Boot {
             get {
                 object obj = ResourceManager.GetObject("Whistler24282469Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Whistler2474 {
+            get {
+                object obj = ResourceManager.GetObject("Whistler2474", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] WhistlerBeta1 {
+            get {
+                object obj = ResourceManager.GetObject("WhistlerBeta1", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] WhistlerHighlight {
+            get {
+                object obj = ResourceManager.GetObject("WhistlerHighlight", resourceCulture);
                 return ((byte[])(obj));
             }
         }
@@ -444,6 +514,26 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         public static byte[] Windows_ME_4_90_3000_Boot {
             get {
                 object obj = ResourceManager.GetObject("Windows_ME_4_90_3000_Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Windows_XP_PreRelease_Home_Boot {
+            get {
+                object obj = ResourceManager.GetObject("Windows-XP-PreRelease-Home-Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Windows_XP_PreRelease_Professional_Boot {
+            get {
+                object obj = ResourceManager.GetObject("Windows-XP-PreRelease-Professional-Boot", resourceCulture);
                 return ((byte[])(obj));
             }
         }

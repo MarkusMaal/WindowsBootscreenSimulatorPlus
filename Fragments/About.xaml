@@ -29,7 +29,7 @@
             <TextBlock Margin="0,0,0,10" TextWrapping="Wrap" Text="{Binding AssemblyDescription}" d:Text="The quick brown fox jumps over the lazy dog. 0123456789 [THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG]"></TextBlock>
             <TextBlock Grid.Column="1"  Text="{Binding AssemblyCopyright}" d:Text="N/A"></TextBlock>
             <TextBlock Grid.Column="1"  Text="{Binding AssemblyCompany}" d:Text="N/A"></TextBlock>
-            <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">Special thanks to Jeffrey Bush (coderforlife) for providing the Windows 7 boot animation sequence as BMPs!</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">Special thanks to Jeffrey Bush (coderforlife) for providing the Windows 7 boot animation sequence as BMPs and betawiki.net for providing information about various boot screens!</TextBlock>
             <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">
                 Trademark rights and the copyright of the various graphics and logos belong to their respective owners. This program comes with ABSOLUTELY NO WARRANTY and is provided AS IS.
             </TextBlock>

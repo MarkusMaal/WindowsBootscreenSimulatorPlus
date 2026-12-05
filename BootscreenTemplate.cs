@@ -186,8 +186,10 @@ namespace WindowsBootscreenSimulatorPlus
         /// <returns>Two part tuple, first the BitmapImage and then the unclosed memory stream, which the receiver should close when applicable</returns>
         public (BitmapImage?, MemoryStream?) GetImage(string key)
         {
-            var bmp = new BitmapImage();
-            bmp.CreateOptions = BitmapCreateOptions.IgnoreColorProfile;
+            var bmp = new BitmapImage
+            {
+                CreateOptions = BitmapCreateOptions.IgnoreColorProfile
+            };
             bmp.BeginInit();
             var ms = new MemoryStream();
             try
@@ -282,10 +284,12 @@ namespace WindowsBootscreenSimulatorPlus
                                 case "Generic (SP2+)":
                                 case "RTM":
                                     break;
+                                case "Home Edition":
                                 case "Home Edition (RTM/SP1)":
                                     xpGraphic = GetImageValue("Graphic (Home Edition)");
                                     throbber = GetImageValue("Throbber (olive)");
                                     break;
+                                case "Professional":
                                 case "Professional (RTM/SP1)":
                                     xpGraphic = GetImageValue("Graphic (Professional)");
                                     break;
@@ -333,14 +337,14 @@ namespace WindowsBootscreenSimulatorPlus
                         w98.Slit2.Source = slit;
                         if (variant95 != null)
                         {
-                            ms.Close();
+                            ms?.Close();
                             if (variant95?.SelectedValue == "Plus")
                             {
                                 (graphic, ms) = GetImage("Graphic (Plus)");
                             } else if (variant95?.SelectedValue == "Internet Explorer")
                             {
                                 (graphic, ms) = GetImage("Graphic (IE)");
-                                mss.Close();
+                                mss?.Close();
                                 (slit, mss) = GetImage("Slit (alternate)");
                                 w98.Win95Mode = false;
                                 w98.Slit1.Source = slit;
@@ -351,47 +355,60 @@ namespace WindowsBootscreenSimulatorPlus
                             }
                             w98.LogoImage.Source = graphic;
                         }
-                        w98.Slit1.Height = slit.Height;
-                        w98.Slit1.Width = slit.Width;
-                        w98.Slit2.Height = slit.Height;
-                        w98.Slit2.Width = slit.Width;
-                        w98.LogoImage.Height = Math.Min(graphic.Height, 393);
+                        w98.Slit1.Height = slit?.Height ?? 0;
+                        w98.Slit1.Width = slit?.Width ?? 0;
+                        w98.Slit2.Height = slit?.Height ?? 0;
+                        w98.Slit2.Width = slit?.Width ?? 0;
+                        w98.LogoImage.Height = Math.Min(graphic?.Height ?? 9999, 393);
                         w98.LogoImage.Width = 640;
                         w98.Closed += (_, _) =>
                         {
-                            ms.Close();
-                            mss.Close();
+                            ms?.Close();
+                            mss?.Close();
                         };
                         break;
                     case Simulator.Windows2000:
                         w = new Win2k();
                         if (w is not Win2k w2k) break;
                         var (w2kgs, ms1) = GetImage("Graphic (server)");
+                        var (w2kgw, ms5) = GetImage("Graphic (Whistler)");
                         var (w2kss, ms2) = GetImage("Slit (server)");
                         var (w2kg, ms3) = GetImage("Graphic");
                         var (w2ks, ms4) = GetImage("Slit");
                         w2k.Duration = TimeSpan.FromMilliseconds(GetIntValue("Slit animation duration (ms)"));
-                        if (GetBoolValue("Server boot screen"))
+                        w2k.SlitA.Source = w2ks;
+                        w2k.SlitB.Source = w2ks;
+                        if (!GetAllColorKeys().Contains("Progress"))
                         {
-                            w2k.LogoImage.Source = w2kgs;
-                            w2k.SlitA.Source = w2kss;
-                            w2k.SlitB.Source = w2kss;
-                            w2k.progressColor = GetColorValue("Progress (Server)");
-                        }
-                        else
-                        {
-                            w2k.LogoImage.Source = w2kg;
-                            w2k.SlitA.Source = w2ks;
-                            w2k.SlitB.Source = w2ks;
                             w2k.progressColor = GetColorValue("Progress (Professional)");
+                        } else
+                        {
+                            w2k.progressColor = GetBoolValue("Fast boot") ? GetColorValue("Progress (fast boot)") : GetColorValue("Progress");
                         }
-                        w2k.increments = GetProgressorValue("Blocks progress");
+                        switch (GetChoice("Variant")?.SelectedValue)
+                        {
+                            default:
+                            case "Professional":
+                                w2k.LogoImage.Source = w2kg;
+                                break;
+                            case "Server Family":
+                                w2k.LogoImage.Source = w2kgs;
+                                w2k.SlitA.Source = w2kss;
+                                w2k.SlitB.Source = w2kss;
+                                w2k.progressColor = GetColorValue("Progress (Server)");
+                                break;
+                            case "Whistler build 2257":
+                                w2k.LogoImage.Source = w2kgw;
+                                break;
+                        }
+                        w2k.increments = GetBoolValue("Fast boot") ? [.. GetProgressorValue("Blocks progress").Select(p => p / 4)] : GetProgressorValue("Blocks progress");
                         w2k.Closing += (_, _) =>
                         {
-                            ms1.Close();
-                            ms2.Close();
-                            ms3.Close();
-                            ms4.Close();
+                            ms1?.Close();
+                            ms2?.Close();
+                            ms3?.Close();
+                            ms4?.Close();
+                            ms5?.Close();
                         };
                         break;
                     case Simulator.WindowsNT:
@@ -435,10 +452,10 @@ namespace WindowsBootscreenSimulatorPlus
                         }
                         w.Closed += (_, _) =>
                         {
-                            msv.Close();
-                            ms6.Close();
-                            ms7.Close();
-                            ms8.Close();
+                            msv?.Close();
+                            ms6?.Close();
+                            ms7?.Close();
+                            ms8?.Close();
                         };
                         break;
                     case Simulator.Windows7:
@@ -515,6 +532,7 @@ namespace WindowsBootscreenSimulatorPlus
                         break;
                     case Simulator.WindowsWhistler:
                         var (wwg, msw) = GetImage("Graphic");
+                        var (wwh, msh) = GetImage("Throbber");
                         w = new WinWhistler()
                         {
                             Colors = [GetColorValue("Segment (red)"), GetColorValue("Segment (green)"), GetColorValue("Segment (blue)"), GetColorValue("Segment (yellow)")],
@@ -522,15 +540,22 @@ namespace WindowsBootscreenSimulatorPlus
                             FadeOut = GetBoolValue("Simulate fade-out"),
                             FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)"),
                             FadeOutFrameDelay = GetIntValue("Fade-out frame delay (ms)"),
-                            SegmentDelay = GetIntValue("Segment frame delay (ms)"),
-                            SegmentOffset = GetIntValue("Segment fade offset (ms)")
+                            SegmentDelay = GetIntValue("Segment frame delay (ms)") != -1 ? GetIntValue("Segment frame delay (ms)")
+                                           : GetIntValue("Throbber frame delay (ms)") != -1 ? GetIntValue("Throbber frame delay (ms)")
+                                           : GetIntValue("Fade frame delay (ms)"),
+                            SegmentOffset = GetIntValue("Segment fade offset (ms)"),
+                            AltMode = GetBoolValue("AltMode"),
+                            Beta1Mode = GetBoolValue("Beta1"),
+                            Build2474Mode = GetBoolValue("Build"+/*tomago*/"2474")
                         };
                         if (w is WinWhistler ww)
                         {
                             ww.GraphicImage.Source = wwg;
+                            ww.HighlightImage.Source = wwh;
                             ww.Closed += (_, _) =>
                             {
-                                msw.Close();
+                                msw?.Close();
+                                msh?.Close();
                             };
                         }
                         break;
@@ -565,7 +590,7 @@ namespace WindowsBootscreenSimulatorPlus
                             if (w.IsVisible && w.IsLoaded && !closeCall && !ignore)
                             {
                                 closeCall = true;
-                                w.Close();
+                                w?.Close();
                             }
                         };
                         bl.Closed += (_, _) => App.CheckWindows();
@@ -574,14 +599,14 @@ namespace WindowsBootscreenSimulatorPlus
                             if (bl.IsVisible && bl.IsLoaded && !closeCall)
                             {
                                 closeCall = true;
-                                bl.Close();
+                                bl?.Close();
                             }
                         };
 
                         if (!up.Bools["Fullscreen"])
                         {
                             ignore = true;
-                            bl.Close();
+                            bl?.Close();
                         }
 
                         w.StateChanged += (_, _) =>
@@ -599,7 +624,7 @@ namespace WindowsBootscreenSimulatorPlus
                             else
                             {
                                 ignore = true;
-                                bl.Close();
+                                bl?.Close();
                             }
                         };
                         if (Screen.PrimaryScreen != null)
@@ -649,7 +674,7 @@ namespace WindowsBootscreenSimulatorPlus
             }
         }
 
-        private Window CreateBlankWindow(Screen screen, System.Windows.Input.Cursor formCursor)
+        private static Window CreateBlankWindow(Screen screen, System.Windows.Input.Cursor formCursor)
         {
             return new Window()
             {
@@ -686,7 +711,6 @@ namespace WindowsBootscreenSimulatorPlus
                     HideValue("Delay");
                     break;
                 case Simulator.Windows2000:
-                    SetValue("Server boot screen", false);
                     Random r = new();
                     List<int> increments = [];
                     for (int i = 0; i < 19; i++)

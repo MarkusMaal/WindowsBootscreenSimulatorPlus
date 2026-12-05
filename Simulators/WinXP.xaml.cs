@@ -41,7 +41,7 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 Interval = TimeSpan.FromMilliseconds(ThrobberFrameDelay)
             };
-            if (Segments > 15) Segments = 15;
+            if ((Segments > 15) || (Segments == -1)) Segments = 15;
             dispatcherTimer.Tick += (sender, e) =>
             {
                 if ((pos - 4 > 0) && (pos - 4 < (Segments+1)))

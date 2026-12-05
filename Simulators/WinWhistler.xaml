@@ -5,15 +5,39 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Simulators"
         mc:Ignorable="d" Background="Black" Loaded="Window_Loaded" Closing="Window_Closing"
-        Title="Windows XP Beta 2 bootscreen simulator" Height="480" Width="640">
+        Title="Windows Whistler bootscreen simulator" Height="480" Width="640">
     <Viewbox d:Stretch="Fill" Name="VBox"
        SnapsToDevicePixels="True"
        UseLayoutRounding="True"
        RenderOptions.EdgeMode="Aliased"
        RenderOptions.BitmapScalingMode="NearestNeighbor">
         <Grid Name="RootGrid" d:Opacity="1.0" Opacity="0.0" Width="640" Height="480">
-            <Image Name="GraphicImage" Source="/Resources/Whistler24282469Boot.png" />
-            <Line Name="ColorBars" Margin="9,50,0,0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="5" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" X1="3" Y1="1" X2="175" Y2="1">
+            <Image Name="GraphicImage" Source="/Resources/WhistlerBeta1.png" />
+            <Rectangle Name="FadeRect" Visibility="Hidden" Fill="Black" HorizontalAlignment="Left" VerticalAlignment="Top" Width="66" Height="18">
+                <Rectangle.RenderTransform>
+                    <TranslateTransform X="224" Y="337"></TranslateTransform>
+                </Rectangle.RenderTransform>
+            </Rectangle>
+            <Grid Width="589" Height="9" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <Grid.RenderTransform>
+                    <TranslateTransform X="23" Y="338" />
+                </Grid.RenderTransform>
+                <Grid.Clip>
+                    <RectangleGeometry Rect="100,0,389,9" />
+                </Grid.Clip>
+                <Image Name="HighlightImage" Source="/Resources/WhistlerHighlight.png"  HorizontalAlignment="Left">
+                    <Image.RenderTransform>
+                        <TranslateTransform X="0" Y="0" />
+                    </Image.RenderTransform>
+                </Image>
+            </Grid>
+            <StackPanel Visibility="Hidden" Orientation="Horizontal" Margin="300,255,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Name="SeparatedColorBars">
+                <Rectangle Name="Segment1" d:Fill="#F8300C" Width="37" Height="3" />
+                <Rectangle Margin="3,0,0,0" Name="Segment2" d:Fill="#64B830" Width="38" Height="3" />
+                <Rectangle Margin="3,0,0,0" Name="Segment3" d:Fill="#1C90C0" Width="37" Height="3" />
+                <Rectangle Margin="3,0,0,0" Name="Segment4" d:Fill="#FCCC10" Width="37" Height="3" />
+            </StackPanel>
+            <Line d:Visibility="Hidden" Name="ColorBars" Margin="9,50,0,0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="5" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" X1="3" Y1="1" X2="175" Y2="1">
                 <Line.Stroke>
                     <LinearGradientBrush>
                         <GradientStop Color="#F8300C" Offset="0" />
@@ -27,10 +51,10 @@
                     </LinearGradientBrush>
                 </Line.Stroke>
             </Line>
-            <Rectangle Fill="Black" Width="1" Margin="411,261,228,218"/>
-            <Rectangle Fill="Black" Width="1" Margin="411,266,228,213"/>
-            <Rectangle Fill="Black" Width="1" Margin="240,261,399,218"/>
-            <Rectangle Fill="Black" Width="1" Margin="240,266,399,213"/>
+            <Rectangle d:Visibility="Hidden" Name="GraphicEdge1" Fill="Black" Width="1" Margin="411,261,228,218"/>
+            <Rectangle d:Visibility="Hidden" Name="GraphicEdge2" Fill="Black" Width="1" Margin="411,266,228,213"/>
+            <Rectangle d:Visibility="Hidden" Name="GraphicEdge3" Fill="Black" Width="1" Margin="240,261,399,218"/>
+            <Rectangle d:Visibility="Hidden" Name="GraphicEdge4" Fill="Black" Width="1" Margin="240,266,399,213"/>
         </Grid>
     </Viewbox>
 </Window>
