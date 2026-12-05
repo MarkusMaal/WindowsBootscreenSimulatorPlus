@@ -39,7 +39,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                         Dispatcher.Invoke(() =>
                         {
                             Glow.RenderTransform = new TranslateTransform(i, 0);
-                            Glow.Clip = new RectangleGeometry(new Rect(-i,0,160,16));
+                            //Glow.Clip = new RectangleGeometry(new Rect(-i,0,160,16));
                         });
                         Thread.Sleep(128);
                     }

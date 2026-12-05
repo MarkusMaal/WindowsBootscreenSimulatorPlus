@@ -212,6 +212,26 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Seven6608Background {
+            get {
+                object obj = ResourceManager.GetObject("Seven6608Background", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Seven6608Progress {
+            get {
+                object obj = ResourceManager.GetObject("Seven6608Progress", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] slit {
             get {
                 object obj = ResourceManager.GetObject("slit", resourceCulture);

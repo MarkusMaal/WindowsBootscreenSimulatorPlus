@@ -1,21 +1,20 @@
-﻿using System.Diagnostics;
+﻿
+using System.Diagnostics;
 using System.IO;
 using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using TaskDialogInterop;
+using WindowsBootscreenSimulatorPlus.Fragments;
 using WindowsBootscreenSimulatorPlus.Simulators;
-using Color = System.Windows.Media.Color;
 using Application = System.Windows.Application;
+using Color = System.Windows.Media.Color;
 using Cursors = System.Windows.Input.Cursors;
 using FontFamily = System.Windows.Media.FontFamily;
-using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
 using TaskDialog = TaskDialogInterop.TaskDialog;
-using Point = System.Windows.Point;
-using WindowsBootscreenSimulatorPlus.Fragments;
+using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -34,7 +33,8 @@ namespace WindowsBootscreenSimulatorPlus
             WindowsVistaOrb,
             WindowsVistaNative,
             PaletteCycleSimulator,
-            WindowsWhistler
+            WindowsWhistler,
+            Windows7BetaM2
         }
 
         [JsonInclude]
@@ -559,6 +559,24 @@ namespace WindowsBootscreenSimulatorPlus
                             {
                                 msw?.Close();
                                 msh?.Close();
+                            };
+                        }
+                        break;
+                    case Simulator.Windows7BetaM2:
+                        var (w7m2g, msw7m2) = GetImage("Graphic");
+                        var (w7m2p, msw7m2p) = GetImage("Progress");
+                        w = new Win7_M2()
+                        {
+                            Delay = GetIntValue("Frame delay (ms)")
+                        };
+                        if (w is Win7_M2 w7m2)
+                        {
+                            w7m2.BackgroundImg.Source = w7m2g;
+                            w7m2.ProgressBarImg.Source = w7m2p;
+                            w7m2.Closed += (_, _) =>
+                            {
+                                msw7m2?.Close();
+                                msw7m2p?.Close();
                             };
                         }
                         break;

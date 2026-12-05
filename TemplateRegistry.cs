@@ -277,6 +277,12 @@ namespace WindowsBootscreenSimulatorPlus
             });
             Templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7BetaM2, "Windows 7 Beta (Milestone 2)");
+            newTemplate.SetValue("Frame delay (ms)", 100);
+            newTemplate.SetValue("Graphic", Properties.Resources.Seven6608Background, true);
+            newTemplate.SetValue("Progress", Properties.Resources.Seven6608Progress, true);
+            Templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7, "Windows 7");
             newTemplate.SetValue("Graphic", Properties.Resources.activity_compressed, true);
             newTemplate.SetValue("Startup text", "Starting Windows");
