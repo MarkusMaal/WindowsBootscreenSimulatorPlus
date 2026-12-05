@@ -221,14 +221,30 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Throbber", Properties.Resources.xp_silver_throbber, true);
             Templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Longhorn (Milestone 5)");
+            newTemplate.SetValue("Graphic", Properties.Resources.Longhorn4015, true);
+            newTemplate.SetValue("Throbber", Properties.Resources.xp_blue_throbber, true);
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Longhorn (Milestone 6)");
+            newTemplate.SetValue("Graphic", Properties.Resources.LonghornM6, true);
+            newTemplate.SetValue("Throbber", Properties.Resources.longhorn_orange_throbber, true);
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Longhorn (Milestone 9)");
+            newTemplate.SetValue("Graphic", Properties.Resources.LonghornM9, true);
+            newTemplate.SetValue("Throbber", Properties.Resources.vista_beta_throbber, true);
+            Templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Vista (logoless)");
             newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
             {
                 SelectedIndex = 0,
-                Values = ["RTM", "Build 5308.6"]
+                Values = ["Release To Manufacturing", "Release Candidate", "Build 5308.6"]
             });
             newTemplate.SetValue("Graphic", Properties.Resources.WindowsVista_RTM_Boot, true);
             newTemplate.SetValue("Graphic (Beta)", Properties.Resources.WindowsVista_Beta_Boot, true);
+            newTemplate.SetValue("Graphic (RC)", Properties.Resources.WindowsVista_RC1_Boot, true);
             newTemplate.SetValue("Throbber", Properties.Resources.vista_golden_throbber, true);
             newTemplate.SetValue("Throbber (Beta)", Properties.Resources.vista_beta_throbber, true);
             Templates.Add(newTemplate);

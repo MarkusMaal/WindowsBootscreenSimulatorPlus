@@ -303,4 +303,19 @@
   <data name="Windows-XP-PreRelease-Professional-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Windows-XP-PreRelease-Professional-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="Longhorn4015" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Longhorn4015.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="longhorn_orange_throbber" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\longhorn_orange_throbber.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="LonghornM6" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\LonghornM6.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="LonghornM9" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\LonghornM9.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="WindowsVista-RC1-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\WindowsVista-RC1-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

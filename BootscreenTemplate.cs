@@ -282,7 +282,7 @@ namespace WindowsBootscreenSimulatorPlus
                             switch (variant?.SelectedValue)
                             {
                                 case "Generic (SP2+)":
-                                case "RTM":
+                                case "Release To Manufacturing":
                                     break;
                                 case "Home Edition":
                                 case "Home Edition (RTM/SP1)":
@@ -300,6 +300,9 @@ namespace WindowsBootscreenSimulatorPlus
                                 case "Build 5308.6":
                                     xpGraphic = GetImageValue("Graphic (Beta)");
                                     throbber = GetImageValue("Throbber (Beta)");
+                                    break;
+                                case "Release Candidate":
+                                    xpGraphic = GetImageValue("Graphic (RC)");
                                     break;
                             }
                         }

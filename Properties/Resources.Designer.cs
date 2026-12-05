@@ -113,6 +113,46 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] longhorn_orange_throbber {
+            get {
+                object obj = ResourceManager.GetObject("longhorn_orange_throbber", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Longhorn4015 {
+            get {
+                object obj = ResourceManager.GetObject("Longhorn4015", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] LonghornM6 {
+            get {
+                object obj = ResourceManager.GetObject("LonghornM6", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] LonghornM9 {
+            get {
+                object obj = ResourceManager.GetObject("LonghornM9", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Msft1 {
             get {
                 object obj = ResourceManager.GetObject("Msft1", resourceCulture);
@@ -584,6 +624,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         public static byte[] WindowsVista_Beta_Boot {
             get {
                 object obj = ResourceManager.GetObject("WindowsVista-Beta-Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] WindowsVista_RC1_Boot {
+            get {
+                object obj = ResourceManager.GetObject("WindowsVista-RC1-Boot", resourceCulture);
                 return ((byte[])(obj));
             }
         }
