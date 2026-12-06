@@ -34,7 +34,8 @@ namespace WindowsBootscreenSimulatorPlus
             WindowsVistaNative,
             PaletteCycleSimulator,
             WindowsWhistler,
-            Windows7BetaM2
+            Windows7BetaM2,
+            Windows7BetaM3
         }
 
         [JsonInclude]
@@ -477,7 +478,7 @@ namespace WindowsBootscreenSimulatorPlus
                             w7.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
                             w7.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
                             w7.CopyrightText.Text = GetStringValue("Copyright");
-                            if (GetFontValue("Center text font") != null && GetFontValue("Copyright text font") != null)
+                            if (GetFontValue("Center text font") != null && GetFontValue("Copyright font") != null)
                             {
                                 w7.StartupText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
                                 w7.StartupText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
@@ -579,6 +580,28 @@ namespace WindowsBootscreenSimulatorPlus
                                 msw7m2?.Close();
                                 msw7m2p?.Close();
                             };
+                        }
+                        break;
+                    case Simulator.Windows7BetaM3:
+                        w = new Win7_M3()
+                        {
+                            Delay = GetIntValue("Frame delay (ms)"),
+                            Graphic = GetImageValue("Progress")
+                        };
+                        if (w is Win7_M3 w7m3)
+                        {
+                            w7m3.StartupText.Text = GetStringValue("Startup text");
+                            w7m3.CopyrightText.Text = GetStringValue("Copyright");
+                            w7m3.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
+                            w7m3.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
+                            w7m3.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
+                            if (GetFontValue("Center text font") != null && GetFontValue("Copyright font") != null)
+                            {
+                                w7m3.StartupText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
+                                w7m3.StartupText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
+                                w7m3.CopyrightText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
+                                w7m3.CopyrightText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
+                            }
                         }
                         break;
                     default:

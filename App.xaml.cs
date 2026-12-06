@@ -218,7 +218,13 @@ namespace WindowsBootscreenSimulatorPlus
                         switch (context)
                         {
                             case ArgTypes.FileName:
-                                ImportTemplates(arg);
+                                try
+                                {
+                                    ImportTemplates(arg);
+                                } catch (Exception ex)
+                                {
+                                    ShowError(ex.Message);
+                                }
                                 break;
                             case ArgTypes.TemplateIndex:
                                 if (int.TryParse(arg, out var value) && value >= 0 && value < TemplateRegistry.Templates.Count) {

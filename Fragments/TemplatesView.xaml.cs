@@ -238,8 +238,8 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                     ms.ReadExactly(buffer);
                     using var sInput = new MemoryStream(buffer);
                     using var zf = new ZipFile(sInput);
+                    if (string.IsNullOrEmpty(NewPresetName.Text)) return;
                     zf.Password = NewPresetName.Text;
-
                     try
                     {
                         foreach (ZipEntry zipEntry in zf)
@@ -334,6 +334,9 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                         File.WriteAllBytes(tmpFile, recursiveArchiveBuffer);
                         archive = System.IO.Compression.ZipFile.OpenRead(tmpFile);
                         delFile = tmpFile;
+                    }
+                    if (File.Exists(delFile)) {
+                        File.Delete(delFile);
                     }
                     var iniFile = archive.Entries.First(p => p.FullName.EndsWith("bootskin.ini", StringComparison.InvariantCultureIgnoreCase)).Open();
                     using StreamReader r = new(iniFile);

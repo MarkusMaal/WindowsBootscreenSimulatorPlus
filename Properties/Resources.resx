@@ -327,4 +327,7 @@
   <data name="EE" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\EE.dat;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="Seven6780Progress" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Seven6780Progress.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

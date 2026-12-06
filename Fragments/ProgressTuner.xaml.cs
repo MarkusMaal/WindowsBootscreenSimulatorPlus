@@ -37,6 +37,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         private void Reload()
         {
             SelectedProgressTemplate.Items.Clear();
+            PresetData.ItemsSource = null;
             if (Application.Current is not App app) return;
             var nm = "";
             foreach (var tmp in app.TemplateRegistry.Templates.Where(p => p.GetAllProgressorKeys().Length > 0))
@@ -46,7 +47,11 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             }
             SelectedProgressTemplate.Visibility = Visibility.Visible;
             SelectedPresetLabel.SetValue(Grid.ColumnSpanProperty, 1);
-            if (SelectedProgressTemplate.Items.Count > 1) return;
+            if (SelectedProgressTemplate.Items.Count > 1)
+            {
+                SelectedPresetLabel.Content = "Selected preset:";
+                return;
+            }
             SelectedProgressTemplate.Visibility = Visibility.Collapsed;
             SelectedProgressTemplate.SelectedIndex = 0;
             SelectedPresetLabel.SetValue(Grid.ColumnSpanProperty, 2);
