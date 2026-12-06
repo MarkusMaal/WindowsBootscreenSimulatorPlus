@@ -1,8 +1,8 @@
-﻿using Microsoft.Win32;
+﻿using ICSharpCode.SharpZipLib.Core;
+using ICSharpCode.SharpZipLib.Zip;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.IO.Compression;
-using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
@@ -14,6 +14,7 @@ using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
 using TaskDialog = TaskDialogInterop.TaskDialog;
 using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
 using UserControl = System.Windows.Controls.UserControl;
+using ZipFile = ICSharpCode.SharpZipLib.Zip.ZipFile;
 
 namespace WindowsBootscreenSimulatorPlus.Fragments
 {
@@ -217,30 +218,183 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
 
         private void AddFromLogoButton_Click(object sender, RoutedEventArgs e)
         {
+            if (((App)Application.Current).UserPreferences.Bools["Enable easter eggs"])
+            {
+                using var ms = new MemoryStream(Properties.Resources.EE);
+                ms.Position = 0xC;
+                var buffer = new byte[4];
+                ms.ReadExactly(buffer);
+                var entries = BitConverter.ToInt32(buffer);
+                var ok = false;
+                for (int i = 0; i < entries; i++)
+                {
+                    ms.Position = 0x10 + i * 8;
+                    buffer = new byte[8];
+                    ms.ReadExactly(buffer);
+                    var offset = BitConverter.ToInt32([.. buffer.Take(4)]);
+                    var size = BitConverter.ToInt32([.. buffer.Skip(4).Take(4)]);
+                    ms.Position = offset;
+                    buffer = new byte[size];
+                    ms.ReadExactly(buffer);
+                    using var sInput = new MemoryStream(buffer);
+                    using var zf = new ZipFile(sInput);
+                    zf.Password = NewPresetName.Text;
 
+                    try
+                    {
+                        foreach (ZipEntry zipEntry in zf)
+                        {
+                            var outFile = Path.ChangeExtension(Path.GetTempFileName(), Path.GetExtension(zipEntry.Name));
+                            buffer = new byte[4096];
+
+                            using (var zipStream = zf.GetInputStream(zipEntry))
+                            using (Stream fsOutput = File.Create(outFile))
+                            {
+                                StreamUtils.Copy(zipStream, fsOutput, buffer);
+                            }
+
+                            TaskDialogOptions config = new()
+                            {
+                                Owner = Window.GetWindow(this),
+                                MainInstruction = "Activate easter egg?",
+                                Content = "Any unsaved changes will be lost. Are you sure you want to continue?\r\n\r\nPressing \"No\" will allow you to import a boot screen as usual.",
+                                CommonButtons = TaskDialogCommonButtons.YesNo,
+                                Title = "You found me!",
+                                MainIcon = TaskDialogIcon.Warning,
+                                AllowDialogCancellation = true,
+                            };
+                            switch (TaskDialog.Show(config).Result)
+                            {
+                                case TaskDialogSimpleResult.Yes:
+                                    NewPresetName.Text = "";
+                                    ((App)Application.Current).ImportTemplates(outFile);
+                                    Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.Templates);
+                                    if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
+                                    ok = true;
+                                    break;
+                                case TaskDialogSimpleResult.No:
+                                    break;
+                                default:
+                                    ok = true;
+                                    break;
+                            }
+                            File.Delete(outFile);
+                            break;
+                        }
+                    } catch (ZipException ze)
+                    {
+                        if (!ze.Message.Equals("Invalid password")) 
+                            throw;
+                    }
+                    sInput.Close();
+                }
+
+                ms.Close();
+                if (ok) return;
+            }
             OpenFileDialog ofd = new()
             {
-                Filter = "Windows 9x bootscreen files (*.sys,*.bmp)|*.sys;*.bmp",
+                Filter = "Windows 9x bootscreen files (*.sys,*.bmp)|*.sys;*.bmp|Stardock Bootskin XP files (*.bootskin)|*.bootskin",
                 Title = "Import from LOGO.SYS",
                 InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
             };
             if (ofd.ShowDialog() == true)
             {
-                BootscreenTemplate tmp = new(BootscreenTemplate.Simulator.PaletteCycleSimulator, NewPresetName.Text);
-                var data = File.ReadAllBytes(ofd.FileName);
-                if (BitConverter.ToInt32(data.Skip(0x32).Take(4).ToArray()) == 0) // some patching for early Chicago builds
+                BootscreenTemplate? tmp = null;
+                if (Path.GetExtension(ofd.FileName).Equals(".bmp", StringComparison.InvariantCultureIgnoreCase) || Path.GetExtension(ofd.FileName).Equals(".sys", StringComparison.InvariantCultureIgnoreCase))
                 {
-                    var lastColor = BitConverter.ToUInt32(data.Skip(10).Take(4).ToArray()) - 4;
-                    if (data[lastColor] != 0 || data[lastColor + 1] != 0 || data[lastColor + 2] != 0 || data[lastColor + 3] != 0) goto notChicago;
-                    tmp.SetValue("Chicago", true);
-                    tmp.HideValue("Chicago");
-                    tmp.SetValue("Frame delay (ms)", 150);
-                    data[0x32] = 0xEB;
-                    data[lastColor] = 0xFF;
-                    data[lastColor + 2] = 0xFF;
-                notChicago:;
+                    tmp = new(BootscreenTemplate.Simulator.PaletteCycleSimulator, NewPresetName.Text);
+                    var data = File.ReadAllBytes(ofd.FileName);
+                    if (BitConverter.ToInt32(data.Skip(0x32).Take(4).ToArray()) == 0) // some patching for early Chicago builds
+                    {
+                        var lastColor = BitConverter.ToUInt32(data.Skip(10).Take(4).ToArray()) - 4;
+                        if (data[lastColor] != 0 || data[lastColor + 1] != 0 || data[lastColor + 2] != 0 || data[lastColor + 3] != 0) goto notChicago;
+                        tmp.SetValue("Chicago", true);
+                        tmp.HideValue("Chicago");
+                        tmp.SetValue("Frame delay (ms)", 150);
+                        data[0x32] = 0xEB;
+                        data[lastColor] = 0xFF;
+                        data[lastColor + 2] = 0xFF;
+                    notChicago:;
+                    }
+                    tmp.SetValue("Graphic", data, true);
+                } else if (Path.GetExtension(ofd.FileName).Equals(".bootskin", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    string? delFile = null;
+                    tmp = new(BootscreenTemplate.Simulator.WindowsXPVista, NewPresetName.Text);
+                    ZipArchive archive = System.IO.Compression.ZipFile.OpenRead(ofd.FileName);
+                    if (archive.Entries.Any(p => p.Name.EndsWith(".bootskin")))
+                    {
+                        var tmpFile = Path.GetTempFileName();
+                        var recursiveArchiveEntry = archive.Entries.First(p => p.FullName.EndsWith(".bootskin", StringComparison.InvariantCultureIgnoreCase));
+                        var recursiveArchiveBuffer = new byte[recursiveArchiveEntry.Length];
+                        using Stream rs = recursiveArchiveEntry.Open();
+                        rs.ReadExactly(recursiveArchiveBuffer);
+                        rs.Close();
+                        File.WriteAllBytes(tmpFile, recursiveArchiveBuffer);
+                        archive = System.IO.Compression.ZipFile.OpenRead(tmpFile);
+                        delFile = tmpFile;
+                    }
+                    var iniFile = archive.Entries.First(p => p.FullName.EndsWith("bootskin.ini", StringComparison.InvariantCultureIgnoreCase)).Open();
+                    using StreamReader r = new(iniFile);
+                    var iniContent = r.ReadToEnd();
+                    var screenFile = "";
+                    var progressFile = "";
+                    var progressX = 0;
+                    var progressY = 0;
+                    var progressWidth = 0;
+                    foreach (var line in iniContent.Split(Environment.NewLine))
+                    {
+                        var lineTokens = line.Replace(" = ", "=").Split('=');
+                        switch (lineTokens[0].ToLower())
+                        {
+                            case "screen":
+                                screenFile = lineTokens[1].Trim('"').Trim();
+                                break;
+                            case "progressbar":
+                                progressFile = lineTokens[1].Trim('"').Trim();
+                                break;
+                            case "progressbarx":
+                                progressX = int.Parse(lineTokens[1].Trim('"').Trim());
+                                break;
+                            case "progressbary":
+                                progressY = int.Parse(lineTokens[1].Trim('"').Trim());
+                                break;
+                            case "progressbarwidth":
+                                progressWidth = int.Parse(lineTokens[1].Trim('"').Trim());
+                                break;
+                        }
+                    }
+                    var screenFileEntry = archive.Entries.First(p => p.FullName.EndsWith(screenFile, StringComparison.InvariantCultureIgnoreCase));
+                    var progressFileEntry = archive.Entries.First(p => p.FullName.EndsWith(progressFile, StringComparison.InvariantCultureIgnoreCase));
+                    var screenFileBuffer = new byte[screenFileEntry.Length];
+                    var progressFileBuffer = new byte[progressFileEntry.Length];
+                    using Stream s = screenFileEntry.Open();
+                    s.ReadExactly(screenFileBuffer);
+                    s.Close();
+                    using Stream ps = progressFileEntry.Open();
+                    ps.ReadExactly(progressFileBuffer);
+                    s.Close();
+                    r.Close();
+                    archive.Dispose();
+                    tmp.SetValue("Graphic", screenFileBuffer, true);
+                    if (!string.IsNullOrEmpty(progressFile))
+                    {
+                        tmp.SetValue("Throbber", progressFileBuffer, true);
+                    } else
+                    {
+                        tmp.HideValue("Vertical throbber margin");
+                        tmp.HideValue("Horizontal throbber margin");
+                        tmp.HideValue("Segment count");
+                        tmp.HideValue("Throbber frame delay (ms)");
+                    }
+                    tmp.SetValue("Vertical throbber margin", progressY);
+                    tmp.SetValue("Horizontal throbber margin", progressX);
+                    tmp.SetValue("Segment count", progressWidth / 8);
+                    tmp.SetValue("Simulate Bootskin throbber", true);
+                    tmp.SetValue("Simulate fade-in", false);
                 }
-                tmp.SetValue("Graphic", data, true);
+                if (tmp == null) return;
                 ((App)Application.Current).TemplateRegistry.Templates.Add(tmp);
                 NewPresetName.Text = "";
                 NewPresetOsComboBox.SelectedIndex = -1;

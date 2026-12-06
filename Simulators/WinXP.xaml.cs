@@ -21,6 +21,7 @@ namespace WindowsBootscreenSimulatorPlus
         public required int FadeInFrameDelay { get; init; }
         public required int ThrobberFrameDelay { get; set; }
         public required int Segments { get; set; }
+        public required bool BootskinMode { get; init; }
 
         public WinXP()
         {
@@ -33,6 +34,18 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void AnimateBar()
         {
+            if (BootskinMode)
+            {
+                pos = 4;
+                for (int i = 1; i <= 15; i++)
+                {
+                    if (FindName($"Throbber{i}") is Image img)
+                    {
+                        img.Width = 8;
+                        img.Margin = new Thickness(0);
+                    }
+                }
+            }
             if (ThrobberFrameDelay == -1)
             {
                 ThrobberFrameDelay = 100;
@@ -41,34 +54,67 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 Interval = TimeSpan.FromMilliseconds(ThrobberFrameDelay)
             };
-            if ((Segments > 15) || (Segments == -1)) Segments = 15;
+            if (Segments > 15)
+            {
+                for (int i = 16; i <= Segments; i++)
+                {
+                    ThrobberBar.Children.Add(new Image()
+                    {
+                        Name = $"Throbber{i}",
+                        Width = BootskinMode ? 8 : 6,
+                        Height = 9,
+                        Margin = new Thickness(0,0,BootskinMode ? 0 : 2,0),
+                        Stretch = Stretch.None
+                    });
+                }
+            }
+            if ((Segments == -1)) Segments = 15;
+            if (Segments == 0)
+            {
+                return;
+            }
             dispatcherTimer.Tick += (sender, e) =>
             {
                 if ((pos - 4 > 0) && (pos - 4 < (Segments+1)))
                 {
-                    ((Image)this.FindName("Throbber" + (pos - 4).ToString())).Source = null;
+                    ((Image)ThrobberBar.Children[pos - 5]).Source = BootskinMode && (pos != Segments + 3) ? GetBlackImage() : null;
                 }
                 if ((pos - 3 > 0) && (pos - 3 < (Segments + 1)))
                 {
-                    ((Image)this.FindName("Throbber" + (pos - 3).ToString())).Source = throbberA?.Source;
+                    ((Image)ThrobberBar.Children[pos - 4]).Source = throbberA?.Source;
                 }
                 if ((pos - 2 > 0) && (pos - 2 < (Segments + 1)))
                 {
-                    ((Image)this.FindName("Throbber" + (pos - 2).ToString())).Source = throbberB?.Source;
+                    ((Image)ThrobberBar.Children[pos - 3]).Source = throbberB?.Source;
                 }
                 if ((pos - 1 > 0) && (pos - 1 < (Segments + 1)))
                 {
-                    ((Image)this.FindName("Throbber" + (pos - 1).ToString())).Source = throbberC?.Source;
+                    ((Image)ThrobberBar.Children[pos - 2]).Source = throbberC?.Source;
                 }
-                if ((pos > 0) && (pos < (Segments + 1)))
+                if ((pos > 0) && (pos < (Segments + 1)) && !BootskinMode)
                 {
-                    ((Image)this.FindName("Throbber" + (pos).ToString())).Source = null;
+                    ((Image)ThrobberBar.Children[pos - 1]).Source = null;
                 }
 
-                pos++;
-                if (pos == (Segments + 1) + 5)
+                if (BootskinMode)
                 {
-                    pos = 1;
+                    BlackDummyFill.Visibility = Visibility.Visible;
+                    BlackDummyFill.Margin = new Thickness(ThrobberBar.Margin.Left + 8 * (pos - 4), ThrobberBar.Margin.Top, 0, 0);
+                }
+                pos++;
+                if (pos == (BootskinMode ? Segments + 3 : (Segments + 1) + 5))
+                {
+                    pos = BootskinMode ? 5 : 1;
+                    if (BootskinMode)
+                    {
+                        ((Image)ThrobberBar.Children[Segments - 1]).Source = GetBlackImage();
+                        ((Image)ThrobberBar.Children[Segments - 2]).Source = GetBlackImage();
+                        ((Image)ThrobberBar.Children[Segments - 3]).Source = GetBlackImage();
+                        ((Image)ThrobberBar.Children[0]).Source = throbberA?.Source;
+                        ((Image)ThrobberBar.Children[1]).Source = throbberB?.Source;
+                        ((Image)ThrobberBar.Children[2]).Source = throbberC?.Source;
+                        BlackDummyFill.Margin = new Thickness(ThrobberBar.Margin.Left, ThrobberBar.Margin.Top, 0, 0);
+                    }
                 }
             };
             dispatcherTimer.Start();
@@ -106,8 +152,8 @@ namespace WindowsBootscreenSimulatorPlus
                     Dispatcher.Invoke(() =>
                     {
                         RootGrid.Opacity = 1.0;
-                        throbberA = GetCroppedImageResource(Throbber, new Int32Rect(0, 0, 6, 9));
-                        throbberB = GetCroppedImageResource(Throbber, new Int32Rect(8, 0, 6, 9));
+                        throbberA = GetCroppedImageResource(Throbber, new Int32Rect(0, 0, BootskinMode ? 8 : 6, 9));
+                        throbberB = GetCroppedImageResource(Throbber, new Int32Rect(8, 0, BootskinMode ? 8 : 6, 9));
                         throbberC = GetCroppedImageResource(Throbber, new Int32Rect(16, 0, 6, 9));
                         AnimateBar();
                     });
@@ -147,6 +193,18 @@ namespace WindowsBootscreenSimulatorPlus
                 
                 return new Image() { Source = bmp };
             }
+        }
+
+        private static BitmapSource? GetBlackImage()
+        {
+            byte[] pixels = new byte[8 * 9 * 3];
+            for (int i = 0; i < 8 * 9 * 3; i += 3)
+            {
+                pixels[i] = 0;
+                pixels[i + 1] = 0;
+                pixels[i + 2] = 0;
+            }
+            return BitmapSource.Create(8, 9, 1.0, 1.0, PixelFormats.Rgb24, null, pixels.ToArray(), 8 * 3);
         }
 
         public static CroppedBitmap CropBitmapImage(BitmapImage source, Int32Rect cropArea)

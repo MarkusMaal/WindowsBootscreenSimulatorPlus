@@ -313,7 +313,8 @@ namespace WindowsBootscreenSimulatorPlus
                             FadeIn = GetBoolValue("Simulate fade-in"),
                             FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)"),
                             ThrobberFrameDelay = GetIntValue("Throbber frame delay (ms)"),
-                            Segments = GetIntValue("Segment count")
+                            Segments = GetIntValue("Segment count"),
+                            BootskinMode = GetBoolValue("Simulate Bootskin throbber")
                         };
                         if (w is WinXP wxp)
                         {

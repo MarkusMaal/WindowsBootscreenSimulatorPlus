@@ -19,6 +19,7 @@
                     <Grid.Background>
                         <ImageBrush d:ImageSource="/Resources/WindowsVista-RTM-Boot.png" Stretch="UniformToFill"></ImageBrush>
                     </Grid.Background>
+                    <Rectangle Visibility="Hidden" Name="BlackDummyFill" Width="24" Fill="Black" Height="9" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="267,354,0,0"></Rectangle>
                     <StackPanel Name="ThrobberBar" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="259,354,0,0" Orientation="Horizontal">
                         <Image Name="Throbber1" Width="6" Height="9" Margin="0,0,2,0" Stretch="None" />
                         <Image d:Source="/Resources/vista_golden_throbber.png" Name="Throbber2" Width="6" Height="9" Margin="0,0,2,0" Stretch="None" />
