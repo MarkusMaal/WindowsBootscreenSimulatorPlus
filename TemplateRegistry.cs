@@ -323,6 +323,46 @@ namespace WindowsBootscreenSimulatorPlus
             });
             Templates.Add(newTemplate);
 
+            // TODO: The loading bar on the developer preview has 6 dots, this needs to be implemented to the WindowsMetro simulator
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8 Developer Preview (build 7983)");
+            newTemplate.SetValue("Enable BGRT", true);
+            newTemplate.HideValue("Enable BGRT");
+            newTemplate.SetValue("Graphic", Properties.Resources.betta, true);
+            newTemplate.SetValue("Dot size", 4);
+            newTemplate.SetValue("Loading bar size", 30);
+            newTemplate.SetValue("Logo size", 300);
+            newTemplate.SetValue("Logo offset", 80);
+            newTemplate.SetValue("BottomText", true);
+            newTemplate.HideValue("BottomText");
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8 Developer Preview (build 8102)");
+            newTemplate.SetValue("Enable BGRT", true);
+            newTemplate.HideValue("Enable BGRT");
+            newTemplate.SetValue("Dot size", 4);
+            newTemplate.SetValue("Logo size", 402);
+            newTemplate.SetValue("Logo offset", 285);
+            newTemplate.SetValue("Graphic", Properties.Resources.wdp, true);
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8 Consumer Preview");
+            newTemplate.SetValue("Enable BGRT", true);
+            newTemplate.HideValue("Enable BGRT");
+            newTemplate.SetValue("Dot size", 4);
+            newTemplate.SetValue("Logo size", 238);
+            newTemplate.SetValue("Logo offset", 203);
+            newTemplate.SetValue("Graphic", Properties.Resources.betta_metro, true);
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8 Release Preview");
+            newTemplate.SetValue("Enable BGRT", true);
+            newTemplate.HideValue("Enable BGRT");
+            newTemplate.SetValue("Dot size", 4);
+            newTemplate.SetValue("Logo size", 260);
+            newTemplate.SetValue("Logo offset", 269);
+            newTemplate.SetValue("Graphic", Properties.Resources.wintext, true);
+            Templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.x/10");
             newTemplate.SetValue("Logo", Color.FromRgb(0x00, 0xCC, 0xFF));
             newTemplate.SetValue("Dot size", 4);

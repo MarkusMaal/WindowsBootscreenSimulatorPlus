@@ -499,6 +499,7 @@ namespace WindowsBootscreenSimulatorPlus
                     {
                         tv.Templates = new System.Collections.ObjectModel.ObservableCollection<BootscreenTemplate>(tr.Templates);
                     }
+                    TabV.SelectedIndex = 0;
                 } catch (Exception ex)
                 {
                     TemplatesView.ShowError(this, ex);

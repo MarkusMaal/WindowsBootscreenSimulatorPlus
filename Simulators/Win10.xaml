@@ -14,7 +14,7 @@
     RenderOptions.EdgeMode="Unspecified"
     RenderOptions.BitmapScalingMode="HighQuality">
         <Grid Name="RootGrid" Width="1024" Height="768">
-            <Viewbox Name="LogoBox" Height="130" Width="130" Margin="0,180,0,0" VerticalAlignment="Top">
+            <Viewbox Name="LogoBox" Height="130" Width="130" Margin="0,180,20,0" VerticalAlignment="Top">
                 <Grid>
                 <Image Source="/Resources/bug.png" Name="BootGraphicData" Width="130" Height="130" Margin="0,0,0,0" VerticalAlignment="Top" Visibility="Visible">
                         
@@ -59,7 +59,7 @@
                 <Rectangle Name="CrossRect2" Fill="Black" Height="2" Width="130" Margin="0,65,0,0" VerticalAlignment="Top"></Rectangle>
                 </Grid>
             </Viewbox>
-            <Viewbox Name="ElevenLoader" Margin="11,0,0,140" VerticalAlignment="Bottom" Width="30" Height="30">
+            <Viewbox Name="ElevenLoader" Margin="0,0,25,140" VerticalAlignment="Bottom" Width="30" Height="30">
                 <ProgressBar x:Name="SunValleyLoader" Value="60" Width="25" Height="25" HorizontalAlignment="Center" VerticalAlignment="Center"
                          Style="{StaticResource MaterialDesignCircularProgressBar}" Foreground="White" Visibility="Collapsed" d:Visibility="Visible">
                      <ProgressBar.Triggers>
@@ -94,7 +94,7 @@
                     </ProgressBar.RenderTransform>
                 </ProgressBar>
             </Viewbox>
-            <Viewbox Name="TenLoader" VerticalAlignment="Bottom" HorizontalAlignment="Center"  Margin="25, 0, 0, 140" Width="15" Height="15">
+            <Viewbox Name="TenLoader" VerticalAlignment="Bottom" HorizontalAlignment="Center"  Margin="0, 0, 0, 140" Width="15" Height="15">
                 <Grid>
                     <Grid Width="10" Height="10" Name="Dot1" Visibility="Hidden">
                         <Ellipse Name="Dot1Ellipse" Margin="0,0,0,-5" Width="2" Height="2" Fill="White" />
@@ -286,6 +286,7 @@
                     </Grid>
                 </Grid>
             </Viewbox>
+            <TextBlock Name="BottomText" Visibility="Hidden" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="20" FontFamily="Segoe UI Semilight" Margin="0,0,30,60">Welcome</TextBlock>
         </Grid>
     </Viewbox>
 </Window>

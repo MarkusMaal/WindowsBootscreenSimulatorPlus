@@ -37,7 +37,7 @@
                         </Grid>
                     </Grid>
                 </materialDesign:ColorZone>
-                <TabControl Grid.Row="1"  TabStripPlacement="Left">
+                <TabControl Name="TabV" Grid.Row="1"  TabStripPlacement="Left">
                     <TabItem Grid.Row="1" Name="UIMain" Header="Simulator">
                         <uc:MainView x:Name="Mw1" Simulators="{Binding Simulators}"/>
                     </TabItem>

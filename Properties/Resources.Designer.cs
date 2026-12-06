@@ -71,6 +71,26 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] betta {
+            get {
+                object obj = ResourceManager.GetObject("betta", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] betta_metro {
+            get {
+                object obj = ResourceManager.GetObject("betta_metro", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
         /// </summary>
         public static System.Drawing.Icon bug {
@@ -421,6 +441,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] wdp {
+            get {
+                object obj = ResourceManager.GetObject("wdp", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Whistler2257_BootScreen {
             get {
                 object obj = ResourceManager.GetObject("Whistler2257_BootScreen", resourceCulture);
@@ -684,6 +714,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         public static byte[] WindowsVista_RTM_Boot {
             get {
                 object obj = ResourceManager.GetObject("WindowsVista-RTM-Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] wintext {
+            get {
+                object obj = ResourceManager.GetObject("wintext", resourceCulture);
                 return ((byte[])(obj));
             }
         }

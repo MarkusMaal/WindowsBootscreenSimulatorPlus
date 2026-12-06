@@ -251,6 +251,7 @@ namespace WindowsBootscreenSimulatorPlus
                         if (w is not Win10 w10) break;
                         w10.Win11Mode = GetBoolValue("FlatLogo");
                         w10.InitialDelay = GetIntValue("Delay");
+                        w10.BottomText.Visibility = GetBoolValue("BottomText") ? Visibility.Visible : Visibility.Collapsed;
                         if (bgrtLogo == null)
                         {
                             TemplatesView.ShowError(parent, new FormatException("Image format is not valid. A fallback image will be used instead."), TaskDialogIcon.Warning);
