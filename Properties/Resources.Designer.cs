@@ -103,6 +103,26 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Build6730Background {
+            get {
+                object obj = ResourceManager.GetObject("Build6730Background", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Build6730Throbber {
+            get {
+                object obj = ResourceManager.GetObject("Build6730Throbber", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Chicago58sBoot {
             get {
                 object obj = ResourceManager.GetObject("Chicago58sBoot", resourceCulture);

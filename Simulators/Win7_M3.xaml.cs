@@ -22,15 +22,55 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
     {
         public required byte[] Graphic { get; init; }
         public required int Delay { get; set; }
+        public required bool EarlyBuild { get; init; }
         private bool terminate = false;
         public Win7_M3()
         {
             InitializeComponent();
         }
 
+        private void AnimateBuild6730()
+        {
+            StartupText.Visibility = Visibility.Hidden;
+            CopyrightText.Visibility = Visibility.Hidden;
+            ProgressBarImg.Visibility = Visibility.Hidden;
+            StartupText2.Visibility = Visibility.Visible;
+            Throbber.Visibility = Visibility.Visible;
+
+            var ms = new MemoryStream(Graphic);
+            var animationBitmap = new BitmapImage();
+            animationBitmap.BeginInit();
+            animationBitmap.CacheOption = BitmapCacheOption.OnLoad;
+            animationBitmap.StreamSource = ms;
+            animationBitmap.EndInit();
+            Throbber.Source = animationBitmap;
+            var totalWidth = animationBitmap.PixelWidth;
+            new Thread(() =>
+            {
+                var localWidth = totalWidth;
+                while (true)
+                {
+                    for (int x = totalWidth - 16; x >= 0; x -= 16)
+                    {
+                        Dispatcher.Invoke(() =>
+                        {
+                            Throbber.Clip = new RectangleGeometry(new Rect(x, 0, 16, 16));
+                            Throbber.RenderTransform = new TranslateTransform(-x, 0);
+                        });
+                        Thread.Sleep(Delay);
+                    }
+                }
+            }).Start();
+        }
+
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             var delay = Delay;
+            if (EarlyBuild)
+            {
+                AnimateBuild6730();
+                return;
+            }
             var ms = new MemoryStream(Graphic);
             var animationBitmap = new BitmapImage();
             CroppedBitmap?[] frames = new CroppedBitmap?[120];

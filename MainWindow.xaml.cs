@@ -93,12 +93,15 @@ namespace WindowsBootscreenSimulatorPlus
             Mw1.TemplateChoices.Children.Clear();
             if (Mw1.OsList.SelectedIndex < 0) return;
             var bsT = ((App)Application.Current).TemplateRegistry.Templates[Mw1.OsList.SelectedIndex];
+            var showTips = ((App)Application.Current).UserPreferences.Bools["Display tooltips"];
             foreach (var b in bsT.GetAllBoolKeys())
             {
+                var tip = showTips ? BootscreenTemplate.GetTooltip(b) : null;
                 var cb = new CheckBox()
                 {
                     Content = b,
                     IsChecked = bsT.GetBoolValue(b),
+                    ToolTip = tip
                 };
                 cb.Unchecked += (sender, e) =>
                 {

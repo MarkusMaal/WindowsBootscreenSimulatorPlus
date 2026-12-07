@@ -283,7 +283,22 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Progress", Properties.Resources.Seven6608Progress, true);
             Templates.Add(newTemplate);
 
-            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7BetaM3, "Windows 7 Beta (Milestone 3)");
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7BetaM3, "Windows 7 Beta (early Milestone 3)");
+            newTemplate.SetValue("Frame delay (ms)", 100);
+            newTemplate.SetValue("Graphic", Properties.Resources.Build6730Background, true);
+            newTemplate.SetValue("Progress", Properties.Resources.Build6730Throbber, true);
+            newTemplate.SetValue("Startup text", "Preparing system resources...");
+            newTemplate.SetValue("Foreground", Colors.White);
+            newTemplate.SetValue("Center text font", new BootscreenTemplate.TemplateFont
+            {
+                FontFamily = "Segoe UI",
+                FontSize = 20,
+            });
+            newTemplate.SetValue("EarlyM3", true);
+            newTemplate.HideValue("EarlyM3");
+            Templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7BetaM3, "Windows 7 Beta (late Milestone 3)");
             newTemplate.SetValue("Frame delay (ms)", 100);
             newTemplate.SetValue("Startup text", "Starting Windows...");
             newTemplate.SetValue("Copyright", "© Microsoft Corporation");

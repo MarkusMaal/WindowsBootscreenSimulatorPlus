@@ -1,23 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.IO;
+using System.Net.Http;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using TaskDialogInterop;
-using TaskDialog = TaskDialogInterop.TaskDialog;
-using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -25,9 +8,7 @@ namespace WindowsBootscreenSimulatorPlus
     /// Interaction logic for Updater.xaml
     /// </summary>
     public partial class Updater : Window
-    {
-        private WebClient? webClient;               // Our WebClient that will be doing the downloading for us
-        private readonly Stopwatch sw = new();    // The stopwatch which we will be using to calculate the download speed
+    {           
         public required string DownloadUrl { get; init; }
         public bool Result { get; set; }
         public Updater()
@@ -37,60 +18,40 @@ namespace WindowsBootscreenSimulatorPlus
 
         public void DownloadFile(string urlAddress, string location)
         {
-            using (webClient = new WebClient())
+            new Thread(async () =>
             {
-                webClient.DownloadFileCompleted += new AsyncCompletedEventHandler(Completed);
-                webClient.DownloadProgressChanged += new DownloadProgressChangedEventHandler(ProgressChanged);
-
-                // The variable that will be holding the url address (making sure it starts with http://)
-                Uri URL = new(urlAddress);
-
-                // Start the stopwatch which we will be using to calculate the download speed
-                sw.Start();
-
-                try
+                using var client = new HttpClientDownloadWithProgress(urlAddress, location);
+                client.ProgressChanged += (totalFileSize, totalBytesDownloaded, progressPercentage) =>
                 {
-                    // Start downloading the file
-                    webClient.DownloadFileAsync(URL, location);
-                }
-                catch (Exception ex) when (!Debugger.IsAttached)
-                {
-                    TaskDialogOptions config = new()
+                    Dispatcher.Invoke(() =>
                     {
-                        Owner = this,
-                        MainInstruction = "Download failed",
-                        Content = ex.Message,
-                        CustomButtons = ["OK"],
-                        MainIcon = TaskDialogIcon.Error,
-                        Title = "Windows Bootscreen Simulator Plus"
-                    };
-                    TaskDialog.Show(config);
-                }
-            }
+                        if (!this.IsVisible) return;
+                        ProgressLabel.Content = $"Downloading update ({(int)Math.Round(progressPercentage ?? 0.0, 0)}% complete)";
+                        DownloadProgress.Value = progressPercentage ?? 0;
+                        BottomLabel.Content = $"{GetFriendlySize(totalBytesDownloaded)} downloaded";
+                    });
+                };
+                await client.StartDownload();
+                Dispatcher.Invoke(() =>
+                {
+                    Result = true;
+                    Close();
+                });
+            }).Start();
         }
 
-        // The event that will fire whenever the progress of the WebClient is changed
-        private void ProgressChanged(object sender, DownloadProgressChangedEventArgs e)
+        private static string GetFriendlySize(long bytes)
         {
-            // Calculate download speed and output it to labelSpeed.
-            if (!this.IsVisible)
+            if (bytes > 1048576)
             {
-                return;
+                return $"{Math.Round(bytes / 1048576.0, 2)} MiB";
+            } else if (bytes > 1024)
+            {
+                return $"{Math.Round(bytes/ 1024.0, 2)} kiB";
+            } else
+            {
+                return $"{bytes} B";
             }
-            ProgressLabel.Content = string.Format("{0} KB downloaded (Transfer rate: {1} kb/s)", (e.BytesReceived / 1024d).ToString("0.00"), (e.BytesReceived / 1024d / sw.Elapsed.TotalSeconds).ToString("0.00"));
-
-            // Update the progressbar percentage only when the value is not the same.
-            DownloadProgress.Value = e.ProgressPercentage;
-
-        }
-
-        // The event that will trigger when the WebClient is completed
-        private void Completed(object sender, AsyncCompletedEventArgs e)
-        {
-            // Reset the stopwatch.
-            sw.Reset();
-            Result = e.Cancelled != true;
-            Close();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -98,4 +59,86 @@ namespace WindowsBootscreenSimulatorPlus
             DownloadFile(DownloadUrl, "dload.dat");
         }
     }
+
+    // Source - https://stackoverflow.com/a/43169927
+    // Posted by René Sackers, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-07, License - CC BY-SA 3.0
+
+    public class HttpClientDownloadWithProgress(string downloadUrl, string destinationFilePath) : IDisposable
+    {
+        private readonly string _downloadUrl = downloadUrl;
+        private readonly string _destinationFilePath = destinationFilePath;
+
+        private HttpClient? _httpClient;
+
+        public delegate void ProgressChangedHandler(long? totalFileSize, long totalBytesDownloaded, double? progressPercentage);
+
+        public event ProgressChangedHandler? ProgressChanged;
+
+        public async Task StartDownload()
+        {
+            _httpClient = new HttpClient { Timeout = TimeSpan.FromDays(1) };
+
+            using var response = await _httpClient.GetAsync(_downloadUrl, HttpCompletionOption.ResponseHeadersRead);
+            await DownloadFileFromHttpResponseMessage(response);
+        }
+
+        private async Task DownloadFileFromHttpResponseMessage(HttpResponseMessage response)
+        {
+            response.EnsureSuccessStatusCode();
+
+            var totalBytes = response.Content.Headers.ContentLength;
+
+            using var contentStream = await response.Content.ReadAsStreamAsync();
+            await ProcessContentStream(totalBytes, contentStream);
+        }
+
+        private async Task ProcessContentStream(long? totalDownloadSize, Stream contentStream)
+        {
+            var totalBytesRead = 0L;
+            var readCount = 0L;
+            var buffer = new byte[8192];
+            var isMoreToRead = true;
+
+            using var fileStream = new FileStream(_destinationFilePath, FileMode.Create, FileAccess.Write, FileShare.None, 8192, true);
+            do
+            {
+                var bytesRead = await contentStream.ReadAsync(buffer);
+                if (bytesRead == 0)
+                {
+                    isMoreToRead = false;
+                    TriggerProgressChanged(totalDownloadSize, totalBytesRead);
+                    continue;
+                }
+
+                await fileStream.WriteAsync(buffer.AsMemory(0, bytesRead));
+
+                totalBytesRead += bytesRead;
+                readCount += 1;
+
+                if (readCount % 100 == 0)
+                    TriggerProgressChanged(totalDownloadSize, totalBytesRead);
+            }
+            while (isMoreToRead);
+        }
+
+        private void TriggerProgressChanged(long? totalDownloadSize, long totalBytesRead)
+        {
+            if (ProgressChanged == null)
+                return;
+
+            double? progressPercentage = null;
+            if (totalDownloadSize.HasValue)
+                progressPercentage = Math.Round((double)totalBytesRead / totalDownloadSize.Value * 100, 2);
+
+            ProgressChanged(totalDownloadSize, totalBytesRead, progressPercentage);
+        }
+
+        public void Dispose()
+        {
+            _httpClient?.Dispose();
+            GC.SuppressFinalize(this);
+        }
+    }
+
 }

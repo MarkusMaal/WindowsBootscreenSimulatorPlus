@@ -149,6 +149,22 @@ namespace WindowsBootscreenSimulatorPlus
         public string[] GetAllChoiceKeys() => [.. Choices.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
         public string[] GetAllFontKeys() => [.. Fonts.Where(p => !HiddenValues.Contains(p.Key)).Select(p => p.Key)];
 
+        public static string? GetTooltip(string key)
+        {
+            return key switch
+            {
+                "Enable BGRT" => "Shows a custom logo instead of the default Windows logo",
+                "Simulate fade-in" => "Fades in the boot screen when first starting it",
+                "Simulate fade-out" => "Fades out the boot screen when closing it",
+                "Fast boot" => "Uses a different colored progress bar and also speeds up the boot progress",
+                "Autoclose" => "Closes the boot screen once finished",
+                "Play startup sound" => "Plays a sound during the animation",
+                "Resume from hibernation" => "Uses a different variant of the boot screen that is normally displayed when a computer wakes up from hibernation",
+                "Modern loading bar" => "Newer builds of Windows 11 have a different loading bar on the boot screen",
+                _ => null
+            };
+        }
+
         public Simulator GetSimulatorType() => SimulatorType;
         public void SetSimulatorType(Simulator type) => SimulatorType = type;
 
@@ -587,21 +603,33 @@ namespace WindowsBootscreenSimulatorPlus
                         w = new Win7_M3()
                         {
                             Delay = GetIntValue("Frame delay (ms)"),
-                            Graphic = GetImageValue("Progress")
+                            Graphic = GetImageValue("Progress"),
+                            EarlyBuild = GetBoolValue("EarlyM3")
                         };
                         if (w is Win7_M3 w7m3)
                         {
-                            w7m3.StartupText.Text = GetStringValue("Startup text");
-                            w7m3.CopyrightText.Text = GetStringValue("Copyright");
-                            w7m3.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
-                            w7m3.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
-                            w7m3.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
-                            if (GetFontValue("Center text font") != null && GetFontValue("Copyright font") != null)
+                            if (!GetBoolValue("EarlyM3"))
                             {
+                                w7m3.StartupText.Text = GetStringValue("Startup text");
+                                w7m3.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
+                                w7m3.CopyrightText.Text = GetStringValue("Copyright");
+                                w7m3.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
+                                w7m3.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
+                                if (GetFontValue("Center text font") == null || GetFontValue("Copyright font") == null) break;
                                 w7m3.StartupText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
                                 w7m3.StartupText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
                                 w7m3.CopyrightText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
                                 w7m3.CopyrightText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
+                            } else
+                            {
+                                w7m3.StartupText2.Text = GetStringValue("Startup text");
+                                w7m3.StartupText2.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
+                                var (w7m3g, msw7m3g) = GetImage("Graphic");
+                                w7m3.RootGrid.Background = new ImageBrush(w7m3g);
+                                w7m3.Closed += (_, _) => msw7m3g?.Close();
+                                if (GetFontValue("Center text font") == null) break;
+                                w7m3.StartupText2.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
+                                w7m3.StartupText2.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
                             }
                         }
                         break;

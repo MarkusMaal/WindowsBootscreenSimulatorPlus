@@ -342,4 +342,10 @@
   <data name="wintext" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\wintext.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="Build6730Background" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Build6730Background.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Build6730Throbber" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Build6730Throbber.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

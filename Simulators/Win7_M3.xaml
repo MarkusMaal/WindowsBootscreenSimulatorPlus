@@ -12,6 +12,15 @@
            RenderOptions.EdgeMode="Unspecified"
            RenderOptions.BitmapScalingMode="HighQuality">
         <Grid Name="RootGrid" Width="1024" Height="768">
+            <Image Visibility="Hidden" Name="Throbber" Stretch="None" Height="16" Source="/Resources/Build6730Throbber.png" Margin="350,373,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <Image.Clip>
+                    <RectangleGeometry Rect="0,0,16,16" />
+                </Image.Clip>
+                <Image.RenderTransform>
+                    <TranslateTransform X="0" Y="0" />
+                </Image.RenderTransform>
+            </Image>
+            <TextBlock Visibility="Hidden" Name="StartupText2" Foreground="White" FontFamily="Segoe UI" FontSize="20" Margin="380,367,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Text="Preparing system resources..." />
             <Image Name="ProgressBarImg" Source="/Resources/Seven6780Progress.png"  Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="401,373,0,0">
 
                 <Image.Clip>

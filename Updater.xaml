@@ -6,9 +6,11 @@
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus"
         mc:Ignorable="d" Loaded="Window_Loaded"
         Title="Updater" Height="150" Width="400">
-    <Grid Margin="20">
-        <Label>Downloading update</Label>
-        <ProgressBar Name="DownloadProgress" Minimum="0" Maximum="100" />
-        <Label Name="ProgressLabel" VerticalAlignment="Bottom">0 kB downloaded</Label>
+    <Grid Margin="10">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <ProgressBar Margin="0,0,0,5" Style="{StaticResource MaterialDesignCircularProgressBar}" Name="DownloadProgress" Minimum="0" Maximum="100" d:Value="45" Width="30" />
+            <Label Name="ProgressLabel" d:Foreground="Black" Margin="10,0,0,0" VerticalAlignment="Center">Downloading update (0% complete)</Label>
+        </StackPanel>
+        <Label Name="BottomLabel" HorizontalAlignment="Center" VerticalAlignment="Bottom" d:Foreground="Black">0 B downloaded</Label>
     </Grid>
 </Window>

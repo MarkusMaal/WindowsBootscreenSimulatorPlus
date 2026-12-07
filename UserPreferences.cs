@@ -65,9 +65,30 @@ namespace WindowsBootscreenSimulatorPlus
             Bools.Add("Enable easter eggs", true);
             Bools.Add("Blank secondary monitors", false);
             Bools.Add("Automatically check for updates", true);
+            Bools.Add("Display tooltips", true);
             Enums.Add("Stretch mode", StretchMode.Uniform);
             Enums.Add("Theme preference", value ? Theme.Light : Theme.Dark);
             Enums.Add("Scale filtering", ScaleFilter.Auto);
+        }
+
+        public static string? GetTooltip(string key)
+        {
+            return key switch
+            {
+                "Fullscreen" => "Makes simulators utilize the entire screen instead of just a window",
+                "Show cursor" => "If disabled, the cursor is automatically hidden inside the simulator window",
+                "Enable easter eggs" => "Allow hidden functionality inside the program (has a slight performance impact)",
+                "Blank secondary monitors" => "If you're using multiple monitors, when fullscreen mode is enabled, this option makes the other monitors blank like they would be during boot",
+                "Automatically check for updates" => "This allows you to get notified when a newer version is available",
+                "Display tooltips" => "Shows tips like this when hovering over certain UI elements",
+                "Uniform" => "Scales up the boot screen without stretching it",
+                "Fill" => "Stretches the boot screen to fill the screen",
+                "No stretch" => "Uses 1:1 scale for the boot screen",
+                "Auto" => "Automatically decide the best option depending on the situation",
+                "Nearest neighbor" => "Uses pixelated scaling",
+                "High quality" => "Uses Fant scaling, which is less pixelated, but blurrier",
+                _ => null
+            };
         }
 
         public void SetEnumValue(string key, int value)
@@ -164,6 +185,7 @@ namespace WindowsBootscreenSimulatorPlus
             Bools.TryAdd("Automatically check for updates", true);
             Bools.TryAdd("Enable easter eggs", true);
             Bools.TryAdd("Blank secondary monitors", false);
+            Bools.TryAdd("Display tooltips", true);
         }
     }
 }

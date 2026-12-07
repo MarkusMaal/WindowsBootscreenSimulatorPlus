@@ -27,10 +27,12 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             };
             foreach (var key in up.Bools.Keys)
             {
+                var tip = up.Bools["Display tooltips"] ? UserPreferences.GetTooltip(key) : null;
                 var cb = new CheckBox()
                 {
                     IsChecked = up.Bools[key],
-                    Content = key
+                    Content = key,
+                    ToolTip = tip
                 };
                 cb.Checked += (_, _) => up.Bools[key] = cb.IsChecked ?? false;
                 cb.Unchecked += (_, _) => up.Bools[key] = cb.IsChecked ?? false;
@@ -50,10 +52,12 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 var wrapPanel = new WrapPanel();
                 foreach (var enumVal in UserPreferences.GetEnumValues(up.Enums[key].GetType()))
                 {
+                    var tip = up.Bools["Display tooltips"] ? UserPreferences.GetTooltip(humanNames[i]) : null;
                     var rb = new RadioButton()
                     {
                         IsChecked = Convert.ToInt32(up.Enums[key]) == i,
-                        Content = humanNames[i]
+                        Content = humanNames[i],
+                        ToolTip = tip
                     };
                     var t = up.Enums[key].GetType();
                     var localI = i;
