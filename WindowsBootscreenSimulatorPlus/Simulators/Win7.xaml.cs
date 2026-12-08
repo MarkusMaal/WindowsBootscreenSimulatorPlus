@@ -13,6 +13,9 @@ namespace WindowsBootscreenSimulatorPlus
         public required int LoopFrame { get; init; }
         public required int FrameDelay { get; init; }
         public required bool InitialDelay { get; init; }
+        public required int FrameWidth { get; init; }
+        public required int FrameHeight { get; init; }
+        public required int FrameCount { get; init; }
         bool terminate = false;
         public Win7()
         {
@@ -25,7 +28,7 @@ namespace WindowsBootscreenSimulatorPlus
             var delay = FrameDelay;
             var ms = new MemoryStream(Graphic);
             var animationBitmap = new BitmapImage();
-            CroppedBitmap?[] frames = new CroppedBitmap?[105];
+            CroppedBitmap?[] frames = new CroppedBitmap?[FrameCount]; // 105
             new Thread(() =>
             {
                 if (InitialDelay) Thread.Sleep(5000);
@@ -43,11 +46,11 @@ namespace WindowsBootscreenSimulatorPlus
                         {
                             return;
                         }
-                        for (int i = 0; i < 105; i++)
+                        for (int i = 0; i < FrameCount; i++)
                         {
                             try
                             {
-                                frames[i] = new(animationBitmap, new Int32Rect(0, 200 * i, 200, 200));
+                                frames[i] = new(animationBitmap, new Int32Rect(0, FrameHeight * i, FrameWidth, FrameHeight)); // 200x200
                             } catch (ArgumentException)
                             {
                                 continue;

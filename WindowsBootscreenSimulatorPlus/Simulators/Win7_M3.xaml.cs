@@ -5,13 +5,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace WindowsBootscreenSimulatorPlus.Simulators
 {
@@ -23,6 +18,9 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         public required byte[] Graphic { get; init; }
         public required int Delay { get; set; }
         public required bool EarlyBuild { get; init; }
+        public required int FrameWidth { get; init; }
+        public required int FrameHeight { get; init; }
+        public required int FrameCount { get; init; }
         private bool terminate = false;
         public Win7_M3()
         {
@@ -71,9 +69,10 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 AnimateBuild6730();
                 return;
             }
+            ProgressBarImg.Clip = new RectangleGeometry(new Rect(0, 0, FrameWidth, FrameHeight));
             var ms = new MemoryStream(Graphic);
             var animationBitmap = new BitmapImage();
-            CroppedBitmap?[] frames = new CroppedBitmap?[120];
+            CroppedBitmap?[] frames = new CroppedBitmap?[FrameCount]; // 120
             new Thread(() =>
             {
                 if (!terminate)
@@ -91,11 +90,11 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                         {
                             return;
                         }
-                        for (int i = 0; i < 120; i++)
+                        for (int i = 0; i < FrameCount; i++)
                         {
                             try
                             {
-                                frames[i] = new(animationBitmap, new Int32Rect(0, 34 * i, 225, 34));
+                                frames[i] = new(animationBitmap, new Int32Rect(0, FrameHeight * i, FrameWidth, FrameHeight)); // 34x225
                             }
                             catch (ArgumentException)
                             {
@@ -110,7 +109,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 while (!terminate)
                 {
                     // beginning
-                    for (i = 0; i < 120; i++)
+                    for (i = 0; i < FrameCount; i++)
                     {
                         if (terminate) break;
                         Thread.Sleep(delay);

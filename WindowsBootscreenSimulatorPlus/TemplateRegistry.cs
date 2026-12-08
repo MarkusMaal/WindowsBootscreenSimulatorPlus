@@ -231,6 +231,19 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Throbber", Properties.Resources.longhorn_orange_throbber, true);
             Templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7BetaM3, "Windows Longhorn (Milestone 6 LDDM variant)");
+            newTemplate.SetValue("Frame delay (ms)", 100);
+            newTemplate.SetValue("Background", Colors.Black);
+            newTemplate.SetValue("Progress", Properties.Resources.lh_ladm, true);
+            newTemplate.SetValue("Left", 308);
+            newTemplate.SetValue("Top", 667);
+            newTemplate.SetValue("Frame count", 216);
+            newTemplate.SetValue("Frame width", 410);
+            newTemplate.SetValue("Frame height", 50);
+            newTemplate.HideValue("Left");
+            newTemplate.HideValue("Top");
+            Templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Longhorn (Milestone 9)");
             newTemplate.SetValue("Graphic", Properties.Resources.LonghornM9, true);
             newTemplate.SetValue("Throbber", Properties.Resources.vista_beta_throbber, true);
@@ -305,6 +318,9 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Background", Colors.Black);
             newTemplate.SetValue("Foreground", Colors.White);
             newTemplate.SetValue("Secondary", Colors.DimGray);
+            newTemplate.SetValue("Frame count", 120);
+            newTemplate.SetValue("Frame width", 225);
+            newTemplate.SetValue("Frame height", 34);
             newTemplate.SetValue("Center text font", new BootscreenTemplate.TemplateFont
             {
                 FontFamily = "Segoe UI Semilight",
@@ -326,6 +342,9 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Background", Colors.Black);
             newTemplate.SetValue("Foreground", Colors.White);
             newTemplate.SetValue("Secondary", Colors.DimGray);
+            newTemplate.SetValue("Frame count", 105);
+            newTemplate.SetValue("Frame width", 200);
+            newTemplate.SetValue("Frame height", 200);
             newTemplate.SetValue("Center text font", new BootscreenTemplate.TemplateFont
             {
                 FontFamily = "Calibri",

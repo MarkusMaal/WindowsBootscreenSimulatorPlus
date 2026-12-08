@@ -339,14 +339,17 @@ namespace WindowsBootscreenSimulatorPlus
                     Margin = new Thickness(5, 5, 0, 0),
                     Stretch = Stretch.Uniform,
                 };
-                if (bsT.Type == BootscreenTemplate.Simulator.Windows7)
+                if (bsT.GetIntValue("Frame width") != -1)
                 {
                     try
                     {
-                        CroppedBitmap cbmp = new(bmp, new Int32Rect(0, bmp.PixelHeight - 200, Math.Min(bmp.PixelWidth, 200), bmp.PixelWidth));
+                        var w = bsT.GetIntValue("Frame width");
+                        var h = bsT.GetIntValue("Frame height");
+                        var rect = new Int32Rect(0, bmp.PixelHeight - h, Math.Min(bmp.PixelWidth, w), h);
+                        CroppedBitmap cbmp = new(bmp, rect);
                         img.Source = cbmp;
-                        lbl.Content = $"{key} (frame: {cbmp.PixelWidth}x{cbmp.PixelHeight}, full: {bmp.PixelWidth}x{bmp.PixelHeight})";
-                    } catch
+                        lbl.Content = $"{key} (frame: {w}x{h}, full: {bmp.PixelWidth}x{bmp.PixelHeight})";
+                    } catch when (!Debugger.IsAttached)
                     {
                         img.Source = null;
                         lbl.Content = $"{key}";
@@ -394,11 +397,13 @@ namespace WindowsBootscreenSimulatorPlus
                             bmp.BeginInit();
                             bmp.StreamSource = ms;
                             bmp.EndInit();
-                            if (bsT.Type == BootscreenTemplate.Simulator.Windows7)
+                            if (bsT.GetIntValue("Frame width") != -1)
                             {
-                                CroppedBitmap cbmp = new(bmp, new Int32Rect(0, bmp.PixelHeight - 200, Math.Min(bmp.PixelWidth, 200), bmp.PixelWidth));
+                                var w = bsT.GetIntValue("Frame width");
+                                var h = bsT.GetIntValue("Frame height");
+                                CroppedBitmap cbmp = new(bmp, new Int32Rect(0, bmp.PixelHeight - h, Math.Min(bmp.PixelWidth, w), h));
                                 img.Source = cbmp;
-                                lbl.Content = $"{key} (frame: {cbmp.PixelWidth}x{cbmp.PixelHeight}, full: {bmp.PixelWidth}x{bmp.PixelHeight})";
+                                lbl.Content = $"{key} (frame: {w}x{h}, full: {bmp.PixelWidth}x{bmp.PixelHeight})";
                             }
                             else
                             {

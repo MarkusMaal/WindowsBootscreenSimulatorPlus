@@ -351,4 +351,7 @@
   <data name="betta_metro2" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\betta_metro2.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="lh_ladm" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\lh_ladm.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

@@ -489,7 +489,10 @@ namespace WindowsBootscreenSimulatorPlus
                             Graphic = GetImageValue("Graphic"),
                             LoopFrame = GetIntValue("Loop start frame", 0),
                             FrameDelay = GetIntValue("Frame delay (ms)", 80),
-                            InitialDelay = !GetBoolValue("Resume from hibernation")
+                            InitialDelay = !GetBoolValue("Resume from hibernation"),
+                            FrameCount = GetIntValue("Frame count"),
+                            FrameWidth = GetIntValue("Frame width"),
+                            FrameHeight = GetIntValue("Frame height")
                         };
                         if (w is Win7 w7)
                         {
@@ -607,15 +610,22 @@ namespace WindowsBootscreenSimulatorPlus
                         {
                             Delay = GetIntValue("Frame delay (ms)"),
                             Graphic = GetImageValue("Progress"),
-                            EarlyBuild = GetBoolValue("EarlyM3")
+                            EarlyBuild = GetBoolValue("EarlyM3"),
+                            FrameCount = GetIntValue("Frame count"),
+                            FrameWidth = GetIntValue("Frame width"),
+                            FrameHeight = GetIntValue("Frame height")
                         };
                         if (w is Win7_M3 w7m3)
                         {
+                            if (GetIntValue("Left") != -1)
+                            {
+                                w7m3.ProgressBarImg.Margin = new Thickness(GetIntValue("Left"), GetIntValue("Top"), 0, 0);
+                            }
                             if (!GetBoolValue("EarlyM3"))
                             {
-                                w7m3.StartupText.Text = GetStringValue("Startup text", "undefined");
+                                w7m3.StartupText.Text = GetStringValue("Startup text", "");
                                 w7m3.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 255, 255, 255)));
-                                w7m3.CopyrightText.Text = GetStringValue("Copyright", "undefined");
+                                w7m3.CopyrightText.Text = GetStringValue("Copyright", "");
                                 w7m3.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
                                 w7m3.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary", Color.FromArgb(255, 128, 128, 128)));
                                 if (GetFontValue("Center text font") == null || GetFontValue("Copyright font") == null) break;
