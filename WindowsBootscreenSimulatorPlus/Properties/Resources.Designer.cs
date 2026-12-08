@@ -91,6 +91,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] betta_metro2 {
+            get {
+                object obj = ResourceManager.GetObject("betta_metro2", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
         /// </summary>
         public static System.Drawing.Icon bug {

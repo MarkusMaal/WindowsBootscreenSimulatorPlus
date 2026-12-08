@@ -348,6 +348,8 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Logo size", 300);
             newTemplate.SetValue("Logo offset", 80);
             newTemplate.SetValue("BottomText", true);
+            newTemplate.SetValue("DeveloperPreview", true);
+            newTemplate.HideValue("DeveloperPreview");
             newTemplate.HideValue("BottomText");
             Templates.Add(newTemplate);
 
@@ -357,6 +359,8 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Dot size", 4);
             newTemplate.SetValue("Logo size", 402);
             newTemplate.SetValue("Logo offset", 285);
+            newTemplate.SetValue("DeveloperPreview", true);
+            newTemplate.HideValue("DeveloperPreview");
             newTemplate.SetValue("Graphic", Properties.Resources.wdp, true);
             Templates.Add(newTemplate);
 
@@ -378,6 +382,15 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Graphic", Properties.Resources.wintext, true);
             Templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.1 Beta");
+            newTemplate.SetValue("Enable BGRT", true);
+            newTemplate.HideValue("Enable BGRT");
+            newTemplate.SetValue("Dot size", 4);
+            newTemplate.SetValue("Logo size", 150);
+            newTemplate.SetValue("Logo offset", 207);
+            newTemplate.SetValue("Graphic", Properties.Resources.betta_metro2, true);
+            Templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.x/10");
             newTemplate.SetValue("Logo", Color.FromRgb(0x00, 0xCC, 0xFF));
             newTemplate.SetValue("Dot size", 4);
@@ -396,7 +409,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         public string[] GetTemplates() => [.. Templates.Select(p => p.GetStringValue("FriendlyName"))];
 
-        public void Simulate(int idx, Window parent) => Templates[idx].Show(parent);
+        public void Simulate(int idx, Window? parent) => Templates[idx].Show(parent);
 
         public string Serialize(bool indent) => JsonSerializer.Serialize(Templates, new JsonSerializerOptions() { WriteIndented = indent });
 

@@ -348,4 +348,7 @@
   <data name="Build6730Throbber" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Build6730Throbber.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="betta_metro2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\betta_metro2.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

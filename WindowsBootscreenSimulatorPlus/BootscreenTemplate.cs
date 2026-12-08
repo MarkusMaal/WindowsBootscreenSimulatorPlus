@@ -109,10 +109,10 @@ namespace WindowsBootscreenSimulatorPlus
         public void SetValue(string key, TemplateChoice value) => Choices[key] = value;
         public void SetValue(string key, TemplateFont value) => Fonts[key] = value;
 
-        public string GetStringValue(string key) => Strings.TryGetValue(key, out var value) ? value : "";
+        public string GetStringValue(string key, string defaultValue = "") => Strings.TryGetValue(key, out var value) ? value : defaultValue;
         public byte[] GetDataValue(string key) => Data.TryGetValue(key, out var value) ? value : [];
         public byte[] GetImageValue(string key) => ImageData.TryGetValue(key, out var value) ? value : [];
-        public int GetIntValue(string key) => Integers.TryGetValue(key, out var value) ? value : -1;
+        public int GetIntValue(string key, int defaultValue = -1) => Integers.TryGetValue(key, out var value) ? value : defaultValue;
         public int[] GetProgressorValue(string key) => Progressors.TryGetValue(key, out var value) ? value : [];
         public void DelProgressorValue(string key, int idx)
         {
@@ -134,8 +134,8 @@ namespace WindowsBootscreenSimulatorPlus
         }
 
         public void SetProgressorValue(string key, int idx, int value) => Progressors[key][idx] = value;
-        public bool GetBoolValue(string key) => Bools.TryGetValue(key, out var val) && val;
-        public Color GetColorValue(string key) => Colors.TryGetValue(key, out var val) ? val : Color.FromArgb(255, 0, 0, 0);
+        public bool GetBoolValue(string key, bool defaultValue = false) => Bools.TryGetValue(key, out var val) ? val : defaultValue;
+        public Color GetColorValue(string key, Color? defaultValue = null) => Colors.TryGetValue(key, out var val) ? val : (defaultValue ?? Color.FromArgb(255, 0, 0, 0));
         public TemplateChoice? GetChoice(string key) => Choices.TryGetValue(key, out var val) ? val : null;
         public TemplateFont? GetFontValue(string key) => Fonts.TryGetValue(key, out var value) ? value : null;
 
@@ -241,7 +241,7 @@ namespace WindowsBootscreenSimulatorPlus
         public Window? CreateWindow(Window? parent)
         {
             try { 
-                var up = ((App)Application.Current).UserPreferences;
+                var up = ((App?)Application.Current)?.UserPreferences ?? new UserPreferences();
                 var formCursor = up.Bools["Show cursor"] ? Cursors.Arrow : Cursors.None;
                 Window w = new();
                 switch (SimulatorType)
@@ -250,20 +250,23 @@ namespace WindowsBootscreenSimulatorPlus
                         var (bgrtLogo, bgrtStream) = GetImage("Graphic");
                         w = new Win10()
                         {
-                            Grad1 = GetColorValue("Logo gradient A"),
-                            Grad2 = GetColorValue("Logo gradient B"),
-                            LogoColor = GetColorValue("Logo"),
+                            Grad1 = GetColorValue("Logo gradient A", Color.FromArgb(255, 255, 0, 255)),
+                            Grad2 = GetColorValue("Logo gradient B", Color.FromArgb(255, 255, 0, 255)),
+                            LogoColor = GetColorValue("Logo", Color.FromArgb(255, 255, 0, 255)),
                             Background = new SolidColorBrush(GetColorValue("Background")),
-                            Foreground = new SolidColorBrush(GetColorValue("Foreground")),
+                            Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 255, 255, 255))),
                             ModernLoader = GetBoolValue("Modern loading bar"),
-                            LogoSize = GetIntValue("Loading bar size"),
-                            DotSize = GetIntValue("Dot size"),
-                            WinLogoSize = GetIntValue("Logo size"),
-                            LineThickness = GetIntValue("Line thickness"),
+                            LogoSize = GetIntValue("Loading bar size", 15),
+                            DotSize = GetIntValue("Dot size", 2),
+                            WinLogoSize = GetIntValue("Logo size", 150),
+                            LineThickness = GetIntValue("Line thickness", 3),
                             CustGraphic = GetBoolValue("Enable BGRT"),
-                            SpinnerOffset = GetIntValue("Progress bar offset"),
-                            LogoOffset = GetIntValue("Logo offset"),
+                            SpinnerOffset = GetIntValue("Progress bar offset", 140),
+                            LogoOffset = GetIntValue("Logo offset", 180),
+                            DeveloperPreview = GetBoolValue("DeveloperPreview"),
+                            FadeOut = GetBoolValue("Simulate fade-out", true)
                         };
+                        w.SetValue(Win10.DurationProperty, GetBoolValue("DeveloperPreview") ? new TimeSpan(0, 0, 0, 5, 200) : new TimeSpan(0, 0, 0, 4, 900));
                         if (w is not Win10 w10) break;
                         w10.Win11Mode = GetBoolValue("FlatLogo");
                         w10.InitialDelay = GetIntValue("Delay");
@@ -283,8 +286,8 @@ namespace WindowsBootscreenSimulatorPlus
                     case Simulator.WindowsVistaOrb:
                         w = new VistaOrb()
                         {
-                            AutoClose = GetBoolValue("Autoclose"),
-                            PlaySound = GetBoolValue("Play startup sound"),
+                            AutoClose = GetBoolValue("Autoclose", true),
+                            PlaySound = GetBoolValue("Play startup sound", true),
                             Orb1Source = new MemoryStream(GetImageValue("Logo 1")),
                             Orb2Source = new MemoryStream(GetImageValue("Logo 2")),
                             Orb3Source = new MemoryStream(GetImageValue("Logo 3")),
@@ -328,26 +331,26 @@ namespace WindowsBootscreenSimulatorPlus
                         {
                             Throbber = throbber,
                             Graphic = xpGraphic,
-                            FadeIn = GetBoolValue("Simulate fade-in"),
-                            FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)"),
-                            ThrobberFrameDelay = GetIntValue("Throbber frame delay (ms)"),
-                            Segments = GetIntValue("Segment count"),
+                            FadeIn = GetBoolValue("Simulate fade-in", true),
+                            FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)", 100),
+                            ThrobberFrameDelay = GetIntValue("Throbber frame delay (ms)", 100),
+                            Segments = GetIntValue("Segment count", 15),
                             BootskinMode = GetBoolValue("Simulate Bootskin throbber")
                         };
                         if (w is WinXP wxp)
                         {
                             if (GetIntValue("Vertical throbber margin") >= 0 && GetIntValue("Horizontal throbber margin") >=0)
-                                wxp.ThrobberBar.Margin = new Thickness(GetIntValue("Horizontal throbber margin"), GetIntValue("Vertical throbber margin"), 0, 0);
+                                wxp.ThrobberBar.Margin = new Thickness(GetIntValue("Horizontal throbber margin", 259), GetIntValue("Vertical throbber margin", 354), 0, 0);
                             if (GetIntValue("Segment count") >= 0)
-                                wxp.ThrobberBar.Clip = new RectangleGeometry(new Rect(0, 0, 8 * GetIntValue("Segment count"), 9));
+                                wxp.ThrobberBar.Clip = new RectangleGeometry(new Rect(0, 0, 8 * GetIntValue("Segment count", 15), 9));
                         }
                         break;
                     case Simulator.Windows9x:
                         w = new Win98()
                         {
                             Win95Mode = GetBoolValue("Invert"),
-                            FrameDelay = GetIntValue("Frame delay (ms)"),
-                            FrameStep = GetIntValue("Frame step (pixels)"),
+                            FrameDelay = GetIntValue("Frame delay (ms)", 100),
+                            FrameStep = GetIntValue("Frame step (pixels)", 32),
                         };
                         var (graphic, ms) = GetImage("Graphic");
                         var (slit, mss) = GetImage("Slit");
@@ -402,10 +405,10 @@ namespace WindowsBootscreenSimulatorPlus
                         w2k.SlitB.Source = w2ks;
                         if (!GetAllColorKeys().Contains("Progress"))
                         {
-                            w2k.progressColor = GetColorValue("Progress (Professional)");
+                            w2k.progressColor = GetColorValue("Progress (Professional)", Color.FromArgb(255, 255, 0, 0));
                         } else
                         {
-                            w2k.progressColor = GetBoolValue("Fast boot") ? GetColorValue("Progress (fast boot)") : GetColorValue("Progress");
+                            w2k.progressColor = GetBoolValue("Fast boot") ? GetColorValue("Progress (fast boot)") : GetColorValue("Progress", Color.FromArgb(255, 255, 0, 0));
                         }
                         switch (GetChoice("Variant")?.SelectedValue)
                         {
@@ -417,7 +420,7 @@ namespace WindowsBootscreenSimulatorPlus
                                 w2k.LogoImage.Source = w2kgs;
                                 w2k.SlitA.Source = w2kss;
                                 w2k.SlitB.Source = w2kss;
-                                w2k.progressColor = GetColorValue("Progress (Server)");
+                                w2k.progressColor = GetColorValue("Progress (Server)", Color.FromArgb(255, 255, 0, 0));
                                 break;
                             case "Whistler build 2257":
                                 w2k.LogoImage.Source = w2kgw;
@@ -436,10 +439,10 @@ namespace WindowsBootscreenSimulatorPlus
                     case Simulator.WindowsNT:
                         w = new WinNT()
                         {
-                            OsInfo = GetStringValue("OS information"),
-                            HardInfo = GetStringValue("Computer information"),
-                            Background = new SolidColorBrush(GetColorValue("Background")),
-                            Foreground = new SolidColorBrush(GetColorValue("Foreground"))
+                            OsInfo = GetStringValue("OS information", "(undefined)"),
+                            HardInfo = GetStringValue("Computer information", "(undefined)"),
+                            Background = new SolidColorBrush(GetColorValue("Background", Color.FromArgb(255, 0, 0, 160))),
+                            Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 170, 170, 170)))
                         };
                         break;
                     case Simulator.WindowsVistaNative:
@@ -457,7 +460,7 @@ namespace WindowsBootscreenSimulatorPlus
                         if (w is WinVista wv)
                         {
                             wv.Graphic.Source = selVar == "RTM" ? gvr : wvg;
-                            wv.BottomText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text") : GetStringValue("Startup text");
+                            wv.BottomText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text", "undefined") : GetStringValue("Startup text", "undefined");
                             wv.BottomText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
                             if (GetBoolValue("Resume from hibernation"))
                             {
@@ -484,17 +487,17 @@ namespace WindowsBootscreenSimulatorPlus
                         w = new Win7()
                         {
                             Graphic = GetImageValue("Graphic"),
-                            LoopFrame = GetIntValue("Loop start frame"),
-                            FrameDelay = GetIntValue("Frame delay (ms)"),
+                            LoopFrame = GetIntValue("Loop start frame", 0),
+                            FrameDelay = GetIntValue("Frame delay (ms)", 80),
                             InitialDelay = !GetBoolValue("Resume from hibernation")
                         };
                         if (w is Win7 w7)
                         {
-                            w7.StartupText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text") : GetStringValue("Startup text");
-                            w7.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
-                            w7.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
-                            w7.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
-                            w7.CopyrightText.Text = GetStringValue("Copyright");
+                            w7.StartupText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text", "undefined") : GetStringValue("Startup text", "undefined");
+                            w7.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 255, 255, 255)));
+                            w7.RootGrid.Background = new SolidColorBrush(GetColorValue("Background", Color.FromArgb(255, 0, 0, 0)));
+                            w7.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary", Color.FromArgb(255, 128, 128, 128)));
+                            w7.CopyrightText.Text = GetStringValue("Copyright", "undefined");
                             if (GetFontValue("Center text font") != null && GetFontValue("Copyright font") != null)
                             {
                                 w7.StartupText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
@@ -508,26 +511,26 @@ namespace WindowsBootscreenSimulatorPlus
                         w = new Win1()
                         {
                             LogoData = GetDataValue("Logo"),
-                            OSName = GetStringValue("Operating system"),
-                            Version = GetStringValue("Version"),
-                            Copyright = GetStringValue("Copyright"),
-                            Trademark = GetStringValue("Trademark"),
-                            Background = new SolidColorBrush(GetColorValue("Background")),
-                            Foreground = new SolidColorBrush(GetColorValue("Foreground")),
-                            FrameDelay = GetIntValue("Frame delay (ms)")
+                            OSName = GetStringValue("Operating system", "undefined"),
+                            Version = GetStringValue("Version", "undefined"),
+                            Copyright = GetStringValue("Copyright", "undefined"),
+                            Trademark = GetStringValue("Trademark", "undefined"),
+                            Background = new SolidColorBrush(GetColorValue("Background", Color.FromArgb(255, 0, 0, 0))),
+                            Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 255, 255, 255))),
+                            FrameDelay = GetIntValue("Frame delay (ms)", 64)
                         };
                         break;
                     case Simulator.Windows3:
                         w = new Win3()
                         {
-                            OS = GetStringValue("Operating system"),
-                            Version = GetStringValue("Version"),
-                            Copyright = GetStringValue("Copyright"),
+                            OS = GetStringValue("Operating system", "undefined"),
+                            Version = GetStringValue("Version", "undefined"),
+                            Copyright = GetStringValue("Copyright", "undefined"),
                             Graphic = GetImageValue("Graphic"),
-                            Background = new SolidColorBrush(GetColorValue("Background")),
-                            Foreground = new SolidColorBrush(GetColorValue("Foreground")),
-                            Dither = GetColorValue("Dither pattern"),
-                            Shading = GetColorValue("Shading"),
+                            Background = new SolidColorBrush(GetColorValue("Background", Color.FromArgb(255, 0, 0, 0))),
+                            Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 255, 255, 255))),
+                            Dither = GetColorValue("Dither pattern", Color.FromArgb(255, 255, 0, 255)),
+                            Shading = GetColorValue("Shading", Color.FromArgb(255, 128, 128, 128)),
                             ThreePointOne = GetBoolValue("ThreePointOne")
                         };
 
@@ -548,7 +551,7 @@ namespace WindowsBootscreenSimulatorPlus
                         w = new PalCycle()
                         {
                             GraphicData = GetImageValue("Graphic"),
-                            Delay = GetIntValue("Frame delay (ms)"),
+                            Delay = GetIntValue("Frame delay (ms)", 100),
                             Chicago = GetBoolValue("Chicago")
                         };
                         break;
@@ -557,15 +560,15 @@ namespace WindowsBootscreenSimulatorPlus
                         var (wwh, msh) = GetImage("Throbber");
                         w = new WinWhistler()
                         {
-                            Colors = [GetColorValue("Segment (red)"), GetColorValue("Segment (green)"), GetColorValue("Segment (blue)"), GetColorValue("Segment (yellow)")],
-                            FadeIn = GetBoolValue("Simulate fade-in"),
+                            Colors = [GetColorValue("Segment (red)", Color.FromArgb(255, 255, 0, 0)), GetColorValue("Segment (green)", Color.FromArgb(255, 0, 255, 0)), GetColorValue("Segment (blue)", Color.FromArgb(255, 0, 0, 255)), GetColorValue("Segment (yellow)", Color.FromArgb(255, 255, 255, 0))],
+                            FadeIn = GetBoolValue("Simulate fade-in", true),
                             FadeOut = GetBoolValue("Simulate fade-out"),
-                            FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)"),
-                            FadeOutFrameDelay = GetIntValue("Fade-out frame delay (ms)"),
-                            SegmentDelay = GetIntValue("Segment frame delay (ms)") != -1 ? GetIntValue("Segment frame delay (ms)")
-                                           : GetIntValue("Throbber frame delay (ms)") != -1 ? GetIntValue("Throbber frame delay (ms)")
-                                           : GetIntValue("Fade frame delay (ms)"),
-                            SegmentOffset = GetIntValue("Segment fade offset (ms)"),
+                            FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)", 100),
+                            FadeOutFrameDelay = GetIntValue("Fade-out frame delay (ms)", 100),
+                            SegmentDelay = GetIntValue("Segment frame delay (ms)") != -1 ? GetIntValue("Segment frame delay (ms)", 100)
+                                           : GetIntValue("Throbber frame delay (ms)") != -1 ? GetIntValue("Throbber frame delay (ms)", 100)
+                                           : GetIntValue("Fade frame delay (ms)", 100),
+                            SegmentOffset = GetIntValue("Segment fade offset (ms)", 100),
                             AltMode = GetBoolValue("AltMode"),
                             Beta1Mode = GetBoolValue("Beta1"),
                             Build2474Mode = GetBoolValue("Build"+/*tomago*/"2474")
@@ -586,7 +589,7 @@ namespace WindowsBootscreenSimulatorPlus
                         var (w7m2p, msw7m2p) = GetImage("Progress");
                         w = new Win7_M2()
                         {
-                            Delay = GetIntValue("Frame delay (ms)")
+                            Delay = GetIntValue("Frame delay (ms)", 64)
                         };
                         if (w is Win7_M2 w7m2)
                         {
@@ -610,11 +613,11 @@ namespace WindowsBootscreenSimulatorPlus
                         {
                             if (!GetBoolValue("EarlyM3"))
                             {
-                                w7m3.StartupText.Text = GetStringValue("Startup text");
-                                w7m3.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
-                                w7m3.CopyrightText.Text = GetStringValue("Copyright");
+                                w7m3.StartupText.Text = GetStringValue("Startup text", "undefined");
+                                w7m3.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 255, 255, 255)));
+                                w7m3.CopyrightText.Text = GetStringValue("Copyright", "undefined");
                                 w7m3.RootGrid.Background = new SolidColorBrush(GetColorValue("Background"));
-                                w7m3.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary"));
+                                w7m3.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary", Color.FromArgb(255, 128, 128, 128)));
                                 if (GetFontValue("Center text font") == null || GetFontValue("Copyright font") == null) break;
                                 w7m3.StartupText.FontFamily = new FontFamily(GetFontValue("Center text font")?.FontFamily);
                                 w7m3.StartupText.FontSize = GetFontValue("Center text font")?.FontSize ?? 0.0;
@@ -622,8 +625,8 @@ namespace WindowsBootscreenSimulatorPlus
                                 w7m3.CopyrightText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
                             } else
                             {
-                                w7m3.StartupText2.Text = GetStringValue("Startup text");
-                                w7m3.StartupText2.Foreground = new SolidColorBrush(GetColorValue("Foreground"));
+                                w7m3.StartupText2.Text = GetStringValue("Startup text", "undefined");
+                                w7m3.StartupText2.Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 255, 255, 255)));
                                 var (w7m3g, msw7m3g) = GetImage("Graphic");
                                 w7m3.RootGrid.Background = new ImageBrush(w7m3g);
                                 w7m3.Closed += (_, _) => msw7m3g?.Close();
@@ -777,11 +780,12 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Foreground", Color.FromRgb(255, 255, 255));
                     SetValue("Background", Color.FromRgb(0, 0, 0));
                     SetValue("Loading bar size", 15);
-                    SetValue("Line thickness", 2);
+                    SetValue("Line thickness", 3);
                     SetValue("Enable BGRT", false);
                     SetValue("Graphic", Properties.Resources.dummy, true);
                     SetValue("Logo offset", 180);
                     SetValue("Progress bar offset", 140);
+                    SetValue("Simulate fade-out", true);
                     HideValue("Delay");
                     break;
                 case Simulator.Windows2000:

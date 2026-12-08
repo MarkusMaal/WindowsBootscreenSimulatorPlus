@@ -341,9 +341,16 @@ namespace WindowsBootscreenSimulatorPlus
                 };
                 if (bsT.Type == BootscreenTemplate.Simulator.Windows7)
                 {
-                    CroppedBitmap cbmp = new(bmp, new Int32Rect(0, bmp.PixelHeight - 200, Math.Min(bmp.PixelWidth, 200), bmp.PixelWidth));
-                    img.Source = cbmp;
-                    lbl.Content = $"{key} (frame: {cbmp.PixelWidth}x{cbmp.PixelHeight}, full: {bmp.PixelWidth}x{bmp.PixelHeight})";
+                    try
+                    {
+                        CroppedBitmap cbmp = new(bmp, new Int32Rect(0, bmp.PixelHeight - 200, Math.Min(bmp.PixelWidth, 200), bmp.PixelWidth));
+                        img.Source = cbmp;
+                        lbl.Content = $"{key} (frame: {cbmp.PixelWidth}x{cbmp.PixelHeight}, full: {bmp.PixelWidth}x{bmp.PixelHeight})";
+                    } catch
+                    {
+                        img.Source = null;
+                        lbl.Content = $"{key}";
+                    }
                 }
                 else
                 {

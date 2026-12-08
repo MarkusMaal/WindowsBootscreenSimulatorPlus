@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.10.35004.147
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261 stable
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsBootscreenSimulatorPlus", "WindowsBootscreenSimulatorPlus.csproj", "{F6DC5920-1065-46E9-8294-34C28297804C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsBootscreenSimulatorPlus", "WindowsBootscreenSimulatorPlus\WindowsBootscreenSimulatorPlus.csproj", "{F6DC5920-1065-46E9-8294-34C28297804C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsBootscreenSimulatorPlus.Tests", "WindowsBootscreenSimulatorPlus.Tests\WindowsBootscreenSimulatorPlus.Tests.csproj", "{6D3954C4-4688-4CB9-829D-951BC0F4F24B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{F6DC5920-1065-46E9-8294-34C28297804C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F6DC5920-1065-46E9-8294-34C28297804C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F6DC5920-1065-46E9-8294-34C28297804C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D3954C4-4688-4CB9-829D-951BC0F4F24B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D3954C4-4688-4CB9-829D-951BC0F4F24B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D3954C4-4688-4CB9-829D-951BC0F4F24B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D3954C4-4688-4CB9-829D-951BC0F4F24B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

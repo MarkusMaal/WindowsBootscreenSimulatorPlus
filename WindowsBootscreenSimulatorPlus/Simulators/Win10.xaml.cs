@@ -28,6 +28,16 @@ namespace WindowsBootscreenSimulatorPlus
         public required bool CustGraphic { get; set; }
         public int LogoOffset { get; init; }
         public int SpinnerOffset { get; init; }
+        public required bool DeveloperPreview { get; init; }
+        public bool FadeOut { get; init; }
+        public TimeSpan Duration
+        {
+            get { return (TimeSpan)GetValue(DurationProperty); }
+            set { SetValue(DurationProperty, value); }
+        }
+        public static readonly DependencyProperty DurationProperty =
+         DependencyProperty.Register("Duration", typeof(TimeSpan),
+         typeof(Win10), new PropertyMetadata(TimeSpan.FromSeconds(1)));
 
         public Win10()
         {
@@ -49,7 +59,7 @@ namespace WindowsBootscreenSimulatorPlus
             }
             if (DotSize >= 0)
             {
-                for (int i = 1; i <= 5; i++)
+                for (int i = 1; i <= (DeveloperPreview ? 6 : 5); i++)
                 {
                     if (FindName($"Dot{i}Ellipse") is Ellipse ellipse)
                     {
@@ -66,6 +76,7 @@ namespace WindowsBootscreenSimulatorPlus
                     CrossRect1.Fill = new SolidColorBrush(sb.Color);
                     CrossRect2.Fill = new SolidColorBrush(sb.Color);
                 }
+                CrossRect1.Margin = new Thickness(CrossRect1.Margin.Left - 20, CrossRect1.Margin.Top, CrossRect1.Margin.Right, CrossRect1.Margin.Bottom);
             } else
             {
                 var grad = new LinearGradientBrush();
@@ -91,7 +102,7 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        for (int i = 1; i <= 5; i++)
+                        for (int i = 1; i <= (DeveloperPreview ? 6 : 5); i++)
                         {
                             if (this.FindName($"Dot{i}") is Grid g)
                             {
@@ -122,6 +133,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            if (!FadeOut) return;
             // fade out on close
             if (RootGrid.Opacity != 1.0)
             {
