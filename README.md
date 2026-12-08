@@ -5,7 +5,7 @@ Simulate various bootscreens from different Windows versions! This program aims 
 
 ## Current functionality
 * Windows 1.x/2.x, 3.x, 95, NT, 98/ME, 2000, XP, Server 2003, Vista (logoless, logo animation, secret boot screen), 7, 8.x/10 and 11 boot screen simulators
-* Simulators for some beta builds of Windows (currently includes all Whistler boot screens, Neptune boot screen and a post-reset Vista beta boot screen)
+* Simulators for some beta builds of Windows (currently includes all Whistler boot screens, Neptune boot screen, Windows 7, 8, 8.1 beta boot screens, and a post-reset Vista beta boot screen)
 * Ability to choose between various Windows XP boot screen variants (Post-SP2, Pre-SP2 Home Edition/Professional, Hidden/Setup)
 * Ability to change the images on these boot screens
 * Ability to stretch and fullscreen that bootscreen
