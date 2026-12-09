@@ -36,6 +36,11 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 };
                 cb.Checked += (_, _) => up.Bools[key] = cb.IsChecked ?? false;
                 cb.Unchecked += (_, _) => up.Bools[key] = cb.IsChecked ?? false;
+                if (key == "Hide betas" && Window.GetWindow(this) is MainWindow mw)
+                {
+                    cb.Checked += (_, _) => mw.Refresh();
+                    cb.Unchecked += (_, _) => mw.Refresh();
+                }
                 bwp.Children.Add(cb);
             }
             RootStackPanel.Children.Add(bwp);

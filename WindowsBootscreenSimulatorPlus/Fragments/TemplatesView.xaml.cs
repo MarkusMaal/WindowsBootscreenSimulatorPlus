@@ -29,7 +29,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             this.DataContext = this;
         }
 
-        public static string[] BaseTemplates => [.. new TemplateRegistry().Templates.Select(s => s.GetStringValue("FriendlyName"))];
+        public static string[] BaseTemplates => [.. new TemplateRegistry().AllTemplates.Select(s => s.GetStringValue("FriendlyName"))];
         public static string[] Systems => Enum.GetNames(typeof(BootscreenTemplate.Simulator));
 
         public ObservableCollection<BootscreenTemplate> Templates
@@ -46,7 +46,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             AddPresetButton.IsEnabled = NewPresetComboBox.SelectedIndex != -1;
             if (!AddPresetButton.IsEnabled) return;
             List<string> systems = [.. Systems];
-            var baseSimulator = new TemplateRegistry().Templates.First(s => s.GetStringValue("FriendlyName").Equals(NewPresetComboBox.SelectedItem));
+            var baseSimulator = new TemplateRegistry().AllTemplates.First(s => s.GetStringValue("FriendlyName").Equals(NewPresetComboBox.SelectedItem));
             var simulatorType = baseSimulator.GetSimulatorType().ToString();
             NewPresetOsComboBox.SelectedIndex = systems.FindIndex(p => p == simulatorType);
             NewPresetName.Text = baseSimulator.GetStringValue("FriendlyName");
@@ -60,22 +60,22 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
 
         private void AddPresetButton_Click(object sender, RoutedEventArgs e)
         {
-            var newPreset = new TemplateRegistry().Templates[NewPresetComboBox.SelectedIndex];
+            var newPreset = new TemplateRegistry().AllTemplates[NewPresetComboBox.SelectedIndex];
             newPreset.SetSimulatorType((BootscreenTemplate.Simulator)NewPresetOsComboBox.SelectedIndex);
             newPreset.SetValue("FriendlyName", NewPresetName.Text);
-            ((App)Application.Current).TemplateRegistry.Templates.Add(newPreset);
+            ((App)Application.Current).TemplateRegistry.AllTemplates.Add(newPreset);
             NewPresetName.Text = "";
             NewPresetOsComboBox.SelectedIndex = -1;
             NewPresetComboBox.SelectedIndex = -1;
-            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.Templates);
+            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
 
         private void Remove_Click(object sender, RoutedEventArgs? e)
         {
             if (TemplatesListView.SelectedItems.Count == 0) return;
-            ((App)Application.Current).TemplateRegistry.Templates.RemoveAt(TemplatesListView.SelectedIndex);
-            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.Templates);
+            ((App)Application.Current).TemplateRegistry.AllTemplates.RemoveAt(TemplatesListView.SelectedIndex);
+            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
 
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
@@ -83,7 +83,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         private void RestoreDefaultsButton_Click(object sender, RoutedEventArgs e)
         {
             ((App)Application.Current).TemplateRegistry.InitDefaultTemplates();
-            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.Templates);
+            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
 
@@ -179,7 +179,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             try
             {
                 ((App)Application.Current).ImportTemplates(ofd.FileName);
-                Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.Templates);
+                Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
                 if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
                 TaskDialogOptions config = new()
                 {
@@ -204,15 +204,15 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
 
         private void ClearButton_Click(object sender, RoutedEventArgs e)
         {
-            ((App)Application.Current).TemplateRegistry.Templates.Clear();
-            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.Templates);
+            ((App)Application.Current).TemplateRegistry.AllTemplates.Clear();
+            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
 
         private void TemplatesListView_CurrentCellChanged(object sender, EventArgs e)
         {
-            ((App)Application.Current).TemplateRegistry.Templates.Clear();
-            ((App)Application.Current).TemplateRegistry.Templates.AddRange(Templates);
+            ((App)Application.Current).TemplateRegistry.AllTemplates.Clear();
+            ((App)Application.Current).TemplateRegistry.AllTemplates.AddRange(Templates);
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
 
@@ -268,7 +268,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                                 case TaskDialogSimpleResult.Yes:
                                     NewPresetName.Text = "";
                                     ((App)Application.Current).ImportTemplates(outFile);
-                                    Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.Templates);
+                                    Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
                                     if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
                                     ok = true;
                                     break;
@@ -398,11 +398,11 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                     tmp.SetValue("Simulate fade-in", false);
                 }
                 if (tmp == null) return;
-                ((App)Application.Current).TemplateRegistry.Templates.Add(tmp);
+                ((App)Application.Current).TemplateRegistry.AllTemplates.Add(tmp);
                 NewPresetName.Text = "";
                 NewPresetOsComboBox.SelectedIndex = -1;
                 NewPresetComboBox.SelectedIndex = -1;
-                Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.Templates);
+                Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
                 if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
             }
         }

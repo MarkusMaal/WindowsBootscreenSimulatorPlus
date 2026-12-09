@@ -573,8 +573,17 @@ namespace WindowsBootscreenSimulatorPlus
                                     del = GetIntValue("Final beta frame delay (ms)", 100);
                                     cc = false;
                                     break;
+                                case "Beta 1":
+                                    gr = GetImageValue("Graphic (Beta 1)");
+                                    break;
                                 case "Beta 2":
                                     gr = GetImageValue("Graphic (Beta 2)");
+                                    break;
+                                case "Beta 2.1":
+                                    gr = GetImageValue("Graphic (Beta 2.1)");
+                                    break;
+                                case "Beta 3":
+                                    gr = GetImageValue("Graphic (Beta 3)");
                                     break;
                             }
                         }

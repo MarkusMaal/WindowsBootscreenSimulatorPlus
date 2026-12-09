@@ -223,6 +223,56 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Memphis_Beta_1 {
+            get {
+                object obj = ResourceManager.GetObject("Memphis Beta 1", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Memphis_Beta_2 {
+            get {
+                object obj = ResourceManager.GetObject("Memphis Beta 2", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Memphis_Beta_2_1 {
+            get {
+                object obj = ResourceManager.GetObject("Memphis Beta 2.1", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Memphis_Beta_3 {
+            get {
+                object obj = ResourceManager.GetObject("Memphis Beta 3", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Memphis_Developer_Release {
+            get {
+                object obj = ResourceManager.GetObject("Memphis Developer Release", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Msft1 {
             get {
                 object obj = ResourceManager.GetObject("Msft1", resourceCulture);

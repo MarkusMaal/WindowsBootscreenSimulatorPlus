@@ -369,4 +369,19 @@
   <data name="Win95b405" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Win95b405.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="Memphis Beta 1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Memphis Beta 1.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Memphis Beta 2.1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Memphis Beta 2.1.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Memphis Beta 2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Memphis Beta 2.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Memphis Beta 3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Memphis Beta 3.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Memphis Developer Release" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Memphis Developer Release.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

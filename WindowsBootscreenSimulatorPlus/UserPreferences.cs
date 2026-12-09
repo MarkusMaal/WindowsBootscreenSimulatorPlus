@@ -66,6 +66,7 @@ namespace WindowsBootscreenSimulatorPlus
             Bools.Add("Blank secondary monitors", false);
             Bools.Add("Automatically check for updates", true);
             Bools.Add("Display tooltips", true);
+            Bools.Add("Hide betas", false);
             Enums.Add("Stretch mode", StretchMode.Uniform);
             Enums.Add("Theme preference", value ? Theme.Light : Theme.Dark);
             Enums.Add("Scale filtering", ScaleFilter.Auto);
@@ -87,6 +88,7 @@ namespace WindowsBootscreenSimulatorPlus
                 "Auto" => "Automatically decide the best option depending on the situation",
                 "Nearest neighbor" => "Uses pixelated scaling",
                 "High quality" => "Uses Fant scaling, which is less pixelated, but blurrier",
+                "Hide betas" => "Hides beta boot screens from the \"Simulator\" tab",
                 _ => null
             };
         }
@@ -186,6 +188,7 @@ namespace WindowsBootscreenSimulatorPlus
             Bools.TryAdd("Enable easter eggs", true);
             Bools.TryAdd("Blank secondary monitors", false);
             Bools.TryAdd("Display tooltips", true);
+            Bools.TryAdd("Hide betas", false);
         }
     }
 }

@@ -12,12 +12,12 @@ public class TemplateRegistryTests
     [TestMethod]
     public void TemplateInsert()
     {
-        _templateRegistry.Templates.Clear();
-        Assert.IsEmpty(_templateRegistry.Templates);
-        _templateRegistry.Templates.Add(new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "TEST TEMPLATE"));
-        Assert.AreEqual("TEST TEMPLATE", _templateRegistry.Templates.First().Name);
-        Assert.AreEqual(BootscreenTemplate.Simulator.WindowsMetro, _templateRegistry.Templates.First().GetSimulatorType());
-        Assert.HasCount(1, _templateRegistry.Templates);
+        _templateRegistry.AllTemplates.Clear();
+        Assert.IsEmpty(_templateRegistry.AllTemplates);
+        _templateRegistry.AllTemplates.Add(new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "TEST TEMPLATE"));
+        Assert.AreEqual("TEST TEMPLATE", _templateRegistry.AllTemplates.First().Name);
+        Assert.AreEqual(BootscreenTemplate.Simulator.WindowsMetro, _templateRegistry.AllTemplates.First().GetSimulatorType());
+        Assert.HasCount(1, _templateRegistry.AllTemplates);
     }
 
     /// <summary>
@@ -26,10 +26,10 @@ public class TemplateRegistryTests
     [TestMethod]
     public void TemplateRemove()
     {
-        Assert.IsGreaterThan(0, _templateRegistry.Templates.Count);
-        var initialCount = _templateRegistry.Templates.Count;
-        _templateRegistry.Templates.RemoveAt(0);
-        Assert.HasCount(initialCount - 1, _templateRegistry.Templates);
+        Assert.IsGreaterThan(0, _templateRegistry.AllTemplates.Count);
+        var initialCount = _templateRegistry.AllTemplates.Count;
+        _templateRegistry.AllTemplates.RemoveAt(0);
+        Assert.HasCount(initialCount - 1, _templateRegistry.AllTemplates);
     }
 
     /// <summary>
@@ -39,7 +39,7 @@ public class TemplateRegistryTests
     public void GetTemplateList()
     {
         List<string> expectedNames = [];
-        foreach (var template in _templateRegistry.Templates)
+        foreach (var template in _templateRegistry.AllTemplates)
         {
             expectedNames.Add(template.Name);
         }
@@ -59,11 +59,11 @@ public class TemplateRegistryTests
         var serialized = _templateRegistry.Serialize(false);
         var newRegistry = new TemplateRegistry();
         newRegistry.Deserialize(serialized);
-        Assert.HasCount(newRegistry.Templates.Count, _templateRegistry.Templates);
-        for (int i = 0; i < newRegistry.Templates.Count; i++)
+        Assert.HasCount(newRegistry.AllTemplates.Count, _templateRegistry.AllTemplates);
+        for (int i = 0; i < newRegistry.AllTemplates.Count; i++)
         {
-            var newPreset = newRegistry.Templates[i];
-            var oldPreset = _templateRegistry.Templates[i];
+            var newPreset = newRegistry.AllTemplates[i];
+            var oldPreset = _templateRegistry.AllTemplates[i];
             Assert.HasCount(newPreset.GetAllBoolKeys().Length, oldPreset.GetAllBoolKeys());
             Assert.HasCount(newPreset.GetAllChoiceKeys().Length, newPreset.GetAllChoiceKeys());
             Assert.HasCount(newPreset.GetAllStringKeys().Length, newPreset.GetAllStringKeys());
