@@ -49,14 +49,12 @@ namespace WindowsBootscreenSimulatorPlus
         {
             if (w.WindowStyle == WindowStyle.SingleBorderWindow)
             {
-                // move to center of primary screen
+                // fullscreen window
                 if (Screen.PrimaryScreen != null)
                 {
-                    w.Left = Screen.PrimaryScreen.Bounds.Left + Screen.PrimaryScreen.Bounds.Width / 2 - w.Width / 2;
-                    w.Top = Screen.PrimaryScreen.Bounds.Top + Screen.PrimaryScreen.Bounds.Height / 2 - w.Height / 2;
+                    w.Left = Screen.PrimaryScreen.Bounds.Left;
+                    w.Top = Screen.PrimaryScreen.Bounds.Top;
                 }
-
-                // fullscreen window
                 w.WindowStyle = WindowStyle.None;
                 w.WindowState = WindowState.Maximized;
             }

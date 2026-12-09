@@ -13,7 +13,7 @@
      RenderOptions.EdgeMode="Aliased"
      RenderOptions.BitmapScalingMode="NearestNeighbor">
         <Grid Name="RootGrid" Width="640" Height="480" Opacity="0" d:Opacity="1">
-            <StackPanel Width="640">
+            <StackPanel Name="StackPanel1" Width="640">
 
                 <Grid Name="BottomLoader" Height="480" HorizontalAlignment="Left" Width="640">
                     <Grid.Background>

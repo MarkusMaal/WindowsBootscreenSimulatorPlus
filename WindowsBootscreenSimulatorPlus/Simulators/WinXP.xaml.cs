@@ -26,14 +26,43 @@ namespace WindowsBootscreenSimulatorPlus
         public WinXP()
         {
             InitializeComponent();
+            this.DpiChanged += (sender, e) =>
+            {
+                if (!this.IsLoaded) return;
+                Rescale(e.NewDpi.DpiScaleX, e.NewDpi.DpiScaleY);
+            };
         }
         int pos = 1;
         private Image? throbberA;
         private Image? throbberB;
         private Image? throbberC;
 
+        private void Rescale(double sx, double sy)
+        {
+            RootGrid.Width = 640 * (1.0 / sx);
+            RootGrid.Height = 480 * (1.0 / sy);
+            StackPanel1.Width = RootGrid.Width;
+            BottomLoader.Width = RootGrid.Width;
+            BottomLoader.Height = RootGrid.Height;
+            ThrobberBar.Margin = new Thickness(259 * (1.0 / sx), 354 * (1.0 / sy), 0, 0);
+            var dpiX = 1.0 / sx;
+            var dpiY = 1.0 / sy;
+            foreach (var child in ThrobberBar.Children)
+            {
+                if (child is Image img)
+                {
+                    img.Width = (BootskinMode ? 8 : 6) * dpiX;
+                    img.Height = 9 * dpiY;
+                    img.Margin = new Thickness(0, 0, (BootskinMode ? 0 : 2) * dpiX, 0);
+                    img.Stretch = Stretch.Fill;
+                }
+            }
+        }
+
         private void AnimateBar()
         {
+            var dpiX = 1.0 / VisualTreeHelper.GetDpi(this).DpiScaleX;
+            var dpiY = 1.0 / VisualTreeHelper.GetDpi(this).DpiScaleY;
             if (BootskinMode)
             {
                 pos = 4;
@@ -41,7 +70,7 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     if (FindName($"Throbber{i}") is Image img)
                     {
-                        img.Width = 8;
+                        img.Width = 8 * dpiX;
                         img.Margin = new Thickness(0);
                     }
                 }
@@ -61,9 +90,9 @@ namespace WindowsBootscreenSimulatorPlus
                     ThrobberBar.Children.Add(new Image()
                     {
                         Name = $"Throbber{i}",
-                        Width = BootskinMode ? 8 : 6,
-                        Height = 9,
-                        Margin = new Thickness(0,0,BootskinMode ? 0 : 2,0),
+                        Width = (BootskinMode ? 8 : 6) * dpiX,
+                        Height = 9 * dpiY,
+                        Margin = new Thickness(0,0,(BootskinMode ? 0 : 2) * dpiX,0),
                         Stretch = Stretch.None
                     });
                 }
@@ -75,6 +104,8 @@ namespace WindowsBootscreenSimulatorPlus
             }
             dispatcherTimer.Tick += (sender, e) =>
             {
+                dpiX = 1.0 / VisualTreeHelper.GetDpi(this).DpiScaleX;
+                dpiY = 1.0 / VisualTreeHelper.GetDpi(this).DpiScaleY;
                 if ((pos - 4 > 0) && (pos - 4 < (Segments+1)))
                 {
                     ((Image)ThrobberBar.Children[pos - 5]).Source = BootskinMode && (pos != Segments + 3) ? GetBlackImage() : null;
@@ -99,7 +130,7 @@ namespace WindowsBootscreenSimulatorPlus
                 if (BootskinMode)
                 {
                     BlackDummyFill.Visibility = Visibility.Visible;
-                    BlackDummyFill.Margin = new Thickness(ThrobberBar.Margin.Left + 8 * (pos - 4), ThrobberBar.Margin.Top, 0, 0);
+                    BlackDummyFill.Margin = new Thickness((ThrobberBar.Margin.Left + 8 * (pos - 4)) * dpiX, (ThrobberBar.Margin.Top + VisualTreeHelper.GetDpi(this).DpiScaleY) * dpiY, 0, 0);
                 }
                 pos++;
                 if (pos == (BootskinMode ? Segments + 3 : (Segments + 1) + 5))
@@ -113,7 +144,7 @@ namespace WindowsBootscreenSimulatorPlus
                         ((Image)ThrobberBar.Children[0]).Source = throbberA?.Source;
                         ((Image)ThrobberBar.Children[1]).Source = throbberB?.Source;
                         ((Image)ThrobberBar.Children[2]).Source = throbberC?.Source;
-                        BlackDummyFill.Margin = new Thickness(ThrobberBar.Margin.Left, ThrobberBar.Margin.Top, 0, 0);
+                        BlackDummyFill.Margin = new Thickness(ThrobberBar.Margin.Left * dpiX, (ThrobberBar.Margin.Top) * dpiY, 0, 0);
                     }
                 }
             };
@@ -134,6 +165,7 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 BottomLoader.Background = new ImageBrush(BitmapSource.Create(8, 9, 1.0, 1.0, PixelFormats.Rgb24, null, new byte[8 * 9 * 3], 8 * 3));
             }
+            Rescale(VisualTreeHelper.GetDpi(this).DpiScaleX, VisualTreeHelper.GetDpi(this).DpiScaleY);
             new Thread(() =>
             {
                 try

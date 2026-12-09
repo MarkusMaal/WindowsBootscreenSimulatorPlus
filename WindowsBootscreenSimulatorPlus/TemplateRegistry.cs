@@ -206,13 +206,15 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Graphic (Home Edition)", Properties.Resources.Windows_XP_SP1_Home_Boot, true);
             newTemplate.SetValue("Graphic (Professional)", Properties.Resources.Windows_XP_SP1_Professional_Boot, true);
             newTemplate.SetValue("Graphic (Setup)", Properties.Resources.Windows_XP_Setup_Boot, true);
+            newTemplate.SetValue("Graphic (x64)", Properties.Resources.Windows_XP_x64_Boot, true);
+            newTemplate.SetValue("Graphic (64-bit)", Properties.Resources.Windows_XP_64_bit_Boot, true);
             newTemplate.SetValue("Throbber", Properties.Resources.xp_blue_throbber, true);
             newTemplate.SetValue("Throbber (olive)", Properties.Resources.xp_olive_throbber, true);
             newTemplate.SetValue("Throbber (silver)", Properties.Resources.xp_silver_throbber, true);
             newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
             {
                 SelectedIndex = 0,
-                Values = ["Generic (SP2+)", "Home Edition (RTM/SP1)", "Professional (RTM/SP1)", "Setup/Hidden"]
+                Values = ["Generic (SP2+)", "Home Edition (RTM/SP1)", "Professional (RTM/SP1)", "x64 Edition", "64-Bit Edition", "Setup/Hidden"]
             });
             Templates.Add(newTemplate);
 

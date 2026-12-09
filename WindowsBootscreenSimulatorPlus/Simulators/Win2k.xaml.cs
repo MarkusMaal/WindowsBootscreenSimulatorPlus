@@ -2,7 +2,7 @@
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Shapes;
+using System.Windows.Threading;
 using Color = System.Windows.Media.Color;
 using Point = System.Windows.Point;
 using Rectangle = System.Windows.Shapes.Rectangle;
@@ -17,18 +17,49 @@ namespace WindowsBootscreenSimulatorPlus
         public TimeSpan Duration { get; set; }
         public Color progressColor = Color.FromArgb(0xFF, 0x00, 0x28, 0x9C);
         public int[] increments = new int[19];
+        private int Progress { get; set; } = 0;
 
-        private int increment = 0;
+        private DispatcherTimer dispatcherTimer = new();
 
         public Win2k()
         {
             InitializeComponent();
+            this.DpiChanged += (sender, e) =>
+            {
+                var sx = e.NewDpi.DpiScaleX;
+                var sy = e.NewDpi.DpiScaleY;
+                if (this.IsLoaded)
+                    UpdateDpi(sx, sy);
+            };
+        }
+
+        private void UpdateDpi(double sx, double sy)
+        {
+            RootGrid.Width = 640 * (1 / sx);
+            RootGrid.Height = 480 * (1 / sy);
+            StackPanel1.Width = RootGrid.Width * 2;
+            LogoImage.Width = RootGrid.Width;
+            LogoImage.Height = RootGrid.Height * (416 / 480.0);
+            Slit.MinWidth = RootGrid.Width * 2;
+            SlitA.Height = RootGrid.Height * (10 / 480.0);
+            SlitB.Height = RootGrid.Height * (10 / 480.0);
+            BottomLoader.Width = RootGrid.Width;
+            BottomLoader.Height = RootGrid.Height * (54 / 480.0);
+            ResetAnimation();
+            ClearDots();
+            for (int i = 0; i < Progress; i++) DrawDot(i);
+        }
+
+        private void ResetAnimation()
+        {
+            Slit.RenderTransform = null;
+            AnimateBar();
         }
 
         private void AnimateBar()
         {
             if (Duration < TimeSpan.FromSeconds(0)) Duration = TimeSpan.FromMilliseconds(5000);
-            DoubleAnimation da = new(-640, 0, new Duration(Duration));
+            DoubleAnimation da = new(-(Math.Floor((638.0 - VisualTreeHelper.GetDpi(this).DpiScaleX) * (1.0 / VisualTreeHelper.GetDpi(this).DpiScaleX))), 0, new Duration(Duration));
 
             StackPanel[] images = [Slit];
             DoubleAnimation[] animations = [da];
@@ -45,25 +76,38 @@ namespace WindowsBootscreenSimulatorPlus
             }
         }
 
+        private void ClearDots()
+        {
+            var childrenCopy = new object[BottomLoader.Children.Count];
+            BottomLoader.Children.CopyTo(childrenCopy, 0);
+            foreach (var child in childrenCopy)
+            {
+                if (child is Rectangle rect)
+                {
+                    BottomLoader.Children.Remove(rect);
+                }
+            }
+        }
+
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             SetDots();
             AnimateBar();
+            UpdateDpi(VisualTreeHelper.GetDpi(this).DpiScaleX, VisualTreeHelper.GetDpi(this).DpiScaleY);
         }
 
         private void SetDots()
         {
-            var dispatcherTimer = new System.Windows.Threading.DispatcherTimer();
             dispatcherTimer.Tick += new EventHandler((s, x) =>
             {
-                DrawDot(increment);
-                increment++;
-                if (increment == increments.Length)
+                DrawDot(Progress);
+                Progress++;
+                if (Progress == increments.Length)
                 {
                     dispatcherTimer.Stop();
                     return;
                 }
-                dispatcherTimer.Interval = new TimeSpan(0, 0, 0, 0, increments[increment]);
+                dispatcherTimer.Interval = new TimeSpan(0, 0, 0, 0, increments[Progress]);
 
             });
 
@@ -79,14 +123,14 @@ namespace WindowsBootscreenSimulatorPlus
             if (increment > 18) { return; }
             Point startPoint;
             Rectangle rect;
-            startPoint = new Point(274 + (9 * increment), 11);
+            startPoint = new Point((274 + (9 * increment)) * (1 / VisualTreeHelper.GetDpi(this).DpiScaleX), 11 * (1 / VisualTreeHelper.GetDpi(this).DpiScaleY));
 
             rect = new Rectangle
             {
                 Fill = new SolidColorBrush(progressColor),
                 Stroke = null,
-                Width = increment < 18 ? 8 : 1,
-                Height = 8
+                Width = (increment < 18 ? 8 : 1) * (1 / VisualTreeHelper.GetDpi(this).DpiScaleX),
+                Height = 8 * (1 / VisualTreeHelper.GetDpi(this).DpiScaleX)
             };
             Canvas.SetLeft(rect, startPoint.X);
             Canvas.SetTop(rect, startPoint.Y);

@@ -325,6 +325,12 @@ namespace WindowsBootscreenSimulatorPlus
                                 case "Release Candidate":
                                     xpGraphic = GetImageValue("Graphic (RC)");
                                     break;
+                                case "x64 Edition":
+                                    xpGraphic = GetImageValue("Graphic (x64)");
+                                    break;
+                                case "64-Bit Edition":
+                                    xpGraphic = GetImageValue("Graphic (64-bit)");
+                                    break;
                             }
                         }
                         w = new WinXP()
