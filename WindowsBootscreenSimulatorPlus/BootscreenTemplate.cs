@@ -13,6 +13,7 @@ using Application = System.Windows.Application;
 using Color = System.Windows.Media.Color;
 using Cursors = System.Windows.Input.Cursors;
 using FontFamily = System.Windows.Media.FontFamily;
+using Image = System.Windows.Controls.Image;
 using TaskDialog = TaskDialogInterop.TaskDialog;
 using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
 
@@ -341,15 +342,10 @@ namespace WindowsBootscreenSimulatorPlus
                             FadeInFrameDelay = GetIntValue("Fade-in frame delay (ms)", 100),
                             ThrobberFrameDelay = GetIntValue("Throbber frame delay (ms)", 100),
                             Segments = GetIntValue("Segment count", 15),
-                            BootskinMode = GetBoolValue("Simulate Bootskin throbber")
+                            BootskinMode = GetBoolValue("Simulate Bootskin throbber"),
+                            PosX = GetIntValue("Horizontal throbber margin", 259),
+                            PosY = GetIntValue("Vertical throbber margin", 259)
                         };
-                        if (w is WinXP wxp)
-                        {
-                            if (GetIntValue("Vertical throbber margin") >= 0 && GetIntValue("Horizontal throbber margin") >=0)
-                                wxp.ThrobberBar.Margin = new Thickness(GetIntValue("Horizontal throbber margin", 259), GetIntValue("Vertical throbber margin", 354), 0, 0);
-                            if (GetIntValue("Segment count") >= 0)
-                                wxp.ThrobberBar.Clip = new RectangleGeometry(new Rect(0, 0, 8 * GetIntValue("Segment count", 15), 9));
-                        }
                         break;
                     case Simulator.Windows9x:
                         w = new Win98()
@@ -557,11 +553,36 @@ namespace WindowsBootscreenSimulatorPlus
                         }
                         break;
                     case Simulator.PaletteCycleSimulator:
+                        var gr = GetImageValue("Graphic");
+                        var cc = GetBoolValue("Chicago");
+                        var del = GetIntValue("Frame delay (ms)", 100);
+                        if (GetChoice("Variant") != null)
+                        {
+                            switch (GetChoice("Variant")?.SelectedValue)
+                            {
+                                case "Build 58s":
+                                default:
+                                    break;
+                                case "Final Beta":
+                                    gr = GetImageValue("Graphic (Final Beta)");
+                                    del = GetIntValue("Final beta frame delay (ms)", 100);
+                                    cc = false;
+                                    break;
+                                case "Build 405":
+                                    gr = GetImageValue("Graphic (Build 405)");
+                                    del = GetIntValue("Final beta frame delay (ms)", 100);
+                                    cc = false;
+                                    break;
+                                case "Beta 2":
+                                    gr = GetImageValue("Graphic (Beta 2)");
+                                    break;
+                            }
+                        }
                         w = new PalCycle()
                         {
-                            GraphicData = GetImageValue("Graphic"),
-                            Delay = GetIntValue("Frame delay (ms)", 100),
-                            Chicago = GetBoolValue("Chicago")
+                            GraphicData = gr,
+                            Delay = del,
+                            Chicago = cc
                         };
                         break;
                     case Simulator.WindowsWhistler:
@@ -740,6 +761,55 @@ namespace WindowsBootscreenSimulatorPlus
                         UserPreferences.StretchMode.Uniform => Stretch.Uniform,
                         _ => Stretch.None
                     };
+
+                    if (w is not Win2k && w is not WinXP)
+                    {
+                        w.DpiChanged += (_, e) =>
+                        {
+                            if (vb.HorizontalAlignment != System.Windows.HorizontalAlignment.Center) return;
+                            if (!w.IsLoaded) return;
+                            if (vb.Child is Grid gr)
+                            {
+                                vb.MaxWidth = gr.Width * (1.0 / e.NewDpi.DpiScaleX);
+                                vb.MaxHeight = gr.Height * (1.0 / e.NewDpi.DpiScaleY);
+                            }
+                            else if (vb.Child is Image img)
+                            {
+                                vb.MaxWidth = img.Width * (1.0 / e.NewDpi.DpiScaleX);
+                                vb.MaxHeight = img.Height * (1.0 / e.NewDpi.DpiScaleY);
+                            }
+                            else if (vb.Child is Viewbox vb2)
+                            {
+                                vb.MaxWidth = vb2.Width * (1.0 / e.NewDpi.DpiScaleX);
+                                vb.MaxHeight = vb2.Height * (1.0 / e.NewDpi.DpiScaleY);
+                            }
+                        };
+                    }
+
+                    if (vb.Stretch == Stretch.None && !((w is Win2k) || (w is WinXP)))
+                    {
+                        w.Loaded += (_, _) =>
+                        {
+                            vb.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
+                            vb.VerticalAlignment = VerticalAlignment.Center;
+                            if (vb.Child is Grid gr)
+                            {
+                                vb.MaxWidth = gr.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
+                                vb.MaxHeight = gr.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
+                            }
+                            else if (vb.Child is Image img)
+                            {
+                                vb.MaxWidth = img.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
+                                vb.MaxHeight = img.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
+                            }
+                            else if (vb.Child is Viewbox vb2)
+                            {
+                                vb.MaxWidth = vb2.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
+                                vb.MaxHeight = vb2.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
+                            }
+                            vb.Stretch = Stretch.UniformToFill;
+                        };
+                    }
 
                     if (up.Enums["Scale filtering"] is UserPreferences.ScaleFilter sf)
                     {

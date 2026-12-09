@@ -45,7 +45,7 @@
                     <RectangleGeometry Rect="158,0,2,15" />
                 </Image.Clip>
                 <Image.RenderTransform>
-                    <TranslateTransform X="0" Y="-100.5" />
+                    <TranslateTransform X="0" Y="-101" />
                 </Image.RenderTransform>
             </Image>
             <TextBlock Name="BottomText" Foreground="LightGray" HorizontalAlignment="Center" VerticalAlignment="Bottom" RenderOptions.EdgeMode="Aliased"

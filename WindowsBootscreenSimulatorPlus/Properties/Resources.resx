@@ -360,4 +360,13 @@
   <data name="Windows-XP-64-bit-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Windows-XP-64-bit-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="Win95Beta2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win95Beta2.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win95FinalBeta" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win95FinalBeta.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win95b405" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win95b405.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

@@ -14,10 +14,16 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         public WinVista()
         {
             InitializeComponent();
+            DpiChanged += (_, e) =>
+            {
+                if (!IsLoaded) return;
+                BarR.RenderTransform = new TranslateTransform(0, -101 + (e.NewDpi.DpiScaleY - 1) * 0.5);
+            };
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            BarR.RenderTransform = new TranslateTransform(0, -101 + (VisualTreeHelper.GetDpi(this).DpiScaleY - 1) * 0.5);
             if (ShowBottomText)
             {
                 new Thread(() =>

@@ -561,9 +561,39 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Win95b405 {
+            get {
+                object obj = ResourceManager.GetObject("Win95b405", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win95Beta2 {
+            get {
+                object obj = ResourceManager.GetObject("Win95Beta2", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Win95Boot {
             get {
                 object obj = ResourceManager.GetObject("Win95Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win95FinalBeta {
+            get {
+                object obj = ResourceManager.GetObject("Win95FinalBeta", resourceCulture);
                 return ((byte[])(obj));
             }
         }

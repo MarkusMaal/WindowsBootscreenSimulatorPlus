@@ -11,7 +11,7 @@
        UseLayoutRounding="True"
        RenderOptions.EdgeMode="Aliased"
        RenderOptions.BitmapScalingMode="NearestNeighbor">
-        <Grid Width="640">
+        <Grid Width="640" Height="400">
             <Grid Width="1280">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"></RowDefinition>

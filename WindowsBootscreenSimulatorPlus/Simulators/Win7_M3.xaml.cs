@@ -48,7 +48,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 var localWidth = totalWidth;
                 while (true)
                 {
-                    for (int x = totalWidth - 16; x >= 0; x -= 16)
+                    for (int x = 0; x < totalWidth - 16; x += 16)
                     {
                         Dispatcher.Invoke(() =>
                         {

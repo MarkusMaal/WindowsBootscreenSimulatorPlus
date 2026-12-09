@@ -13,6 +13,8 @@ using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
 using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
 using TaskDialog = TaskDialogInterop.TaskDialog;
+using HorizontalAlignment = System.Windows.HorizontalAlignment;
+using Image = System.Windows.Controls.Image;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -31,10 +33,41 @@ namespace WindowsBootscreenSimulatorPlus
         public static void OneToOne(Window w)
         {
             if (w.FindName("VBox") is not Viewbox vb) return;
+            if (vb.HorizontalAlignment == HorizontalAlignment.Center)
+            {
+                vb.Stretch = Stretch.None;
+            }
+            vb.VerticalAlignment = VerticalAlignment.Stretch;
+            vb.HorizontalAlignment = HorizontalAlignment.Stretch;
+            vb.MaxWidth = double.PositiveInfinity;
+            vb.MaxHeight = double.PositiveInfinity;
             switch (vb.Stretch)
             {
                 case Stretch.Fill:
-                    vb.Stretch = Stretch.None;
+                    if ((w is WinXP) || (w is Win2k))
+                    {
+                        vb.Stretch = Stretch.None;
+                    } else
+                    {
+                        vb.Stretch = Stretch.UniformToFill;
+                        vb.HorizontalAlignment = HorizontalAlignment.Center;
+                        vb.VerticalAlignment = VerticalAlignment.Center;
+                        if (vb.Child is Grid gr)
+                        {
+                            vb.MaxWidth = gr.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
+                            vb.MaxHeight = gr.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
+                        }
+                        else if (vb.Child is Image img)
+                        {
+                            vb.MaxWidth = img.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
+                            vb.MaxHeight = img.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
+                        }
+                        else if (vb.Child is Viewbox vb2)
+                        {
+                            vb.MaxWidth = vb2.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
+                            vb.MaxHeight = vb2.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
+                        }
+                    }
                     break;
                 case Stretch.None:
                     vb.Stretch = Stretch.Uniform;

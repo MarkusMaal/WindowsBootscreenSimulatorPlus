@@ -22,6 +22,8 @@ namespace WindowsBootscreenSimulatorPlus
         public required int ThrobberFrameDelay { get; set; }
         public required int Segments { get; set; }
         public required bool BootskinMode { get; init; }
+        public required int PosX { get; init; }
+        public required int PosY { get; init; }
 
         public WinXP()
         {
@@ -44,7 +46,8 @@ namespace WindowsBootscreenSimulatorPlus
             StackPanel1.Width = RootGrid.Width;
             BottomLoader.Width = RootGrid.Width;
             BottomLoader.Height = RootGrid.Height;
-            ThrobberBar.Margin = new Thickness(259 * (1.0 / sx), 354 * (1.0 / sy), 0, 0);
+            ThrobberBar.Margin = new Thickness(PosX * (1.0 / sx), PosY * (1.0 / sy), 0, 0);
+            ThrobberBar.Clip = new RectangleGeometry(new Rect(0, 0, sx * 8 * Segments, 9 * sy));
             var dpiX = 1.0 / sx;
             var dpiY = 1.0 / sy;
             foreach (var child in ThrobberBar.Children)

@@ -91,10 +91,19 @@ namespace WindowsBootscreenSimulatorPlus
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.PaletteCycleSimulator, "Windows Chicago");
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["Build 58s", "Beta 2", "Final Beta", "Build 405"]
+            });
             newTemplate.SetValue("Graphic", Properties.Resources.Chicago58sBoot, true);
+            newTemplate.SetValue("Graphic (Beta 2)", Properties.Resources.Win95Beta2, true);
+            newTemplate.SetValue("Graphic (Final Beta)", Properties.Resources.Win95FinalBeta, true);
+            newTemplate.SetValue("Graphic (Build 405)", Properties.Resources.Win95b405, true);
             newTemplate.SetValue("Chicago", true);
             newTemplate.HideValue("Chicago");
             newTemplate.SetValue("Frame delay (ms)", 150);
+            newTemplate.SetValue("Final beta frame delay (ms)", 100);
             Templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 4");
