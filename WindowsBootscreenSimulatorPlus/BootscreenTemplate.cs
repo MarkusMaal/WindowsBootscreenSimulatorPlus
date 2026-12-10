@@ -265,7 +265,8 @@ namespace WindowsBootscreenSimulatorPlus
                             SpinnerOffset = GetIntValue("Progress bar offset", 140),
                             LogoOffset = GetIntValue("Logo offset", 180),
                             DeveloperPreview = GetBoolValue("DeveloperPreview"),
-                            FadeOut = GetBoolValue("Simulate fade-out", true)
+                            FadeOut = GetBoolValue("Simulate fade-out", true),
+                            FrameDelay = GetIntValue("Frame delay (ms)")
                         };
                         w.SetValue(Win10.DurationProperty, GetBoolValue("DeveloperPreview") ? new TimeSpan(0, 0, 0, 5, 200) : new TimeSpan(0, 0, 0, 4, 900));
                         if (w is not Win10 w10) break;
@@ -277,7 +278,7 @@ namespace WindowsBootscreenSimulatorPlus
                             w10.MeiryoLoader.Visibility = Visibility.Visible;
                         }
                         w10.Win11Mode = GetBoolValue("FlatLogo");
-                        w10.InitialDelay = GetIntValue("Delay");
+                        w10.InitialDelay = GetIntValue("Initial delay (ms)");
                         w10.BottomText.Visibility = GetBoolValue("BottomText") ? Visibility.Visible : Visibility.Collapsed;
                         if (bgrtLogo == null)
                         {
@@ -402,13 +403,19 @@ namespace WindowsBootscreenSimulatorPlus
                         };
                         break;
                     case Simulator.Windows2000:
-                        w = new Win2k();
+                        w = new Win2k() { Beta = GetBoolValue("Beta") };
                         if (w is not Win2k w2k) break;
                         var (w2kgs, ms1) = GetImage("Graphic (server)");
                         var (w2kgw, ms5) = GetImage("Graphic (Whistler)");
                         var (w2kss, ms2) = GetImage("Slit (server)");
                         var (w2kg, ms3) = GetImage("Graphic");
                         var (w2ks, ms4) = GetImage("Slit");
+                        if (GetBoolValue("Beta"))
+                        {
+                            w2k.ProgressPos = new System.Windows.Point(GetIntValue("ProgressL"), GetIntValue("ProgressT"));
+                            w2k.BetaLoader.Background = GetChoice("Variant")?.SelectedValue == "Server" ? new ImageBrush(w2kgs) : new ImageBrush(w2kg);
+                            w2k.StackPanel1.Background = new SolidColorBrush(GetColorValue("Background"));
+                        }
                         w2k.Duration = TimeSpan.FromMilliseconds(GetIntValue("Slit animation duration (ms)"));
                         w2k.SlitA.Source = w2ks;
                         w2k.SlitB.Source = w2ks;
@@ -878,7 +885,7 @@ namespace WindowsBootscreenSimulatorPlus
             switch (SimulatorType)
             {
                 case Simulator.WindowsMetro:
-                    SetValue("Delay", 4900);
+                    SetValue("Initial delay (ms)", 4900);
                     SetValue("Foreground", Color.FromRgb(255, 255, 255));
                     SetValue("Background", Color.FromRgb(0, 0, 0));
                     SetValue("Loading bar size", 22);
@@ -888,7 +895,7 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Logo offset", 200);
                     SetValue("Progress bar offset", 152);
                     SetValue("Simulate fade-out", true);
-                    HideValue("Delay");
+                    SetValue("Frame delay (ms)", 32);
                     break;
                 case Simulator.Windows2000:
                     Random r = new();

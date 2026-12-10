@@ -384,4 +384,10 @@
   <data name="Memphis Developer Release" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Memphis Developer Release.bmp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="WinNT_5_IDR" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\WinNT_5_IDR.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="WinNT_5_IDR_Server" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\WinNT_5_IDR_Server.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

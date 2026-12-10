@@ -14,6 +14,11 @@
            RenderOptions.BitmapScalingMode="NearestNeighbor">
             <Grid Name="RootGrid" Width="640" Height="480">
                 <StackPanel Name="StackPanel1" Width="1280" Background="Red">
+                    <Canvas Name="BetaLoader" Height="480" HorizontalAlignment="Left" VerticalAlignment="Top" Width="640" Visibility="Collapsed">
+                        <Canvas.Background>
+                            <ImageBrush Stretch="UniformToFill"></ImageBrush>
+                        </Canvas.Background>
+                    </Canvas>
                     <Image x:Name="LogoImage" HorizontalAlignment="Left" Height="416" Source="/Resources/Windows-2000-Pro.png" Stretch="UniformToFill" Width="640"/>
                     <StackPanel MinWidth="1280" Orientation="Horizontal" Name="Slit" HorizontalAlignment="Left">
                         <Image Name="SlitA" Source="/Resources/slit2k.png" HorizontalAlignment="Stretch" Height="10" Margin="0" />

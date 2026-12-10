@@ -154,6 +154,24 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Slit", Properties.Resources.slit, true);
             _templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows NT 5.0 (Beta)");
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["Workstation", "Server"]
+            });
+            newTemplate.SetValue("Graphic", Properties.Resources.WinNT_5_IDR, true);
+            newTemplate.SetValue("Graphic (server)", Properties.Resources.WinNT_5_IDR_Server, true);
+            newTemplate.SetValue("Progress", Color.FromRgb(0x30, 0x30, 0x98));
+            newTemplate.SetValue("Background", Color.FromRgb(0x0, 0x80, 0x80));
+            newTemplate.SetValue("ProgressL", 282);
+            newTemplate.SetValue("ProgressT", 326);
+            newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Beta");
+            newTemplate.HideValue("ProgressL");
+            newTemplate.HideValue("ProgressT");
+            _templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows 2000");
             newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
             {

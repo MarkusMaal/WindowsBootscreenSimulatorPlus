@@ -18,6 +18,8 @@ namespace WindowsBootscreenSimulatorPlus
         public Color progressColor = Color.FromArgb(0xFF, 0x00, 0x28, 0x9C);
         public int[] increments = new int[19];
         private int Progress { get; set; } = 0;
+        public Point ProgressPos { get; set; } = new Point(274, 11);
+        public required bool Beta { get; init; }
 
         private DispatcherTimer dispatcherTimer = new();
 
@@ -94,6 +96,13 @@ namespace WindowsBootscreenSimulatorPlus
             SetDots();
             AnimateBar();
             UpdateDpi(VisualTreeHelper.GetDpi(this).DpiScaleX, VisualTreeHelper.GetDpi(this).DpiScaleY);
+            if (Beta)
+            {
+                BottomLoader.Visibility = Visibility.Collapsed;
+                Slit.Visibility = Visibility.Collapsed;
+                LogoImage.Height = 480;
+                BetaLoader.Visibility = Visibility.Visible;
+            }
         }
 
         private void SetDots()
@@ -123,7 +132,7 @@ namespace WindowsBootscreenSimulatorPlus
             if (increment > 18) { return; }
             Point startPoint;
             Rectangle rect;
-            startPoint = new Point((274 + (9 * increment)) * (1 / VisualTreeHelper.GetDpi(this).DpiScaleX), 11 * (1 / VisualTreeHelper.GetDpi(this).DpiScaleY));
+            startPoint = new Point((ProgressPos.X + (9 * increment)) * (1 / VisualTreeHelper.GetDpi(this).DpiScaleX), ProgressPos.Y * (1 / VisualTreeHelper.GetDpi(this).DpiScaleY));
 
             rect = new Rectangle
             {
@@ -134,7 +143,13 @@ namespace WindowsBootscreenSimulatorPlus
             };
             Canvas.SetLeft(rect, startPoint.X);
             Canvas.SetTop(rect, startPoint.Y);
-            BottomLoader.Children.Add(rect);
+            if (!Beta)
+            {
+                BottomLoader.Children.Add(rect);
+            } else
+            {
+                BetaLoader.Children.Add(rect);
+            }
         }
     }
 }

@@ -1,11 +1,5 @@
-﻿using System.Diagnostics;
-using System.Drawing.Text;
-using System.IO;
-using System.Runtime.InteropServices;
-using System.Windows;
-using System.Windows.Controls;
+﻿using System.Windows;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using Color = System.Windows.Media.Color;
@@ -24,7 +18,6 @@ namespace WindowsBootscreenSimulatorPlus
         internal Color LogoColor { get; init; }
         internal bool ModernLoader { get; init; }
         public required int LogoSize { get; init;}
-        private int DoubleSize => LogoSize * 2;
         public int DotSize { get; init; }
         public int WinLogoSize { get; init; }
         public int LineThickness { get; init; }
@@ -33,6 +26,7 @@ namespace WindowsBootscreenSimulatorPlus
         public int SpinnerOffset { get; init; }
         public required bool DeveloperPreview { get; init; }
         public bool FadeOut { get; init; }
+        public required int FrameDelay { get; init; }
         
         public TimeSpan Duration
         {
@@ -91,7 +85,7 @@ namespace WindowsBootscreenSimulatorPlus
                 CrossRect1.Margin = new Thickness(CrossRect1.Margin.Left + 8, CrossRect1.Margin.Top, CrossRect1.Margin.Right, CrossRect1.Margin.Bottom);
                 CrossRect2.Margin = new Thickness(CrossRect2.Margin.Left, CrossRect2.Margin.Top - 4, CrossRect2.Margin.Right, CrossRect2.Margin.Bottom);
             }
-            if (MeiryoLoader.IsVisible) { 
+            if (MeiryoLoader.IsVisible) {
                 new Thread(() =>
                 {
                     Thread.Sleep(InitialDelay);
@@ -100,7 +94,7 @@ namespace WindowsBootscreenSimulatorPlus
                         for (int ucp = ModernLoader ? 0xE100 : 0xE052; ucp < (ModernLoader ? 0xE176 : 0xE0CB); ucp++) // display characters from U+E052 to U+E0CB
                         {
                             Dispatcher.Invoke(() => MeiryoLoader.Text = char.ConvertFromUtf32(ucp));
-                            Thread.Sleep(32);
+                            Thread.Sleep(FrameDelay);
                         }
                     }
                 }).Start();
@@ -115,7 +109,7 @@ namespace WindowsBootscreenSimulatorPlus
                         for (int ucp = 0xE052; ucp < 0xE0B7; ucp++) // display characters from U+E052 to U+E0CB
                         {
                             Dispatcher.Invoke(() => WpLoader.Text = char.ConvertFromUtf32(ucp));
-                            Thread.Sleep(32);
+                            Thread.Sleep(FrameDelay);
                         }
                     }
                 }).Start();

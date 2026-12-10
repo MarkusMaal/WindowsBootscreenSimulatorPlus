@@ -861,6 +861,26 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] WinNT_5_IDR {
+            get {
+                object obj = ResourceManager.GetObject("WinNT_5_IDR", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] WinNT_5_IDR_Server {
+            get {
+                object obj = ResourceManager.GetObject("WinNT_5_IDR_Server", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] wintext {
             get {
                 object obj = ResourceManager.GetObject("wintext", resourceCulture);
