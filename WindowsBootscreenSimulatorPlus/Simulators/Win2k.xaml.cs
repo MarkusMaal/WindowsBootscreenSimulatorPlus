@@ -24,8 +24,9 @@ namespace WindowsBootscreenSimulatorPlus
         private int Progress { get; set; } = 0;
         public Point ProgressPos { get; set; } = new Point(274, 11);
         public required bool Beta { get; init; }
-        public required bool AnimatedBeta { get; init; }
+        public required bool AnimatedBeta { get; set; }
         private bool Terminate { get; set; } = false;
+        private bool SkipBetaAnimation { get; set; } = false;
 
         private DispatcherTimer dispatcherTimer = new();
 
@@ -53,6 +54,22 @@ namespace WindowsBootscreenSimulatorPlus
             SlitB.Height = RootGrid.Height * (10 / 480.0);
             BottomLoader.Width = RootGrid.Width;
             BottomLoader.Height = RootGrid.Height * (54 / 480.0);
+            if (Beta)
+            {
+                BetaLoader.Width = 640 * (1 / sx);
+                BetaLoader.Height = 480 * (1 / sy);
+                if (BetaBar.Source is BitmapImage bImg)
+                {
+                    BetaBar.Width = bImg.PixelWidth * (1 / sx);
+                    BetaBar.Height = bImg.PixelHeight * (1 / sy);
+                }
+                else if (BetaBar.Source is BitmapSource bSrc)
+                {
+                    BetaBar.Width = bSrc.PixelWidth * (1 / sx);
+                    BetaBar.Height = bSrc.PixelHeight * (1 / sy);
+                }
+                BetaBar.Margin = new Thickness(170 * (1.0 / VisualTreeHelper.GetDpi(this).DpiScaleX), 311 * (1.0 / VisualTreeHelper.GetDpi(this).DpiScaleY), 0, 0);
+            }
             ResetAnimation();
             ClearDots();
             for (int i = 0; i < Progress; i++) DrawDot(i);
@@ -66,8 +83,9 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void AnimateBar()
         {
-            if (AnimatedBeta)
+            if (AnimatedBeta && !SkipBetaAnimation)
             {
+                SkipBetaAnimation = true;
                 BetaBar.Margin = new Thickness(170 * (1.0 / VisualTreeHelper.GetDpi(this).DpiScaleX), 311 * (1.0 / VisualTreeHelper.GetDpi(this).DpiScaleY), 0, 0);
                 BitmapPalette? pal = null;
                 var w = 0;
@@ -143,6 +161,7 @@ namespace WindowsBootscreenSimulatorPlus
                 }).Start();
                 return;
             }
+            if (SkipBetaAnimation) return;
             if (Duration < TimeSpan.FromSeconds(0)) Duration = TimeSpan.FromMilliseconds(5000);
             DoubleAnimation da = new(-(Math.Floor((638.0 - VisualTreeHelper.GetDpi(this).DpiScaleX) * (1.0 / VisualTreeHelper.GetDpi(this).DpiScaleX))), 0, new Duration(Duration));
 
@@ -163,13 +182,14 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void ClearDots()
         {
-            var childrenCopy = new object[BottomLoader.Children.Count];
-            BottomLoader.Children.CopyTo(childrenCopy, 0);
+            var loaderParent = Beta ? BetaLoader : BottomLoader;
+            var childrenCopy = new object[loaderParent.Children.Count];
+            loaderParent.Children.CopyTo(childrenCopy, 0);
             foreach (var child in childrenCopy)
             {
                 if (child is Rectangle rect)
                 {
-                    BottomLoader.Children.Remove(rect);
+                    loaderParent.Children.Remove(rect);
                 }
             }
         }

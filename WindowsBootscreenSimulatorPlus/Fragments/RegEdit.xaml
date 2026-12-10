@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="WindowsBootscreenSimulatorPlus.Fragments.RegEdit"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Fragments" Loaded="UserControl_Loaded"
+             mc:Ignorable="d" DataContext="{Binding RelativeSource={RelativeSource Self}}"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ComboBox Margin="5" Name="PresetSelector" Grid.Row="0" SelectionChanged="PresetSelector_SelectionChanged" />
+        <WrapPanel Orientation="Horizontal" Grid.Row="1">
+            <RadioButton Name="BoolsRb" Margin="5" IsChecked="True" Content="Bools" Checked="BoolsRb_Checked"></RadioButton>
+            <RadioButton Name="IntsRb" Margin="5" Content="Integers" Checked="BoolsRb_Checked"></RadioButton>
+            <RadioButton Name="StringsRb" Margin="5" Content="Strings" Checked="BoolsRb_Checked"></RadioButton>
+            <RadioButton Name="BinsRb" Margin="5" Content="Binaries" Checked="BoolsRb_Checked"></RadioButton>
+            <RadioButton Name="ImgsRb" Margin="5" Content="Images" Checked="BoolsRb_Checked"></RadioButton>
+            <RadioButton Name="ProgsRb" Margin="5" Content="Progressors" Checked="BoolsRb_Checked"></RadioButton>
+            <RadioButton Name="ChoicesRb" Margin="5" Content="Choices" Checked="BoolsRb_Checked"></RadioButton>
+            <RadioButton Name="ColorsRb" Margin="5" Content="Colors" Checked="BoolsRb_Checked"></RadioButton>
+            <RadioButton Name="FontsRb" Margin="5" Content="Fonts" Checked="BoolsRb_Checked"></RadioButton>
+        </WrapPanel>
+        <DataGrid Grid.Row="2" Name="RegistryView" BorderThickness="0" CanUserAddRows="False" AutoGenerateColumns="True">
+            
+        </DataGrid>
+        <WrapPanel Grid.Row="3" Margin="5">
+            <Button Name="DumpButton" Click="DumpButton_Click">Dump</Button>
+        </WrapPanel>
+    </Grid>
+</UserControl>

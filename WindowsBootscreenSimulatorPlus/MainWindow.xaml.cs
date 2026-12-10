@@ -1,5 +1,6 @@
 ﻿using MaterialDesignThemes.Wpf;
 using Microsoft.Win32;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
@@ -48,6 +49,14 @@ namespace WindowsBootscreenSimulatorPlus
 
         public static readonly DependencyProperty SimulatorProperty =
             DependencyProperty.Register("Simulators", typeof(string[]), typeof(MainWindow), new PropertyMetadata(Array.Empty<string>()));
+
+        public ObservableCollection<BootscreenTemplate> Templates { get => new (((App)Application.Current).TemplateRegistry.AllTemplates);
+            set {
+                ((App)Application.Current).TemplateRegistry.AllTemplates = [.. value.ToArray()];
+            }
+        }
+
+        private bool ctrl = false;
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
@@ -527,6 +536,30 @@ namespace WindowsBootscreenSimulatorPlus
         private void Window_DragOver(object sender, DragEventArgs e)
         {
             DataCheck(e);
+        }
+
+        private void Window_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.F12 && ctrl)
+            {
+                Registry.Visibility = Registry.Visibility == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
+            }
+            if ((e.Key == System.Windows.Input.Key.LeftCtrl) || (e.Key == System.Windows.Input.Key.RightCtrl))
+            {
+                ctrl = true;
+                return;
+            } else
+            {
+                ctrl = false;
+            }
+        }
+
+        private void Window_KeyUp(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if ((e.Key == System.Windows.Input.Key.LeftCtrl) || (e.Key == System.Windows.Input.Key.RightCtrl))
+            {
+                ctrl = false;
+            }
         }
     }
 }

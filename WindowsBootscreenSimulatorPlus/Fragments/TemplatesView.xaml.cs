@@ -8,6 +8,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using TaskDialogInterop;
+using static WindowsBootscreenSimulatorPlus.BootscreenTemplate;
 using Application = System.Windows.Application;
 using OpenFileDialog = Microsoft.Win32.OpenFileDialog;
 using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
@@ -30,7 +31,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         }
 
         public static string[] BaseTemplates => [.. new TemplateRegistry().AllTemplates.Select(s => s.GetStringValue("FriendlyName"))];
-        public static string[] Systems => Enum.GetNames(typeof(BootscreenTemplate.Simulator));
+        public static string[] Systems => Enum.GetNames(typeof(Simulator));
 
         public ObservableCollection<BootscreenTemplate> Templates
         {
@@ -41,6 +42,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         public static readonly DependencyProperty TemplatesProperty =
             DependencyProperty.Register("Templates", typeof(ObservableCollection<BootscreenTemplate>), typeof(TemplatesView), new PropertyMetadata(new ObservableCollection<BootscreenTemplate>()));
 
+        public string[] Types { get => UserPreferences.GetEnumValues(typeof(Simulator)); }
         private void NewPresetComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             AddPresetButton.IsEnabled = NewPresetComboBox.SelectedIndex != -1;
@@ -170,7 +172,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             OpenFileDialog ofd = new()
             {
                 Filter = "All supported configuration file formats (*.cbst, *.json)|*.cbst;*.json|Compressed template file (*.cbst)|*.cbst|Javascript Object Notation (*.json)|*.json",
-                Title = "Specify output filename",
+                Title = "Specify input filename",
                 InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
             };
             var w = Window.GetWindow(this);

@@ -10,11 +10,11 @@
         mc:Ignorable="d" Loaded="Window_Loaded"
         xmlns:uc="clr-namespace:WindowsBootscreenSimulatorPlus"
         xmlns:frg="clr-namespace:WindowsBootscreenSimulatorPlus.Fragments"
-        Background="{DynamicResource MaterialDesignPaper}"
+        Background="{DynamicResource MaterialDesignPaper}" KeyDown="Window_KeyDown"
         TextElement.Foreground="{DynamicResource MaterialDesignBody}" Icon="/Resources/logo.png"
         Title="Windows Bootscreen Simulator Plus" Height="450" Width="800"
         Style="{StaticResource MaterialDesignWindow}" AllowDrop="True" DragOver="Window_DragOver"
-        Closed="Window_Closed" DragEnter="Window_DragEnter" DragLeave="Window_DragLeave" Drop="Window_Drop"
+        Closed="Window_Closed" DragEnter="Window_DragEnter" DragLeave="Window_DragLeave" Drop="Window_Drop" KeyUp="Window_KeyUp"
         DataContext="{Binding RelativeSource={RelativeSource Self}}">
 
     <Grid>
@@ -50,6 +50,11 @@
                     <TabItem Grid.Row="1" Header="Preferences" Name="Preferences">
                         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                             <frg:Settings x:Name="PrefView"></frg:Settings>
+                        </ScrollViewer>
+                    </TabItem>
+                    <TabItem Grid.Row="1" Header="Registry" Name="Registry" Visibility="Collapsed">
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <frg:RegEdit></frg:RegEdit>
                         </ScrollViewer>
                     </TabItem>
                     <TabItem Grid.Row="1" Header="About" Name="About" >

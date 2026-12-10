@@ -16,7 +16,7 @@
                 <StackPanel Name="StackPanel1" Width="1280" Background="Red">
                     <Canvas Name="BetaLoader" Height="480" HorizontalAlignment="Left" VerticalAlignment="Top" Width="640" Visibility="Collapsed">
                         <Canvas.Background>
-                            <ImageBrush Stretch="UniformToFill"></ImageBrush>
+                            <ImageBrush Stretch="Fill"></ImageBrush>
                         </Canvas.Background>
                         <Image Name="BetaBar" />
                     </Canvas>

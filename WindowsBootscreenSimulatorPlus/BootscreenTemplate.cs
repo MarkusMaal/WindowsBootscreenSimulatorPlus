@@ -43,31 +43,31 @@ namespace WindowsBootscreenSimulatorPlus
         private Simulator SimulatorType { get; set; }
 
         [JsonInclude]
-        private Dictionary<string, string> Strings { get; set; } = [];
+        public Dictionary<string, string> Strings { get; set; } = [];
 
         [JsonInclude]
-        private Dictionary<string, byte[]> Data { get; set; } = [];
+        public Dictionary<string, byte[]> Data { get; set; } = [];
 
         [JsonInclude]
-        private Dictionary<string, byte[]> ImageData { get; set; } = [];
+        public Dictionary<string, byte[]> ImageData { get; set; } = [];
 
         [JsonInclude]
-        private Dictionary<string, int> Integers { get; set; } = [];
+        public Dictionary<string, int> Integers { get; set; } = [];
 
         [JsonInclude]
-        private Dictionary<string, int[]> Progressors { get; set; } = [];
+        public Dictionary<string, int[]> Progressors { get; set; } = [];
 
         [JsonInclude]
-        private Dictionary<string, TemplateChoice> Choices { get; set; } = [];
+        public Dictionary<string, TemplateChoice> Choices { get; set; } = [];
 
         [JsonInclude]
-        private Dictionary<string, bool> Bools { get; set; } = [];
+        public Dictionary<string, bool> Bools { get; set; } = [];
 
         [JsonInclude]
-        private Dictionary<string, Color> Colors { get; set; } = [];
+        public Dictionary<string, Color> Colors { get; set; } = [];
 
         [JsonInclude]
-        private Dictionary<string, TemplateFont> Fonts { get; set; } = [];
+        public Dictionary<string, TemplateFont> Fonts { get; set; } = [];
 
         [JsonInclude]
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0044:Add readonly modifier", Justification = "Cannot be included due to JSON de-serialization process relying on the fact that this value is writable")]
@@ -195,6 +195,11 @@ namespace WindowsBootscreenSimulatorPlus
 
             [JsonInclude]
             public double FontSize { get; set; }
+
+            public override readonly string ToString()
+            {
+                return $"[TemplateFont FontFamily={FontFamily}, FontSize={FontSize}]";
+            }
         }
 
         /// <summary>
