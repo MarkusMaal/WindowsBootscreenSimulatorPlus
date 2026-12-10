@@ -11,6 +11,8 @@
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign2.Defaults.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.CheckBox.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <FontFamily x:Key="Meiryo Boot">pack://application:,,,/Fonts/#Meiryo Boot</FontFamily>
+            <FontFamily x:Key="Segoe WP">pack://application:,,,/Fonts/#Segoe WP</FontFamily>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

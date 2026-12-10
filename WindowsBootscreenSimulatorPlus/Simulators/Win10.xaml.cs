@@ -1,4 +1,7 @@
 ﻿using System.Diagnostics;
+using System.Drawing.Text;
+using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -30,6 +33,7 @@ namespace WindowsBootscreenSimulatorPlus
         public int SpinnerOffset { get; init; }
         public required bool DeveloperPreview { get; init; }
         public bool FadeOut { get; init; }
+        
         public TimeSpan Duration
         {
             get { return (TimeSpan)GetValue(DurationProperty); }
@@ -50,8 +54,9 @@ namespace WindowsBootscreenSimulatorPlus
             TiltLogo.Visibility = (!Win11Mode && !CustGraphic) ? Visibility.Visible : Visibility.Collapsed;
             BootGraphicData.Visibility = CustGraphic ? Visibility.Visible : Visibility.Collapsed;
             LogoBox.Margin = new Thickness(0, LogoOffset, 0, 0);
-            ElevenLoader.Margin = new Thickness(0, 0, 0, SpinnerOffset);
-            TenLoader.Margin = new Thickness(0, 0, 0, SpinnerOffset);
+            MeiryoLoader.Margin = new Thickness(0, 0, 0, SpinnerOffset);
+            WpLoader.Margin = new Thickness(0, 0, 0, SpinnerOffset);
+            RootGrid.Background = Background;
             if (CustGraphic)
             {
                 CrossRect1.Visibility = Visibility.Hidden;
@@ -76,55 +81,48 @@ namespace WindowsBootscreenSimulatorPlus
                     CrossRect1.Fill = new SolidColorBrush(sb.Color);
                     CrossRect2.Fill = new SolidColorBrush(sb.Color);
                 }
-                CrossRect1.Margin = new Thickness(CrossRect1.Margin.Left - 20, CrossRect1.Margin.Top, CrossRect1.Margin.Right, CrossRect1.Margin.Bottom);
+                //CrossRect1.Margin = new Thickness(CrossRect1.Margin.Left - 20, CrossRect1.Margin.Top, CrossRect1.Margin.Right, CrossRect1.Margin.Bottom);
             } else
             {
                 var grad = new LinearGradientBrush();
                 grad.GradientStops.Add(new GradientStop() { Color = Grad1, Offset = 0 });
                 grad.GradientStops.Add(new GradientStop() { Color = Grad2, Offset = 1 });
                 SquareLogo.Fill = grad;
+                CrossRect1.Margin = new Thickness(CrossRect1.Margin.Left + 8, CrossRect1.Margin.Top, CrossRect1.Margin.Right, CrossRect1.Margin.Bottom);
+                CrossRect2.Margin = new Thickness(CrossRect2.Margin.Left, CrossRect2.Margin.Top - 4, CrossRect2.Margin.Right, CrossRect2.Margin.Bottom);
             }
-            new Thread(() =>
-            {
-                Thread.Sleep(InitialDelay); // show dots after one animation cycle
-                if (ModernLoader)
+            if (MeiryoLoader.IsVisible) { 
+                new Thread(() =>
                 {
-                    Dispatcher.Invoke(() =>
+                    Thread.Sleep(InitialDelay);
+                    while (true)
                     {
-                        if (Foreground is SolidColorBrush sb) {
-                            SunValleyLoader.Foreground = new SolidColorBrush(sb.Color);
-                        }
-                        SunValleyLoader.Visibility = Visibility.Visible;
-                    });
-                    return;
-                }
-                try
-                {
-                    Dispatcher.Invoke(() =>
-                    {
-                        for (int i = 1; i <= (DeveloperPreview ? 6 : 5); i++)
+                        for (int ucp = ModernLoader ? 0xE100 : 0xE052; ucp < (ModernLoader ? 0xE176 : 0xE0CB); ucp++) // display characters from U+E052 to U+E0CB
                         {
-                            if (this.FindName($"Dot{i}") is Grid g)
-                            {
-                                g.Visibility = Visibility.Visible;
-                            }
-                            if (this.FindName($"Dot{i}Ellipse") is Ellipse el && this.Foreground is SolidColorBrush sb)
-                            {
-                                el.Fill = new SolidColorBrush(sb.Color);
-                            }
+                            Dispatcher.Invoke(() => MeiryoLoader.Text = char.ConvertFromUtf32(ucp));
+                            Thread.Sleep(32);
                         }
-                    });
-                } catch (TaskCanceledException)
+                    }
+                }).Start();
+            }
+            if (WpLoader.IsVisible)
+            {
+                new Thread(() =>
                 {
-                    Debug.WriteLine("[DEBUG] Cancelled metro bootscreen");
-                    return;
-                }
-            }).Start();
+                    Thread.Sleep(InitialDelay); // show dots after one animation cycle
+                    while (true)
+                    {
+                        for (int ucp = 0xE052; ucp < 0xE0B7; ucp++) // display characters from U+E052 to U+E0CB
+                        {
+                            Dispatcher.Invoke(() => WpLoader.Text = char.ConvertFromUtf32(ucp));
+                            Thread.Sleep(32);
+                        }
+                    }
+                }).Start();
+            }
             if (LogoSize <= 0) return;
-            ElevenLoader.Width = DoubleSize;
-            ElevenLoader.Height = DoubleSize;
-            TenLoader.Width = LogoSize;
-            TenLoader.Height = LogoSize;
+            MeiryoLoader.FontSize = LogoSize;
+            WpLoader.FontSize = LogoSize;
             LogoBox.Width = WinLogoSize;
             LogoBox.Height = WinLogoSize;
             CrossRect1.Width = LineThickness;
@@ -151,5 +149,6 @@ namespace WindowsBootscreenSimulatorPlus
                 Dispatcher.Invoke(Close); // this is fine, because we do an opacity check at the beginning
             }).Start();
         }
+
     }
 }

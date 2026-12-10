@@ -10,8 +10,8 @@
 	  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 	  <PublishSingleFile>true</PublishSingleFile>
 	  <ApplicationIcon>Resources\logo.ico</ApplicationIcon>
-	  <AssemblyVersion>0.63.0.0</AssemblyVersion>
-	  <FileVersion>0.63.0.0</FileVersion>
+	  <AssemblyVersion>0.64.0.0</AssemblyVersion>
+	  <FileVersion>0.64.0.0</FileVersion>
 	  <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 	  <PackageReadmeFile>README.md</PackageReadmeFile>
 	  <PackageIcon>logo.png</PackageIcon>
@@ -30,6 +30,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Fonts\meiryo_boot.ttf" />
+    <None Remove="Fonts\segoewp.ttf" />
     <None Remove="Resources\NtChars.txt" />
     <None Remove="Resources\slit.png" />
     <None Remove="Resources\slit2k.png" />
@@ -54,6 +56,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Fonts\meiryo_boot.ttf">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Fonts\segoewp.ttf">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Resources\logo.png" />
     <Resource Include="Resources\NtChars.txt" />
     <Resource Include="Resources\slit.png" />
@@ -73,6 +81,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
   </ItemGroup>
 
   <ItemGroup>
@@ -86,6 +99,10 @@
     <None Update="LICENSE.txt">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
+    </None>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <None Update="README.md">
       <Pack>True</Pack>

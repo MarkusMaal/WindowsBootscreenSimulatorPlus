@@ -19,7 +19,7 @@
                 <Image Source="/Resources/bug.png" Name="BootGraphicData" Width="130" Height="130" Margin="0,0,0,0" VerticalAlignment="Top" Visibility="Visible">
                         
                 </Image>
-                <Rectangle Name="SquareLogo" Width="130" Height="130" Margin="0,0,0,0" VerticalAlignment="Top" Visibility="Collapsed">
+                <Rectangle Name="SquareLogo" Width="113" Height="113" Margin="12,5,0,0" VerticalAlignment="Top" Visibility="Collapsed">
                     <Rectangle.Fill>
                         <LinearGradientBrush>
                             <GradientStop Color="#1493DF" Offset="0"></GradientStop>
@@ -28,19 +28,23 @@
                     </Rectangle.Fill>
                 </Rectangle>
                 <Viewport3D Name="TiltLogo" Width="150" Height="150" Margin="0,-10,0,0" VerticalAlignment="Top" Visibility="Collapsed">
+
+                    <Viewport3D.RenderTransform>
+                            <TranslateTransform X="10" Y="0"></TranslateTransform>
+                    </Viewport3D.RenderTransform>
                     <Viewport3D.Camera>
-                        <PerspectiveCamera Position="-0.28 0, 2.4" />
+                        <PerspectiveCamera Position="-0.29 0.04, 2.4" />
                     </Viewport3D.Camera>
                     <Viewport2DVisual3D>
                         <Viewport2DVisual3D.Transform>
                             <RotateTransform3D>
                                 <RotateTransform3D.Rotation>
-                                    <QuaternionRotation3D x:Name="rotate" Quaternion="0, 0, -0.71, 0.4" />
+                                    <QuaternionRotation3D x:Name="rotate" Quaternion="0, 0, -0.71, 0.38" />
                                 </RotateTransform3D.Rotation>
                             </RotateTransform3D>
                         </Viewport2DVisual3D.Transform>
                         <Viewport2DVisual3D.Geometry>
-                            <MeshGeometry3D Positions="-1.5,1,0 -1,-2.026,0 1,-2.0,0 1.5,1.043,0"
+                            <MeshGeometry3D Positions="-1.44,0.7,0.0 -1.0,-2.026,0.0 0.99,-2.0,0 1.35,0.74,0"
                                     TextureCoordinates="0,0 0,1 1,1 1,0"
                                     TriangleIndices="0 1 2 0 2 3" />
                         </Viewport2DVisual3D.Geometry>
@@ -59,271 +63,9 @@
                 <Rectangle Name="CrossRect2" Fill="Black" Height="2" Width="132" Margin="-2,65,0,0" VerticalAlignment="Top"></Rectangle>
                 </Grid>
             </Viewbox>
-            <Viewbox Name="ElevenLoader" Margin="0,0,25,140" VerticalAlignment="Bottom" Width="30" Height="30">
-                <ProgressBar x:Name="SunValleyLoader" Value="60" Width="25" Height="25" HorizontalAlignment="Center" VerticalAlignment="Center"
-                         Style="{StaticResource MaterialDesignCircularProgressBar}" Foreground="White" Visibility="Collapsed" d:Visibility="Visible">
-                     <ProgressBar.Triggers>
-                        <EventTrigger RoutedEvent="ProgressBar.Loaded">
-                            <BeginStoryboard>
-                                <Storyboard>
-                                    <DoubleAnimationUsingKeyFrames
-                                        Storyboard.TargetName="SunValleyLoaderAngle"
-                                        Storyboard.TargetProperty="Angle"
-                                        Duration="0:0:2.45"
-                                        RepeatBehavior="Forever">
-                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"></LinearDoubleKeyFrame>
-                                        <LinearDoubleKeyFrame Value="360" KeyTime="0:0:1.25"></LinearDoubleKeyFrame>
-                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:1.25"></LinearDoubleKeyFrame>
-                                        <LinearDoubleKeyFrame Value="360" KeyTime="0:0:2.45"></LinearDoubleKeyFrame>
-                                    </DoubleAnimationUsingKeyFrames>
-                                    <DoubleAnimationUsingKeyFrames
-                                        Storyboard.TargetName="SunValleyLoader"
-                                        Storyboard.TargetProperty="Value"
-                                        Duration="0:0:2.45"
-                                        RepeatBehavior="Forever">
-                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"></LinearDoubleKeyFrame>
-                                        <EasingDoubleKeyFrame Value="50" KeyTime="0:0:1.25"></EasingDoubleKeyFrame>
-                                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:2.45"></LinearDoubleKeyFrame>
-                                    </DoubleAnimationUsingKeyFrames>
-                                </Storyboard>
-                            </BeginStoryboard>
-                        </EventTrigger>
-                    </ProgressBar.Triggers>
-                    <ProgressBar.RenderTransform>
-                        <RotateTransform x:Name="SunValleyLoaderAngle" Angle="0" CenterX="12.5" CenterY="12.5"></RotateTransform>
-                    </ProgressBar.RenderTransform>
-                </ProgressBar>
-            </Viewbox>
-            <Viewbox Name="TenLoader" VerticalAlignment="Bottom" HorizontalAlignment="Center"  Margin="0, 0, 0, 140" Width="15" Height="15">
-                <Grid>
-                    <Grid Width="8" Height="8" Name="Dot1" Visibility="Hidden">
-                        <Ellipse Name="Dot1Ellipse" Margin="0,0,0,-4" Width="2" Height="2" Fill="White" />
-                        <Grid.Triggers>
-                            <EventTrigger RoutedEvent="Grid.Loaded">
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetName="Dot1RotateTransform"
-                                            Storyboard.TargetProperty="Angle"
-                                            Duration="{Binding Duration}"
-                                            RepeatBehavior="Forever">
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:0"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="120" KeyTime="0:0:0.29"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="230" KeyTime="0:0:1.30"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="455" KeyTime="0:0:1.70"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="590" KeyTime="0:0:3.06"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:3.3"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:4.9"></EasingDoubleKeyFrame>
-                                        </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetProperty="Opacity"
-                                            Duration="0:0:4.9"
-                                            RepeatBehavior="Forever">
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:0.01" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:3.29" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:3.30" />
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </Grid.Triggers>
-                        <Grid.RenderTransform>
-                            <RotateTransform x:Name="Dot1RotateTransform" Angle="0" d:Angle="130"></RotateTransform>
-                        </Grid.RenderTransform>
-                    </Grid>
-                    <Grid Width="8" Height="8" Name="Dot2" Visibility="Hidden">
-                        <Ellipse Name="Dot2Ellipse" Margin="0,0,0,-4" Width="2" Height="2" Fill="White" />
-                        <Grid.Triggers>
-                            <EventTrigger RoutedEvent="Grid.Loaded">
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetName="Dot2RotateTransform"
-                                            Storyboard.TargetProperty="Angle"
-                                            Duration="{Binding Duration}"
-                                            RepeatBehavior="Forever">
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:0"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:0.3"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="120" KeyTime="0:0:0.61"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="230" KeyTime="0:0:1.62"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="455" KeyTime="0:0:2.02"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="590" KeyTime="0:0:3.38"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:3.6"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:4.9"></EasingDoubleKeyFrame>
-                                        </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetProperty="Opacity"
-                                            Duration="0:0:4.9"
-                                            RepeatBehavior="Forever">
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0.3" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:0.31" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:3.6" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:3.61" />
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </Grid.Triggers>
-                        <Grid.RenderTransform>
-                            <RotateTransform x:Name="Dot2RotateTransform" Angle="0" d:Angle="100"></RotateTransform>
-                        </Grid.RenderTransform>
-                    </Grid>
-                    <Grid Width="8" Height="8" Name="Dot3" Visibility="Hidden">
-                        <Ellipse Name="Dot3Ellipse" Margin="0,0,0,-4" Width="2" Height="2" Fill="White" />
-                        <Grid.Triggers>
-                            <EventTrigger RoutedEvent="Grid.Loaded">
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetName="Dot3RotateTransform"
-                                            Storyboard.TargetProperty="Angle"
-                                            Duration="{Binding Duration}"
-                                            RepeatBehavior="Forever">
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:0"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:0.6"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="120" KeyTime="0:0:0.81"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="230" KeyTime="0:0:1.82"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="455" KeyTime="0:0:2.32"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="590" KeyTime="0:0:3.68"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:3.9"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:4.9"></EasingDoubleKeyFrame>
-                                        </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetProperty="Opacity"
-                                            Duration="0:0:4.9"
-                                            RepeatBehavior="Forever">
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0.6" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:0.61" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:3.9" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:3.91" />
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </Grid.Triggers>
-                        <Grid.RenderTransform>
-                            <RotateTransform x:Name="Dot3RotateTransform" Angle="0" d:Angle="70"></RotateTransform>
-                        </Grid.RenderTransform>
-                    </Grid>
-                    <Grid Width="8" Height="8" Name="Dot4" Visibility="Hidden">
-                        <Ellipse Name="Dot4Ellipse" Margin="0,0,0,-4" Width="2" Height="2" Fill="White" />
-                        <Grid.Triggers>
-                            <EventTrigger RoutedEvent="Grid.Loaded">
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetName="Dot4RotateTransform"
-                                            Storyboard.TargetProperty="Angle"
-                                            Duration="{Binding Duration}"
-                                            RepeatBehavior="Forever">
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:0"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:0.9"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="120" KeyTime="0:0:1.11"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="230" KeyTime="0:0:2.02"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="455" KeyTime="0:0:2.62"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="590" KeyTime="0:0:3.98"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:4.3"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:4.9"></EasingDoubleKeyFrame>
-                                        </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetProperty="Opacity"
-                                            Duration="0:0:4.9"
-                                            RepeatBehavior="Forever">
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0.9" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:0.91" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:4.3" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:4.31" />
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </Grid.Triggers>
-                        <Grid.RenderTransform>
-                            <RotateTransform x:Name="Dot4RotateTransform" Angle="0" d:Angle="40"></RotateTransform>
-                        </Grid.RenderTransform>
-                    </Grid>
-                    <Grid Width="8" Height="8" Name="Dot5" Visibility="Hidden">
-                        <Ellipse Name="Dot5Ellipse" Margin="0,0,0,-4" Width="2" Height="2" Fill="White" />
-                        <Grid.Triggers>
-                            <EventTrigger RoutedEvent="Grid.Loaded">
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetName="Dot5RotateTransform"
-                                            Storyboard.TargetProperty="Angle"
-                                            Duration="{Binding Duration}"
-                                            RepeatBehavior="Forever">
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:0"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:1.2"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="120" KeyTime="0:0:1.41"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="230" KeyTime="0:0:2.32"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="455" KeyTime="0:0:2.92"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="590" KeyTime="0:0:4.28"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:4.6"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:4.9"></EasingDoubleKeyFrame>
-                                        </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetProperty="Opacity"
-                                            Duration="0:0:4.9"
-                                            RepeatBehavior="Forever">
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:1.2" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:1.21" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:4.6" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:4.61" />
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </Grid.Triggers>
-                        <Grid.RenderTransform>
-                            <RotateTransform x:Name="Dot5RotateTransform" Angle="0" d:Angle="10"></RotateTransform>
-                        </Grid.RenderTransform>
-                    </Grid>
-                    <Grid Width="8" Height="8" Name="Dot6" Visibility="Hidden">
-                        <Ellipse Name="Dot6Ellipse" Margin="0,0,0,-4" Width="2" Height="2" Fill="White" />
-                        <Grid.Triggers>
-                            <EventTrigger RoutedEvent="Grid.Loaded">
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetName="Dot6RotateTransform"
-                                            Storyboard.TargetProperty="Angle"
-                                            Duration="{Binding Duration}"
-                                            RepeatBehavior="Forever">
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:0"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="0" KeyTime="0:0:1.5"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="120" KeyTime="0:0:1.71"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="230" KeyTime="0:0:2.62"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="455" KeyTime="0:0:3.22"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="590" KeyTime="0:0:4.58"></EasingDoubleKeyFrame>
-                                            <EasingDoubleKeyFrame Value="720" KeyTime="0:0:4.9"></EasingDoubleKeyFrame>
-                                        </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetProperty="Opacity"
-                                            Duration="0:0:4.9"
-                                            RepeatBehavior="Forever">
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:1.5" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:1.51" />
-                                            <LinearDoubleKeyFrame Value="1" KeyTime="0:0:4.9" />
-                                            <LinearDoubleKeyFrame Value="0" KeyTime="0:0:4.91" />
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </Grid.Triggers>
-                        <Grid.RenderTransform>
-                            <RotateTransform x:Name="Dot6RotateTransform" Angle="0" d:Angle="10"></RotateTransform>
-                        </Grid.RenderTransform>
-                    </Grid>
-                </Grid>
-            </Viewbox>
-            <TextBlock Name="BottomText" Visibility="Hidden" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="20" FontFamily="Segoe UI Semilight" Margin="0,0,30,60">Welcome</TextBlock>
+            <TextBlock Name="MeiryoLoader" FontFamily="{StaticResource Meiryo Boot}" d:Visibility="Visible" TextAlignment="Center" Visibility="Hidden" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="26" Margin="0,0,0,135"></TextBlock>
+            <TextBlock Name="WpLoader" FontFamily="{StaticResource Segoe WP}" d:Visibility="Visible" TextAlignment="Center" Visibility="Hidden" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="64" Margin="0,0,0,135"></TextBlock>
+            <TextBlock Name="BottomText" d:Visibility="Visible" FontFamily="{StaticResource Segoe WP}" Visibility="Hidden" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="32" Margin="0,0,0,82">Welcome</TextBlock>
         </Grid>
     </Viewbox>
 </Window>

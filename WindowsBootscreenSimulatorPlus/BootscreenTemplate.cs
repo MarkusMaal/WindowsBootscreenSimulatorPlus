@@ -269,6 +269,13 @@ namespace WindowsBootscreenSimulatorPlus
                         };
                         w.SetValue(Win10.DurationProperty, GetBoolValue("DeveloperPreview") ? new TimeSpan(0, 0, 0, 5, 200) : new TimeSpan(0, 0, 0, 4, 900));
                         if (w is not Win10 w10) break;
+                        if (GetBoolValue("DeveloperPreview"))
+                        {
+                            w10.WpLoader.Visibility = Visibility.Visible;
+                        } else
+                        {
+                            w10.MeiryoLoader.Visibility = Visibility.Visible;
+                        }
                         w10.Win11Mode = GetBoolValue("FlatLogo");
                         w10.InitialDelay = GetIntValue("Delay");
                         w10.BottomText.Visibility = GetBoolValue("BottomText") ? Visibility.Visible : Visibility.Collapsed;
@@ -874,12 +881,12 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Delay", 4900);
                     SetValue("Foreground", Color.FromRgb(255, 255, 255));
                     SetValue("Background", Color.FromRgb(0, 0, 0));
-                    SetValue("Loading bar size", 15);
+                    SetValue("Loading bar size", 22);
                     SetValue("Line thickness", 3);
                     SetValue("Enable BGRT", false);
                     SetValue("Graphic", Properties.Resources.dummy, true);
-                    SetValue("Logo offset", 180);
-                    SetValue("Progress bar offset", 140);
+                    SetValue("Logo offset", 200);
+                    SetValue("Progress bar offset", 152);
                     SetValue("Simulate fade-out", true);
                     HideValue("Delay");
                     break;

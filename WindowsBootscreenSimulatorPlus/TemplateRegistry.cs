@@ -419,13 +419,12 @@ namespace WindowsBootscreenSimulatorPlus
             });
             _templates.Add(newTemplate);
 
-            // TODO: The loading bar on the developer preview has 6 dots, this needs to be implemented to the WindowsMetro simulator
-            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8 Developer Preview (build 7983)");
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8 Developer Preview (build 7985)");
             newTemplate.SetValue("Enable BGRT", true);
             newTemplate.HideValue("Enable BGRT");
             newTemplate.SetValue("Graphic", Properties.Resources.betta, true);
-            newTemplate.SetValue("Dot size", 4);
-            newTemplate.SetValue("Loading bar size", 30);
+            newTemplate.SetValue("Loading bar size", 118);
+            newTemplate.SetValue("Progress bar offset", 105);
             newTemplate.SetValue("Logo size", 300);
             newTemplate.SetValue("Logo offset", 80);
             newTemplate.SetValue("BottomText", true);
@@ -434,58 +433,67 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.HideValue("BottomText");
             newTemplate.SetValue("Beta", true);
             newTemplate.HideValue("Beta");
+            newTemplate.HideValue("Line thickness");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8 Developer Preview (build 8102)");
             newTemplate.SetValue("Enable BGRT", true);
             newTemplate.HideValue("Enable BGRT");
-            newTemplate.SetValue("Dot size", 4);
             newTemplate.SetValue("Logo size", 402);
             newTemplate.SetValue("Logo offset", 285);
+            newTemplate.SetValue("Loading bar size", 60);
+            newTemplate.SetValue("Progress bar offset", 137);
             newTemplate.SetValue("DeveloperPreview", true);
             newTemplate.HideValue("DeveloperPreview");
             newTemplate.SetValue("Graphic", Properties.Resources.wdp, true);
             newTemplate.SetValue("Beta", true);
             newTemplate.HideValue("Beta");
+            newTemplate.HideValue("Line thickness");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8 Consumer Preview");
             newTemplate.SetValue("Enable BGRT", true);
             newTemplate.HideValue("Enable BGRT");
-            newTemplate.SetValue("Dot size", 4);
             newTemplate.SetValue("Logo size", 238);
             newTemplate.SetValue("Logo offset", 203);
             newTemplate.SetValue("Graphic", Properties.Resources.betta_metro, true);
             newTemplate.SetValue("Beta", true);
             newTemplate.HideValue("Beta");
+            newTemplate.HideValue("Line thickness");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8 Release Preview");
             newTemplate.SetValue("Enable BGRT", true);
             newTemplate.HideValue("Enable BGRT");
-            newTemplate.SetValue("Dot size", 4);
             newTemplate.SetValue("Logo size", 260);
             newTemplate.SetValue("Logo offset", 269);
             newTemplate.SetValue("Graphic", Properties.Resources.wintext, true);
             newTemplate.SetValue("Beta", true);
             newTemplate.HideValue("Beta");
+            newTemplate.HideValue("Line thickness");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.1 Beta");
             newTemplate.SetValue("Enable BGRT", true);
             newTemplate.HideValue("Enable BGRT");
-            newTemplate.SetValue("Dot size", 4);
             newTemplate.SetValue("Logo size", 150);
             newTemplate.SetValue("Logo offset", 207);
             newTemplate.SetValue("Graphic", Properties.Resources.betta_metro2, true);
             newTemplate.SetValue("Beta", true);
             newTemplate.HideValue("Beta");
+            newTemplate.HideValue("Line thickness");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8.x/10");
             newTemplate.SetValue("Logo", Color.FromRgb(0x00, 0xCC, 0xFF));
-            newTemplate.SetValue("Dot size", 4);
             newTemplate.SetValue("Logo size", 150);
+            _templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 10X");
+            newTemplate.SetValue("Logo", Color.FromRgb(0x00, 0xCC, 0xFF));
+            newTemplate.SetValue("Logo size", 150);
+            newTemplate.SetValue("Modern loading bar", true);
+            newTemplate.HideValue("Modern loading bar");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 11");
@@ -494,6 +502,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Logo gradient A", Color.FromRgb(0x14, 0x93, 0xDF));
             newTemplate.SetValue("Logo gradient B", Color.FromRgb(0x00, 0x77, 0xD3));
             newTemplate.SetValue("Modern loading bar", true);
+            newTemplate.SetValue("Logo offset", 232);
             newTemplate.SetValue("Logo size", 130);
             _templates.Add(newTemplate);
         }
