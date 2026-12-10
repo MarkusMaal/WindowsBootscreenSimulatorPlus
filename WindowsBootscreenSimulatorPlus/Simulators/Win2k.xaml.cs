@@ -2,10 +2,14 @@
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using TaskDialogInterop;
 using Color = System.Windows.Media.Color;
 using Point = System.Windows.Point;
 using Rectangle = System.Windows.Shapes.Rectangle;
+using TaskDialog = TaskDialogInterop.TaskDialog;
+using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -20,6 +24,8 @@ namespace WindowsBootscreenSimulatorPlus
         private int Progress { get; set; } = 0;
         public Point ProgressPos { get; set; } = new Point(274, 11);
         public required bool Beta { get; init; }
+        public required bool AnimatedBeta { get; init; }
+        private bool Terminate { get; set; } = false;
 
         private DispatcherTimer dispatcherTimer = new();
 
@@ -60,6 +66,83 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void AnimateBar()
         {
+            if (AnimatedBeta)
+            {
+                BetaBar.Margin = new Thickness(170 * (1.0 / VisualTreeHelper.GetDpi(this).DpiScaleX), 311 * (1.0 / VisualTreeHelper.GetDpi(this).DpiScaleY), 0, 0);
+                BitmapPalette? pal = null;
+                var w = 0;
+                var h = 0;
+                if (BetaBar.Source is BitmapImage bmp)
+                {
+                    pal = bmp.Palette;
+                    w = bmp.PixelWidth;
+                    h = bmp.PixelHeight;
+                    if (!(bmp.Format == PixelFormats.Bgr32 || bmp.Format == PixelFormats.Bgra32 || bmp.Format == PixelFormats.Cmyk32 || bmp.Format == PixelFormats.Pbgra32))
+                    {
+                        TaskDialogOptions fileErr = new()
+                        {
+                            Owner = System.Windows.Application.Current.MainWindow,
+                            MainInstruction = "Error",
+                            Content = "The source image for the loading bar must be a non-palettized image with 32 bits allocated for each pixel",
+                            CommonButtons = TaskDialogCommonButtons.OK,
+                            MainIcon = TaskDialogIcon.Error
+                        };
+                        Hide();
+                        TaskDialog.Show(fileErr);
+                        Close();
+                        return;
+                    }
+                }
+                if (w == 0 || h == 0)
+                {
+                    TaskDialogOptions fileErr = new()
+                    {
+                        Owner = System.Windows.Application.Current.MainWindow,
+                        MainInstruction = "Error",
+                        Content = "The slit image is not in a supported file format",
+                        CommonButtons = TaskDialogCommonButtons.OK,
+                        MainIcon = TaskDialogIcon.Error
+                    };
+                    Hide();
+                    TaskDialog.Show(fileErr);
+                    Close();
+                    return;
+                }
+                pal?.Colors.Reverse();
+                var stride = w * 4;
+                new Thread(() =>
+                {
+                    while (!Terminate)
+                    {
+                        Dispatcher.Invoke(() =>
+                        {
+                            var rawPixels = new byte[h * stride];
+                            // first frame
+                            if (BetaBar.Source is BitmapImage bmp)
+                            {
+                                bmp.CopyPixels(rawPixels, stride, 0);
+                            }
+                            // all other frames
+                            else if (BetaBar.Source is BitmapSource bmpS)
+                            {
+                                bmpS.CopyPixels(rawPixels, stride, 0);
+                            }
+                            var newPixels = new byte[rawPixels.Length]; // use a separate array, so we don't alter the original pixels
+
+                            for (int l = 0; l < h; l++) // row index
+                            {
+                                for (int i = l * stride; i < l * stride + stride - 4; i++) // 4 bytes = 1 pixel
+                                    newPixels[i + 4] = rawPixels[i];
+                                for (int i = 0; i < 4; i++) // 1st pixel = last pixel of the unaltered row
+                                    newPixels[l * stride + i] = rawPixels[(l + 1) * stride - 4 + i];
+                            }
+                            BetaBar.Source = BitmapSource.Create(w, h, 96.0, 96.0, PixelFormats.Bgra32, pal, newPixels, stride);
+                        });
+                        Thread.Sleep(32); // = 30 FPS (can be slower dep. on how good your computer is)
+                    }
+                }).Start();
+                return;
+            }
             if (Duration < TimeSpan.FromSeconds(0)) Duration = TimeSpan.FromMilliseconds(5000);
             DoubleAnimation da = new(-(Math.Floor((638.0 - VisualTreeHelper.GetDpi(this).DpiScaleX) * (1.0 / VisualTreeHelper.GetDpi(this).DpiScaleX))), 0, new Duration(Duration));
 
@@ -150,6 +233,11 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 BetaLoader.Children.Add(rect);
             }
+        }
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            Terminate = true;
         }
     }
 }

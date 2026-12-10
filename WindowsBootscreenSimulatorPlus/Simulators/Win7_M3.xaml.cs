@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.IO;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -46,7 +41,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             new Thread(() =>
             {
                 var localWidth = totalWidth;
-                while (true)
+                while (!terminate)
                 {
                     for (int x = 0; x < totalWidth - 16; x += 16)
                     {
@@ -134,6 +129,11 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 ms.Close();
                 GC.Collect();
             }).Start();
+        }
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            terminate = true;
         }
     }
 }

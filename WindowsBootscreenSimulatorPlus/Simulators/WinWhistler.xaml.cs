@@ -21,6 +21,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         public required bool AltMode { get; init; }
         public required bool Beta1Mode { get; init; }
         public required bool Build2474Mode { get; init; }
+        private bool Terminate { get; set; } = false;
         private bool ClosingSim = false;
         public WinWhistler()
         {
@@ -71,7 +72,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             {
                 Dispatcher.Invoke(() => RootGrid.Opacity = 1.0);
             }
-            while (true)
+            while (!Terminate)
             {
                 var mod = 0.125;
                 var sub = true;
@@ -92,7 +93,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
         private void Beta1Bar()
         {
-            while (true)
+            while (!Terminate)
             {
                 for (int x = 0; x < 503; x += 20)
                 {
@@ -123,7 +124,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 Dispatcher.Invoke(() => RootGrid.Opacity = 1.0);
             }
             if (OpacityArr == null) return;
-            while (!ClosingSim)
+            while (!ClosingSim && !Terminate)
             {
                 byte INC = 100;
                 for (int s = 0; s < 4; s++)
@@ -233,6 +234,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            Terminate = true;
             e.Cancel = FadeOut;
             SeparatedColorBars.Visibility = Visibility.Hidden;
             new Thread(() =>

@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Simulators"
-        mc:Ignorable="d" Background="Black" Loaded="Window_Loaded"
+        mc:Ignorable="d" Background="Black" Loaded="Window_Loaded" Closed="Window_Closed"
         Title="Windows 7 Milestone 3 bootscreen simulator" Height="768" Width="1024">
     <Viewbox Stretch="Uniform" Name="VBox"
            SnapsToDevicePixels="True"

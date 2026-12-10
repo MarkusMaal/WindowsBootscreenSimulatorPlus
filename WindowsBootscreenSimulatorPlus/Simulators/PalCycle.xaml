@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Simulators"
         mc:Ignorable="d" Background="Black" Foreground="White" Loaded="Window_Loaded"
-        Title="Palette cycling simulator" Height="480" Width="640">
+        Title="Palette cycling simulator" Height="480" Width="640" Closing="Window_Closing">
     <Viewbox d:Stretch="Fill" Name="VBox"
        SnapsToDevicePixels="True"
        UseLayoutRounding="True"

@@ -12,6 +12,7 @@ namespace WindowsBootscreenSimulatorPlus
         public required int FrameStep { get; init; }
         public required int FrameDelay { get; init; }
         internal bool Win95Mode { get; set; }
+        private bool Terminate { get; set; } = false;
 
         public Win98()
         {
@@ -23,7 +24,7 @@ namespace WindowsBootscreenSimulatorPlus
             var shift = Win95Mode ? 0 : -618;
             new Thread(() =>
             {
-                while (true)
+                while (!Terminate)
                 {
                     Dispatcher.Invoke(() =>
                     {
@@ -41,6 +42,11 @@ namespace WindowsBootscreenSimulatorPlus
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             AnimateBar();
+        }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            Terminate = true;
         }
     }
 }

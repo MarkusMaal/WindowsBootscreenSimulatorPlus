@@ -10,6 +10,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
     {
         public required bool ShowBottomText { get; init; }
         public required bool Hibernation { get; init; }
+        private bool Terminate { get; set; } = false;
 
         public WinVista()
         {
@@ -38,7 +39,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             if (!Hibernation) return;
             new Thread(() =>
             {
-                while (true)
+                while (!Terminate)
                 {
                     for (int i = -170; i < 170; i+=30)
                     {
@@ -51,6 +52,11 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                     }
                 }
             }).Start();
+        }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            Terminate = true;
         }
     }
 }

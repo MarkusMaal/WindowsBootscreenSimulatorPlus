@@ -1,19 +1,7 @@
-﻿using MaterialDesignThemes.Wpf.Converters;
-using System;
-using System.Collections.Generic;
-using System.Drawing.Imaging;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.IO;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 using Color = System.Windows.Media.Color;
 
 namespace WindowsBootscreenSimulatorPlus.Simulators
@@ -23,12 +11,13 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
     /// </summary>
     public partial class PalCycle : Window
     {
-        public byte[] GraphicData { get; set; }
+        public required byte[] GraphicData { get; set; }
         public int Delay { get; set; }
-        private BitmapPalette Palette { get; set; }
+        private BitmapPalette? Palette { get; set; }
         private int ImportantColors;
-        private BitmapSource bmps { get; set; }
+        private BitmapSource? Bmps { get; set; }
         public required bool Chicago { get; init; }
+        private bool Terminate { get; set; } = false;
 
         public PalCycle()
         {
@@ -64,7 +53,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             new Thread(() =>
             {
                 var j = 0;
-                while (true)
+                while (!Terminate)
                 {
                     
                     var lastColors = Palette.Colors.Skip(ImportantColors).Take(256 - ImportantColors).ToArray();
@@ -105,9 +94,9 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                     var p2 = new BitmapPalette(tempPal);
                     Dispatcher.Invoke(() =>
                     {
-                        bmps = BitmapSource.Create((int)bmp.PixelWidth, (int)bmp.PixelHeight, 1.0, 1.0, PixelFormats.Indexed8, p2, pixels.Reverse().ToArray(), (int)bmp.PixelWidth);
-                        CycleBitmap.Source = bmps;
-                        bmps = null;
+                        Bmps = BitmapSource.Create((int)bmp.PixelWidth, (int)bmp.PixelHeight, 1.0, 1.0, PixelFormats.Indexed8, p2, pixels.Reverse().ToArray(), (int)bmp.PixelWidth);
+                        CycleBitmap.Source = Bmps;
+                        Bmps = null;
                     });
                     Thread.Sleep(Delay);
                     if (j++ == cycleSize - 2)
@@ -117,6 +106,11 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                     }
                 }
             }).Start();
+        }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            Terminate = true;
         }
     }
 }

@@ -27,6 +27,7 @@ namespace WindowsBootscreenSimulatorPlus
         public required bool DeveloperPreview { get; init; }
         public bool FadeOut { get; init; }
         public required int FrameDelay { get; init; }
+        private bool Terminate { get; set; }
         
         public TimeSpan Duration
         {
@@ -89,7 +90,7 @@ namespace WindowsBootscreenSimulatorPlus
                 new Thread(() =>
                 {
                     Thread.Sleep(InitialDelay);
-                    while (true)
+                    while (!Terminate)
                     {
                         for (int ucp = ModernLoader ? 0xE100 : 0xE052; ucp < (ModernLoader ? 0xE176 : 0xE0CB); ucp++) // display characters from U+E052 to U+E0CB
                         {
@@ -104,7 +105,7 @@ namespace WindowsBootscreenSimulatorPlus
                 new Thread(() =>
                 {
                     Thread.Sleep(InitialDelay); // show dots after one animation cycle
-                    while (true)
+                    while (!Terminate)
                     {
                         for (int ucp = 0xE052; ucp < 0xE0B7; ucp++) // display characters from U+E052 to U+E0CB
                         {
@@ -125,6 +126,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            Terminate = true;
             if (!FadeOut) return;
             // fade out on close
             if (RootGrid.Opacity != 1.0)

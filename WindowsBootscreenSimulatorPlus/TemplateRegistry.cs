@@ -154,7 +154,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Slit", Properties.Resources.slit, true);
             _templates.Add(newTemplate);
 
-            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows NT 5.0 (Beta)");
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows NT 5.0 (Beta 1)");
             newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
             {
                 SelectedIndex = 0,
@@ -170,6 +170,49 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.HideValue("Beta");
             newTemplate.HideValue("ProgressL");
             newTemplate.HideValue("ProgressT");
+            _templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows NT 5.0 (Beta 2)");
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["Workstation", "Server"]
+            });
+            newTemplate.SetValue("Graphic", Properties.Resources.WinNT_5_B2_Workstation, true);
+            newTemplate.SetValue("Graphic (server)", Properties.Resources.WinNT_5_B2_Server, true);
+            newTemplate.SetValue("Slit", Properties.Resources.slitnt5, true);
+            newTemplate.SetValue("Progress", Color.FromRgb(0x30, 0x30, 0x98));
+            newTemplate.SetValue("Background", Color.FromRgb(0x38, 0x6C, 0xA4));
+            newTemplate.SetValue("ProgressL", 283);
+            newTemplate.SetValue("ProgressT", 326);
+            newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Beta");
+            newTemplate.HideValue("ProgressL");
+            newTemplate.HideValue("ProgressT");
+            newTemplate.SetValue("AnimateBar", true);
+            newTemplate.HideValue("AnimateBar");
+            _templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows NT 5.0 (Beta 3)");
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["Professional (2000)", "Server (2000)"]
+            });
+            newTemplate.SetValue("Graphic", Properties.Resources.Win2K_B3_Professional, true);
+            newTemplate.SetValue("Graphic (server)", Properties.Resources.Win2K_B3_Server, true);
+            newTemplate.SetValue("Slit", Properties.Resources.slitnt5, true);
+            newTemplate.SetValue("Slit (server)", Properties.Resources.slitnt5srv, true);
+            newTemplate.SetValue("Progress", Color.FromRgb(0x30, 0x30, 0x98));
+            newTemplate.SetValue("Background", Color.FromRgb(0x38, 0x6C, 0xA4));
+            newTemplate.SetValue("ProgressL", 283);
+            newTemplate.SetValue("ProgressT", 326);
+            newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Beta");
+            newTemplate.HideValue("ProgressL");
+            newTemplate.HideValue("ProgressT");
+            newTemplate.SetValue("AnimateBar", true);
+            newTemplate.HideValue("AnimateBar");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows 2000");

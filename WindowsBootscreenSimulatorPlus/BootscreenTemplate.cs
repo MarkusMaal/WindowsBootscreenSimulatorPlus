@@ -403,7 +403,7 @@ namespace WindowsBootscreenSimulatorPlus
                         };
                         break;
                     case Simulator.Windows2000:
-                        w = new Win2k() { Beta = GetBoolValue("Beta") };
+                        w = new Win2k() { Beta = GetBoolValue("Beta"), AnimatedBeta = GetBoolValue("AnimateBar") };
                         if (w is not Win2k w2k) break;
                         var (w2kgs, ms1) = GetImage("Graphic (server)");
                         var (w2kgw, ms5) = GetImage("Graphic (Whistler)");
@@ -413,8 +413,12 @@ namespace WindowsBootscreenSimulatorPlus
                         if (GetBoolValue("Beta"))
                         {
                             w2k.ProgressPos = new System.Windows.Point(GetIntValue("ProgressL"), GetIntValue("ProgressT"));
-                            w2k.BetaLoader.Background = GetChoice("Variant")?.SelectedValue == "Server" ? new ImageBrush(w2kgs) : new ImageBrush(w2kg);
+                            w2k.BetaLoader.Background = (GetChoice("Variant")?.SelectedValue.StartsWith("Server") ?? false) ? new ImageBrush(w2kgs) : new ImageBrush(w2kg);
                             w2k.StackPanel1.Background = new SolidColorBrush(GetColorValue("Background"));
+                            if (GetChoice("Variant")?.SelectedValue == "Server (2000)")
+                                w2k.BetaBar.Source = w2kss;
+                            else
+                                w2k.BetaBar.Source = w2ks;
                         }
                         w2k.Duration = TimeSpan.FromMilliseconds(GetIntValue("Slit animation duration (ms)"));
                         w2k.SlitA.Source = w2ks;

@@ -390,4 +390,22 @@
   <data name="WinNT_5_IDR_Server" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\WinNT_5_IDR_Server.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="WinNT_5_B2_Workstation" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\WinNT_5_B2_Workstation.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="slitnt5" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\slitnt5.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="WinNT_5_B2_Server" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\WinNT_5_B2_Server.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win2K_B3_Professional" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win2K_B3_Professional.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win2K_B3_Server" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win2K_B3_Server.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="slitnt5srv" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\slitnt5srv.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

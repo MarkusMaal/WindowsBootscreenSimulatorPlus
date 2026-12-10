@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus" Icon="/Resources/logo.png"
-        mc:Ignorable="d" WindowStyle="None" Loaded="Window_Loaded"
+        mc:Ignorable="d" WindowStyle="None" Loaded="Window_Loaded" Closed="Window_Closed"
         Title="Windows 2000 Bootscreen Simulator" Height="480" Width="640" >
     <Grid Background="Black">
         <Viewbox Stretch="Uniform" Name="VBox"
@@ -18,6 +18,7 @@
                         <Canvas.Background>
                             <ImageBrush Stretch="UniformToFill"></ImageBrush>
                         </Canvas.Background>
+                        <Image Name="BetaBar" />
                     </Canvas>
                     <Image x:Name="LogoImage" HorizontalAlignment="Left" Height="416" Source="/Resources/Windows-2000-Pro.png" Stretch="UniformToFill" Width="640"/>
                     <StackPanel MinWidth="1280" Orientation="Horizontal" Name="Slit" HorizontalAlignment="Left">

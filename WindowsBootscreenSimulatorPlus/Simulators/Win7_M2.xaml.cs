@@ -1,16 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
+﻿using System.Windows;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace WindowsBootscreenSimulatorPlus.Simulators
 {
@@ -20,6 +9,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
     public partial class Win7_M2 : Window
     {
         public required int Delay { get; init; }
+        private bool Terminate { get; set; } = false;
 
         public Win7_M2()
         {
@@ -30,7 +20,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         {
             new Thread(() =>
             {
-                while (true)
+                while (!Terminate)
                 {
                     for (int i = 0; i < 609; i += 29)
                     {
@@ -46,6 +36,11 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                     if (!vis) break;
                 }
             }).Start();
+        }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            Terminate = true;
         }
     }
 }
