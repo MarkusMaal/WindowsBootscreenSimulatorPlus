@@ -163,6 +163,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] flat_flag {
+            get {
+                object obj = ResourceManager.GetObject("flat_flag", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] lh_ladm {
             get {
                 object obj = ResourceManager.GetObject("lh_ladm", resourceCulture);
@@ -326,6 +336,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         public static string NtChars {
             get {
                 return ResourceManager.GetString("NtChars", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] oc {
+            get {
+                object obj = ResourceManager.GetObject("oc", resourceCulture);
+                return ((byte[])(obj));
             }
         }
         
@@ -561,6 +581,36 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] wfpc {
+            get {
+                object obj = ResourceManager.GetObject("wfpc", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] wfw31 {
+            get {
+                object obj = ResourceManager.GetObject("wfw31", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] wfw311 {
+            get {
+                object obj = ResourceManager.GetObject("wfw311", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Whistler2257_BootScreen {
             get {
                 object obj = ResourceManager.GetObject("Whistler2257_BootScreen", resourceCulture);
@@ -644,6 +694,26 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         public static byte[] win31 {
             get {
                 object obj = ResourceManager.GetObject("win31", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] win311 {
+            get {
+                object obj = ResourceManager.GetObject("win311", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] win3betasplash {
+            get {
+                object obj = ResourceManager.GetObject("win3betasplash", resourceCulture);
                 return ((byte[])(obj));
             }
         }
@@ -801,6 +871,16 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Windows_XP_MCE_Boot {
+            get {
+                object obj = ResourceManager.GetObject("Windows-XP-MCE-Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Windows_XP_PreRelease_Home_Boot {
             get {
                 object obj = ResourceManager.GetObject("Windows-XP-PreRelease-Home-Boot", resourceCulture);
@@ -861,9 +941,49 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Windows_XP_TPC_Boot {
+            get {
+                object obj = ResourceManager.GetObject("Windows-XP-TPC-Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] Windows_XP_x64_Boot {
             get {
                 object obj = ResourceManager.GetObject("Windows-XP-x64-Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Windows7_6_1_6469_GUIBoot {
+            get {
+                object obj = ResourceManager.GetObject("Windows7-6.1.6469-GUIBoot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] WindowsMEBeta1Boot {
+            get {
+                object obj = ResourceManager.GetObject("WindowsMEBeta1Boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] WindowsMEBeta2Boot {
+            get {
+                object obj = ResourceManager.GetObject("WindowsMEBeta2Boot", resourceCulture);
                 return ((byte[])(obj));
             }
         }

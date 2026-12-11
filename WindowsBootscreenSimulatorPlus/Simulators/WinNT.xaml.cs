@@ -43,8 +43,8 @@ namespace WindowsBootscreenSimulatorPlus
                 try
                 {
                     bootscreenText = [
-                        OsInfo,
-                    string.Format(HardInfo, memKb / 1024)
+                        string.Format(OsInfo, memKb),
+                        string.Format(HardInfo, HardInfo.Contains("Kb") ? memKb : memKb / 1024)
                     ];
                 } catch (FormatException)
                 {

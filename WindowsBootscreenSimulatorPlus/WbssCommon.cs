@@ -203,7 +203,6 @@ namespace WindowsBootscreenSimulatorPlus
             }
             while (true)
             {
-                Thread.Sleep(16);
                 var finished = 0;
                 foreach (var flg in finishFlags)
                 {
@@ -234,7 +233,7 @@ namespace WindowsBootscreenSimulatorPlus
                     Debug.WriteLine("[DEBUG] Failed to read from character cache!");
                 }
                 char originalLetter = letter;
-                char[] charset = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:,.+*()[]{}/\\-_".ToCharArray();
+                char[] charset = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:,.+*()[]{}/\\-_!".ToCharArray();
                 var rawChars = Properties.Resources.NtChars;
                 bool[,] output = new bool[8, 8];
                 var offset = 0;

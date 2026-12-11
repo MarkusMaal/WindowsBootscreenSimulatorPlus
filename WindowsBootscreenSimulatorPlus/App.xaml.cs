@@ -40,7 +40,16 @@ namespace WindowsBootscreenSimulatorPlus
         public static void CheckWindows()
         {
             if (Current.Windows.Cast<Window>().Where(win => win.IsLoaded).ToArray().Length == 0)
-                Environment.Exit(0);
+            {
+                new Thread(() =>
+                {
+                    for (int i = 0; i < 100; i++)
+                    {
+                        Thread.Sleep(10);
+                    }
+                    Environment.Exit(0);
+                }).Start();
+            }
         }
 
         public async Task CheckUpdateAsync(bool interactive)

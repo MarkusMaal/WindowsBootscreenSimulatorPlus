@@ -285,6 +285,7 @@ namespace WindowsBootscreenSimulatorPlus
                         w10.Win11Mode = GetBoolValue("FlatLogo");
                         w10.InitialDelay = GetIntValue("Initial delay (ms)");
                         w10.BottomText.Visibility = GetBoolValue("BottomText") ? Visibility.Visible : Visibility.Collapsed;
+                        w10.SmallBottomText.Visibility = GetBoolValue("SmallBottomText") ? Visibility.Visible : Visibility.Collapsed;
                         if (bgrtLogo == null)
                         {
                             TemplatesView.ShowError(parent, new FormatException("Image format is not valid. A fallback image will be used instead."), TaskDialogIcon.Warning);
@@ -345,6 +346,12 @@ namespace WindowsBootscreenSimulatorPlus
                                 case "64-Bit Edition":
                                     xpGraphic = GetImageValue("Graphic (64-bit)");
                                     break;
+                                case "Tablet PC Edition":
+                                    xpGraphic = GetImageValue("Graphic (Tablet PC)");
+                                    break;
+                                case "Media Center Edition":
+                                    xpGraphic = GetImageValue("Graphic (Media Center)");
+                                    break;
                             }
                         }
                         w = new WinXP()
@@ -378,7 +385,11 @@ namespace WindowsBootscreenSimulatorPlus
                         if (variant95 != null)
                         {
                             ms?.Close();
-                            if (variant95?.SelectedValue == "Plus")
+                            if (variant95?.SelectedValue == "Beta 1")
+                            {
+                                (graphic, ms) = GetImage("Graphic (Beta 1)");
+                            }
+                            else if (variant95?.SelectedValue == "Plus")
                             {
                                 (graphic, ms) = GetImage("Graphic (Plus)");
                             } else if (variant95?.SelectedValue == "Internet Explorer")
@@ -408,14 +419,14 @@ namespace WindowsBootscreenSimulatorPlus
                         };
                         break;
                     case Simulator.Windows2000:
-                        w = new Win2k() { Beta = GetBoolValue("Beta"), AnimatedBeta = GetBoolValue("AnimateBar") };
+                        w = new Win2k() { Beta = GetBoolValue("Beta") && !GetBoolValue("Neptune"), AnimatedBeta = GetBoolValue("AnimateBar") };
                         if (w is not Win2k w2k) break;
                         var (w2kgs, ms1) = GetImage("Graphic (server)");
                         var (w2kgw, ms5) = GetImage("Graphic (Whistler)");
                         var (w2kss, ms2) = GetImage("Slit (server)");
                         var (w2kg, ms3) = GetImage("Graphic");
                         var (w2ks, ms4) = GetImage("Slit");
-                        if (GetBoolValue("Beta"))
+                        if (GetBoolValue("Beta") && !GetBoolValue("Neptune"))
                         {
                             w2k.ProgressPos = new System.Windows.Point(GetIntValue("ProgressL"), GetIntValue("ProgressT"));
                             w2k.BetaLoader.Background = (GetChoice("Variant")?.SelectedValue.StartsWith("Server") ?? false) ? new ImageBrush(w2kgs) : new ImageBrush(w2kg);
@@ -540,7 +551,7 @@ namespace WindowsBootscreenSimulatorPlus
                         {
                             LogoData = GetDataValue("Logo"),
                             OSName = GetStringValue("Operating system", "undefined"),
-                            Version = GetStringValue("Version", "undefined"),
+                            Version = (GetChoice("Variant") != null) && (GetChoice("Variant")?.SelectedValue == "Premiere Edition") ? GetStringValue("Version (Premiere)", "undefined") : GetStringValue("Version", "undefined"),
                             Copyright = GetStringValue("Copyright", "undefined"),
                             Trademark = GetStringValue("Trademark", "undefined"),
                             Background = new SolidColorBrush(GetColorValue("Background", Color.FromArgb(255, 0, 0, 0))),
@@ -554,7 +565,7 @@ namespace WindowsBootscreenSimulatorPlus
                             OS = GetStringValue("Operating system", "undefined"),
                             Version = GetStringValue("Version", "undefined"),
                             Copyright = GetStringValue("Copyright", "undefined"),
-                            Graphic = GetImageValue("Graphic"),
+                            Graphic = GetImageValue("Graphic" + ((GetChoice("Variant") != null) ? (" (" + GetChoice("Variant")?.SelectedValue + ")") : "")),
                             Background = new SolidColorBrush(GetColorValue("Background", Color.FromArgb(255, 0, 0, 0))),
                             Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 255, 255, 255))),
                             Dither = GetColorValue("Dither pattern", Color.FromArgb(255, 255, 0, 255)),

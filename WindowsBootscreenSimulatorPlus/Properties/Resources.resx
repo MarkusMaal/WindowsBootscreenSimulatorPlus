@@ -408,4 +408,40 @@
   <data name="slitnt5srv" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\slitnt5srv.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="win3betasplash" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\win3betasplash.dat;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="wfw31" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\wfw31.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="wfw311" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\wfw311.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="wfpc" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\wfpc.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="win311" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\win311.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Windows7-6.1.6469-GUIBoot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Windows7-6.1.6469-GUIBoot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Windows-XP-TPC-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Windows-XP-TPC-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Windows-XP-MCE-Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Windows-XP-MCE-Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="WindowsMEBeta1Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\WindowsMEBeta1Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="WindowsMEBeta2Boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\WindowsMEBeta2Boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="oc" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\oc.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="flat_flag" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\flat_flag.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

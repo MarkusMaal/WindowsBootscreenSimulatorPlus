@@ -66,6 +66,7 @@
             <TextBlock Name="MeiryoLoader" FontFamily="{StaticResource Meiryo Boot}" d:Visibility="Visible" TextAlignment="Center" Visibility="Hidden" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="26" Margin="0,0,0,135"></TextBlock>
             <TextBlock Name="WpLoader" FontFamily="{StaticResource Segoe WP}" d:Visibility="Visible" TextAlignment="Center" Visibility="Hidden" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="64" Margin="0,0,0,135"></TextBlock>
             <TextBlock Name="BottomText" d:Visibility="Visible" FontFamily="{StaticResource Segoe WP}" Visibility="Hidden" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="32" Margin="0,0,0,82">Welcome</TextBlock>
+            <TextBlock Name="SmallBottomText" FontFamily="{StaticResource Segoe WP}" Visibility="Hidden" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="20" Margin="0,0,0,80">Welcome</TextBlock>
         </Grid>
     </Viewbox>
 </Window>

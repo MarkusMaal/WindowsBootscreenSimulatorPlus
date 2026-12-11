@@ -27,7 +27,25 @@ namespace WindowsBootscreenSimulatorPlus
         {
             _templates.Clear();
 
-            var newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows1to2, "Windows 1.x");
+            var newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows1to2, "Windows 1.0 Beta");
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["Beta", "Premiere Edition"]
+            });
+            newTemplate.SetValue("Logo", Properties.Resources.Msft1, false);
+            newTemplate.SetValue("Operating system", "Microsoft Windows");
+            newTemplate.SetValue("Version", "   Beta Release");
+            newTemplate.SetValue("Version (Premiere)", " Premiere Edition");
+            newTemplate.SetValue("Copyright", "Copyright (c) Microsoft Corporation, 1985. All Rights Reserved.");
+            newTemplate.SetValue("Trademark", "     Microsoft is a registered trademark of Microsoft Corp.");
+            newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 0xAA));
+            newTemplate.SetValue("Foreground", Colors.White);
+            newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Beta");
+            _templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows1to2, "Windows 1.x");
             newTemplate.SetValue("Logo", Properties.Resources.Msft1, false);
             newTemplate.SetValue("Operating system", "Microsoft Windows");
             newTemplate.SetValue("Version", "  Version 1.01");
@@ -45,6 +63,19 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Trademark", "     Microsoft is a registered trademark of Microsoft Corp.");
             newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 0xAA));
             newTemplate.SetValue("Foreground", Colors.White);
+            _templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows1to2, "Windows 3.0 Beta (Build 33)");
+            newTemplate.SetValue("Logo", Properties.Resources.win3betasplash, false);
+            newTemplate.SetValue("Operating system", "We Believe in Magic!");
+            newTemplate.SetValue("Copyright", "Copyright (c) Microsoft Corporation, 1989. All Rights Reserved.");
+            newTemplate.SetValue("Trademark", "     Microsoft is a registered trademark of Microsoft Corp.");
+            newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 0xAA));
+            newTemplate.SetValue("Foreground", Colors.White);
+            newTemplate.SetValue("Version", "");
+            newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Version");
+            newTemplate.HideValue("Beta");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows3, "Windows 3.0");
@@ -74,7 +105,16 @@ namespace WindowsBootscreenSimulatorPlus
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows3, "Windows 3.1x");
-            newTemplate.SetValue("Graphic", Properties.Resources.win31, true);
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 0,
+                Values = ["3.1", "3.11", "3.1 for Workgroups", "3.11 for Workgroups", "Pen Computing"]
+            });
+            newTemplate.SetValue("Graphic (3.1)", Properties.Resources.win31, true);
+            newTemplate.SetValue("Graphic (3.11)", Properties.Resources.win311, true);
+            newTemplate.SetValue("Graphic (3.1 for Workgroups)", Properties.Resources.wfw31, true);
+            newTemplate.SetValue("Graphic (3.11 for Workgroups)", Properties.Resources.wfw311, true);
+            newTemplate.SetValue("Graphic (Pen Computing)", Properties.Resources.wfpc, true);
             newTemplate.SetValue("Background", Colors.Black);
             newTemplate.SetValue("ThreePointOne", true);
             newTemplate.HideValue("ThreePointOne");
@@ -116,6 +156,28 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Graphic", Properties.Resources.win95setup, true);
             _templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 3.1");
+            newTemplate.SetValue("OS information", "Microsoft (R) Windows NT (TM) Version 3.1 [{0} Kb Memory]");
+            newTemplate.SetValue("Computer information", "");
+            newTemplate.HideValue("Computer information");
+            newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 160));
+            newTemplate.SetValue("Foreground", Color.FromArgb(255, 170, 170, 170));
+            _templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 3.5");
+            newTemplate.SetValue("OS information", "Microsoft (R) Windows NT (TM) Version 3.50 (Build 807)");
+            newTemplate.SetValue("Computer information", "1 System Processor [{0} Kb Memory]");
+            newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 160));
+            newTemplate.SetValue("Foreground", Color.FromArgb(255, 170, 170, 170));
+            _templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 3.51");
+            newTemplate.SetValue("OS information", "Microsoft (R) Windows NT (TM) Version 3.51 (Build 1057)");
+            newTemplate.SetValue("Computer information", "1 System Processor [{0} Kb Memory]");
+            newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 160));
+            newTemplate.SetValue("Foreground", Color.FromArgb(255, 170, 170, 170));
+            _templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 4");
             newTemplate.SetValue("OS information", "Microsoft (R) Windows NT (TM) Version 4.0 (Build 1381: Service Pack 4).");
             newTemplate.SetValue("Computer information", "1 System Processor [{0} MB Memory]");
@@ -147,6 +209,19 @@ namespace WindowsBootscreenSimulatorPlus
                 Values = ["Standard", "Plus"]
             });
             newTemplate.SetValue("Slit", Properties.Resources.slit, true);
+            _templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows9x, "Windows Millennium (Beta)");
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+            {
+                SelectedIndex = 1,
+                Values = ["Beta 1", "Beta 2"]
+            });
+            newTemplate.SetValue("Graphic", Properties.Resources.WindowsMEBeta2Boot, true);
+            newTemplate.SetValue("Graphic (Beta 1)", Properties.Resources.WindowsMEBeta1Boot, true);
+            newTemplate.SetValue("Slit", Properties.Resources.slit, true);
+            newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Beta");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows9x, "Windows ME");
@@ -239,7 +314,9 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Progress (fast boot)", Color.FromArgb(0xFF, 0x69, 0xC6, 0x38));
             newTemplate.SetValue("Slit animation duration (ms)", 5000);
             newTemplate.SetValue("Beta", true);
+            newTemplate.SetValue("Neptune", true);
             newTemplate.HideValue("Beta");
+            newTemplate.HideValue("Neptune");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsWhistler, "Windows Whistler (Beta 1)");
@@ -315,13 +392,15 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Graphic (Setup)", Properties.Resources.Windows_XP_Setup_Boot, true);
             newTemplate.SetValue("Graphic (x64)", Properties.Resources.Windows_XP_x64_Boot, true);
             newTemplate.SetValue("Graphic (64-bit)", Properties.Resources.Windows_XP_64_bit_Boot, true);
+            newTemplate.SetValue("Graphic (Tablet PC)", Properties.Resources.Windows_XP_TPC_Boot, true);
+            newTemplate.SetValue("Graphic (Media Center)", Properties.Resources.Windows_XP_MCE_Boot, true);
             newTemplate.SetValue("Throbber", Properties.Resources.xp_blue_throbber, true);
             newTemplate.SetValue("Throbber (olive)", Properties.Resources.xp_olive_throbber, true);
             newTemplate.SetValue("Throbber (silver)", Properties.Resources.xp_silver_throbber, true);
             newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
             {
                 SelectedIndex = 0,
-                Values = ["Generic (SP2+)", "Home Edition (RTM/SP1)", "Professional (RTM/SP1)", "x64 Edition", "64-Bit Edition", "Setup/Hidden"]
+                Values = ["Generic (SP2+)", "Home Edition (RTM/SP1)", "Professional (RTM/SP1)", "x64 Edition", "64-Bit Edition", "Setup/Hidden", "Media Center Edition", "Tablet PC Edition"]
             });
             _templates.Add(newTemplate);
 
@@ -407,6 +486,14 @@ namespace WindowsBootscreenSimulatorPlus
             });
             _templates.Add(newTemplate);
 
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsVistaNative, "Windows 7 Beta (Milestone 1)");
+            newTemplate.SetValue("Graphic", Properties.Resources.Windows7_6_1_6469_GUIBoot, true);
+            newTemplate.SetValue("Startup text", "");
+            newTemplate.HideValue("Startup text");
+            newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Beta");
+            _templates.Add(newTemplate);
+
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7BetaM2, "Windows 7 Beta (Milestone 2)");
             newTemplate.SetValue("Frame delay (ms)", 100);
             newTemplate.SetValue("Graphic", Properties.Resources.Seven6608Background, true);
@@ -470,13 +557,13 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Frame height", 200);
             newTemplate.SetValue("Center text font", new BootscreenTemplate.TemplateFont
             {
-                FontFamily = "Calibri",
-                FontSize = 27,
+                FontFamily = "Segoe UI",
+                FontSize = 24,
             });
             newTemplate.SetValue("Copyright font", new BootscreenTemplate.TemplateFont
             {
-                FontFamily = "Calibri",
-                FontSize = 16,
+                FontFamily = "Segoe UI",
+                FontSize = 14,
             });
             _templates.Add(newTemplate);
 
@@ -507,6 +594,23 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("DeveloperPreview", true);
             newTemplate.HideValue("DeveloperPreview");
             newTemplate.SetValue("Graphic", Properties.Resources.wdp, true);
+            newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Beta");
+            newTemplate.HideValue("Line thickness");
+            _templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows Server 2012 (build 7965)");
+            newTemplate.SetValue("Enable BGRT", true);
+            newTemplate.HideValue("Enable BGRT");
+            newTemplate.SetValue("Logo size", 342);
+            newTemplate.SetValue("Logo offset", 77);
+            newTemplate.SetValue("Loading bar size", 100);
+            newTemplate.SetValue("Progress bar offset", 131);
+            newTemplate.SetValue("SmallBottomText", true);
+            newTemplate.SetValue("DeveloperPreview", true);
+            newTemplate.HideValue("DeveloperPreview");
+            newTemplate.HideValue("SmallBottomText");
+            newTemplate.SetValue("Graphic", Properties.Resources.flat_flag, true);
             newTemplate.SetValue("Beta", true);
             newTemplate.HideValue("Beta");
             newTemplate.HideValue("Line thickness");
@@ -549,12 +653,25 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Logo", Color.FromRgb(0x00, 0xCC, 0xFF));
             newTemplate.SetValue("Logo size", 150);
             _templates.Add(newTemplate);
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 10 (OneCore-based editions)");
+            newTemplate.SetValue("Logo", Color.FromRgb(0x00, 0xCC, 0xFF));
+            newTemplate.SetValue("Logo size", 112);
+            newTemplate.SetValue("Logo offset", 247);
+            newTemplate.SetValue("Enable BGRT", true);
+            newTemplate.SetValue("Graphic", Properties.Resources.oc, true);
+            newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Beta");
+            newTemplate.HideValue("Enable BGRT");
+            newTemplate.HideValue("Logo");
+            newTemplate.HideValue("Line thickness");
+            _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 10X");
             newTemplate.SetValue("Logo", Color.FromRgb(0x00, 0xCC, 0xFF));
             newTemplate.SetValue("Logo size", 150);
             newTemplate.SetValue("Modern loading bar", true);
             newTemplate.HideValue("Modern loading bar");
+            newTemplate.SetValue("Beta", true);
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 11");
