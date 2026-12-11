@@ -271,7 +271,10 @@ namespace WindowsBootscreenSimulatorPlus
                 MainWindow = TemplateRegistry.Templates[simIdx].CreateWindow(null);
                 MainWindow?.Show();
                 if (Program.SplashWindow.IsVisible)
+                {
+                    Program.SplashWindow.Hide();
                     Program.SplashWindow.Close();
+                }
                 if (autoClose > 0)
                 {
                     new Thread(() =>
@@ -321,7 +324,16 @@ namespace WindowsBootscreenSimulatorPlus
                 CommonButtons = TaskDialogCommonButtons.OK,
                 MainIcon = TaskDialogIcon.Error
             };
+            var spl = false;
+            if (Program.SplashWindow.IsVisible)
+            {
+                Program.SplashWindow.Hide();
+                spl = true;
+            }
             TaskDialog.Show(fileErr);
+            if (spl)
+                Program.SplashWindow.Close();
+            CheckWindows();
         }
 
         public void ImportTemplates(string arg)

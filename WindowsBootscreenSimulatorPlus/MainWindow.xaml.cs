@@ -82,7 +82,15 @@ namespace WindowsBootscreenSimulatorPlus
             }
             paletteHelper.SetTheme(theme);
             if (Program.SplashWindow.IsVisible)
-                Program.SplashWindow.Close();
+            {
+                Task.Delay(500).ContinueWith(_ =>
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                        Program.SplashWindow.Close();
+                    });
+                });
+            }
         }
 
         public void Button_Click(object sender, RoutedEventArgs e)
