@@ -1,5 +1,4 @@
 ﻿using MaterialDesignThemes.Wpf;
-using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
@@ -7,7 +6,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 using TaskDialogInterop;
 using WindowsBootscreenSimulatorPlus.Fragments;
 using Application = System.Windows.Application;
@@ -18,8 +16,6 @@ using ComboBox = System.Windows.Controls.ComboBox;
 using DataFormats = System.Windows.DataFormats;
 using DragDropEffects = System.Windows.DragDropEffects;
 using DragEventArgs = System.Windows.DragEventArgs;
-using FontFamily = System.Windows.Media.FontFamily;
-using GroupBox = System.Windows.Controls.GroupBox;
 using Image = System.Windows.Controls.Image;
 using Label = System.Windows.Controls.Label;
 using NumericUpDown = MaterialDesignThemes.Wpf.NumericUpDown;
@@ -36,6 +32,7 @@ namespace WindowsBootscreenSimulatorPlus
     /// </summary>
     public partial class MainWindow : Window
     {
+        Random r = new();
         public MainWindow()
         {
             InitializeComponent();
@@ -64,7 +61,7 @@ namespace WindowsBootscreenSimulatorPlus
             var up = ((App)Application.Current).UserPreferences;
             if (FindName("TmpView") is TemplatesView tv)
             {
-                tv.Templates = new System.Collections.ObjectModel.ObservableCollection<BootscreenTemplate>(tr.Templates);
+                tv.Templates = new ObservableCollection<BootscreenTemplate>(tr.Templates);
             }
             up.Load();
             if (up.Bools["Automatically check for updates"])
@@ -84,6 +81,8 @@ namespace WindowsBootscreenSimulatorPlus
                     break;
             }
             paletteHelper.SetTheme(theme);
+            if (Program.SplashWindow.IsVisible)
+                Program.SplashWindow.Close();
         }
 
         public void Button_Click(object sender, RoutedEventArgs e)
@@ -560,6 +559,30 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 ctrl = false;
             }
+        }
+
+        private void TabV_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!this.IsLoaded) return;
+            if (TabV.SelectedItem is not TabItem tI) return;
+            TopHeader.Content = tI.Header;
+        }
+
+        internal void FloatingLuckyButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (Mw1.OsList.Items.Count == 0) return;
+            var tr = ((App)Application.Current).TemplateRegistry;
+            var idx = r.Next(0, Mw1.OsList.Items.Count - 1);
+            var variant = tr.Templates[idx].GetChoice("Variant");
+            if (variant != null)
+            {
+                tr.Templates[idx].SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+                {
+                    Values = variant?.Values ?? [],
+                    SelectedIndex = r.Next(0, (variant?.Values.Count ?? 0) - 1)
+                });
+            }
+            tr.Simulate(idx, this);
         }
     }
 }

@@ -32,6 +32,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         public static void OneToOne(Window w)
         {
+            if (w.ResizeMode == ResizeMode.CanMinimize) return;
             if (w.FindName("VBox") is not Viewbox vb) return;
             if (vb.HorizontalAlignment == HorizontalAlignment.Center)
             {
@@ -80,6 +81,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         public static void MouseDoubleClick(Window w)
         {
+            if (w.ResizeMode == ResizeMode.CanMinimize) return;
             if (w.WindowStyle == WindowStyle.SingleBorderWindow)
             {
                 // fullscreen window

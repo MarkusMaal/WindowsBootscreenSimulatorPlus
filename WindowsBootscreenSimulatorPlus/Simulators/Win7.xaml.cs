@@ -29,75 +29,84 @@ namespace WindowsBootscreenSimulatorPlus
             var ms = new MemoryStream(Graphic);
             var animationBitmap = new BitmapImage();
             CroppedBitmap?[] frames = new CroppedBitmap?[FrameCount]; // 105
-            new Thread(() =>
+            Task.Delay(InitialDelay ? 5000 : 0).ContinueWith(_ =>
             {
-                if (InitialDelay) Thread.Sleep(5000);
-                if (!terminate)
+                new Thread(() =>
                 {
-                    Dispatcher.Invoke(() =>
+                    if (!terminate)
                     {
-                        try
-                        {
-                            animationBitmap.BeginInit();
-                            animationBitmap.CacheOption = BitmapCacheOption.OnLoad;
-                            animationBitmap.StreamSource = ms;
-                            animationBitmap.EndInit();
-                        } catch (NotSupportedException)
-                        {
-                            return;
-                        }
-                        for (int i = 0; i < FrameCount; i++)
+                        Dispatcher.Invoke(() =>
                         {
                             try
                             {
-                                frames[i] = new(animationBitmap, new Int32Rect(0, FrameHeight * i, FrameWidth, FrameHeight)); // 200x200
-                            } catch (ArgumentException)
-                            {
-                                continue;
+                                animationBitmap.BeginInit();
+                                animationBitmap.CacheOption = BitmapCacheOption.OnLoad;
+                                animationBitmap.StreamSource = ms;
+                                animationBitmap.EndInit();
                             }
-                        }
-                    });
-                }
-                int i;
-
-                // beginning
-                for (i = 0; i < loopPoint; i++)
-                {
-                    if (terminate) break;
-                    Thread.Sleep(delay);
-                    Dispatcher.Invoke(() =>
+                            catch (NotSupportedException)
+                            {
+                                return;
+                            }
+                            for (int i = 0; i < FrameCount; i++)
+                            {
+                                try
+                                {
+                                    frames[i] = new(animationBitmap, new Int32Rect(0, FrameHeight * i, FrameWidth, FrameHeight)); // 200x200
+                                }
+                                catch (ArgumentException)
+                                {
+                                    continue;
+                                }
+                            }
+                        });
+                    }
+                    int i;
+                    try
                     {
-                        GlowFunAnimation.Source = frames[i];
-                    });
-                }
-                // loop
-                while (!terminate)
-                {
-                    Thread.Sleep(delay);
-                    Dispatcher.Invoke(() =>
-                    {
-                        if (i < 0) return;
-                        if (i >= frames.Length) return;
-                        GlowFunAnimation.Source = frames[i];
-                    });
-                    i++;
-                    if (i > 104) i = loopPoint;
-                }
-
-                if (!terminate)
-                {
-                    Dispatcher.Invoke(() =>
-                    {
-                        animationBitmap = null;
-                        for (int i = 0; i < 104; i++)
+                        // beginning
+                        for (i = 0; i < loopPoint; i++)
                         {
-                            frames[i] = null;
+                            if (terminate) break;
+                            Thread.Sleep(delay);
+                            Dispatcher.Invoke(() =>
+                            {
+                                GlowFunAnimation.Source = frames[i];
+                            });
                         }
-                    });
-                }
-                ms.Close();
-                GC.Collect();
-            }).Start();
+                        // loop
+                        while (!terminate)
+                        {
+                            Thread.Sleep(delay);
+                            Dispatcher.Invoke(() =>
+                            {
+                                if (i < 0) return;
+                                if (i >= frames.Length) return;
+                                GlowFunAnimation.Source = frames[i];
+                            });
+                            i++;
+                            if (i > 104) i = loopPoint;
+                        }
+
+                        if (!terminate)
+                        {
+                            Dispatcher.Invoke(() =>
+                            {
+                                animationBitmap = null;
+                                for (int i = 0; i < 104; i++)
+                                {
+                                    frames[i] = null;
+                                }
+                            });
+                        }
+                        ms.Close();
+                    } catch (TaskCanceledException)
+                    {
+                        return;
+                    }
+                    //GC.Collect();
+                }).Start();
+            });
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)

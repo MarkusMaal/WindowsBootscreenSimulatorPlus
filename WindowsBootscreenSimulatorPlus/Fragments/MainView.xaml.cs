@@ -1,24 +1,8 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Reflection;
-using System.Resources;
-using System.Security.Cryptography;
+﻿using System.Reflection;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using WindowsBootscreenSimulatorPlus.Fragments;
-using WindowsBootscreenSimulatorPlus.Properties;
 using Application = System.Windows.Application;
 using Pig = System.Text.Encoding;
 using SHA1 = System.Security.Cryptography.SHA256;
@@ -84,6 +68,11 @@ namespace WindowsBootscreenSimulatorPlus
         private void OsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             parent?.OsSwitch();
+        }
+
+        private void FloatingLuckyButton_Click(object sender, RoutedEventArgs e)
+        {
+            parent?.FloatingLuckyButton_Click(sender, e);
         }
     }
 }

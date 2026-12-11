@@ -25,19 +25,19 @@
                     <RowDefinition />
                 </Grid.RowDefinitions>
 
-                <materialDesign:ColorZone Padding="16" 
-                                    Mode="PrimaryMid" DockPanel.Dock="Top">
+                <materialDesign:ColorZone Height="70"
+                                    Mode="SecondaryMid"  DockPanel.Dock="Top">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition />
                         </Grid.ColumnDefinitions>
                         <Grid Grid.Column="1">
-                            <Label HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontSize="20" FontFamily="Segoe UI Semilight">Windows Bootscreen Simulator Plus</Label>
+                            <Label Name="TopHeader" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="34" FontFamily="Segoe UI Semilight" Foreground="WhiteSmoke">Simulator</Label>
                         </Grid>
                     </Grid>
                 </materialDesign:ColorZone>
-                <TabControl Name="TabV" Grid.Row="1"  TabStripPlacement="Left">
+                <TabControl Name="TabV" Grid.Row="1"  TabStripPlacement="Left" SelectionChanged="TabV_SelectionChanged">
                     <TabItem Grid.Row="1" Name="UIMain" Header="Simulator">
                         <uc:MainView x:Name="Mw1" Simulators="{Binding Simulators}"/>
                     </TabItem>

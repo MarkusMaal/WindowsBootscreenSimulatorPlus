@@ -13,7 +13,7 @@
            UseLayoutRounding="True"
            RenderOptions.EdgeMode="Unspecified"
            RenderOptions.BitmapScalingMode="HighQuality">
-            <Grid Width="1024" Height="760" Name="RootGrid">
+            <Grid Width="1024" Height="768" Name="RootGrid">
                 <Grid d:Background="Magenta" Width="200" Height="200" Margin="0,0,0,100">
                     <Image CacheMode="BitmapCache" Name="GlowFunAnimation" />
                     <TextBlock Foreground="Black" TextAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="36" Visibility="Collapsed" d:Visibility="Visible" Text="Animated logo"></TextBlock>

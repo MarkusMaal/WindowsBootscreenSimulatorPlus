@@ -87,33 +87,49 @@ namespace WindowsBootscreenSimulatorPlus
                 CrossRect2.Margin = new Thickness(CrossRect2.Margin.Left, CrossRect2.Margin.Top - 4, CrossRect2.Margin.Right, CrossRect2.Margin.Bottom);
             }
             if (MeiryoLoader.IsVisible) {
-                new Thread(() =>
+                Task.Delay(InitialDelay).ContinueWith(_ =>
                 {
-                    Thread.Sleep(InitialDelay);
-                    while (!Terminate)
+                    new Thread(() =>
                     {
-                        for (int ucp = ModernLoader ? 0xE100 : 0xE052; ucp < (ModernLoader ? 0xE176 : 0xE0CB); ucp++) // display characters from U+E052 to U+E0CB
+                        while (!Terminate)
                         {
-                            Dispatcher.Invoke(() => MeiryoLoader.Text = char.ConvertFromUtf32(ucp));
-                            Thread.Sleep(FrameDelay);
+                            for (int ucp = ModernLoader ? 0xE100 : 0xE052; ucp < (ModernLoader ? 0xE176 : 0xE0CB); ucp++) // display characters from U+E052 to U+E0CB
+                            {
+                                try
+                                {
+                                    Dispatcher.Invoke(() => MeiryoLoader.Text = char.ConvertFromUtf32(ucp));
+                                    Thread.Sleep(FrameDelay);
+                                } catch (TaskCanceledException)
+                                {
+                                    return;
+                                }
+                            }
                         }
-                    }
-                }).Start();
+                    }).Start();
+                });
             }
             if (WpLoader.IsVisible)
             {
-                new Thread(() =>
+                Task.Delay(InitialDelay).ContinueWith(_ =>
                 {
-                    Thread.Sleep(InitialDelay); // show dots after one animation cycle
-                    while (!Terminate)
+                    new Thread(() =>
                     {
-                        for (int ucp = 0xE052; ucp < 0xE0B7; ucp++) // display characters from U+E052 to U+E0CB
+                        while (!Terminate)
                         {
-                            Dispatcher.Invoke(() => WpLoader.Text = char.ConvertFromUtf32(ucp));
-                            Thread.Sleep(FrameDelay);
+                            for (int ucp = 0xE052; ucp < 0xE0B7; ucp++) // display characters from U+E052 to U+E0CB
+                            {
+                                try
+                                {
+                                    Dispatcher.Invoke(() => WpLoader.Text = char.ConvertFromUtf32(ucp));
+                                    Thread.Sleep(FrameDelay);
+                                } catch (TaskCanceledException)
+                                {
+                                    return;
+                                }
                         }
-                    }
-                }).Start();
+                        }
+                    }).Start();
+                });
             }
             if (LogoSize <= 0) return;
             MeiryoLoader.FontSize = LogoSize;

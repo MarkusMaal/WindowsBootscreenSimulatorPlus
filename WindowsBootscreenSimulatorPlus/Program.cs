@@ -10,12 +10,15 @@ namespace WindowsBootscreenSimulatorPlus
     internal class Program
     {
         private const string RepoUrl = "https://github.com/MarkusMaal/WindowsBootscreenSimulatorPlus";
+        public static Splash SplashWindow = new();
 
         [STAThread]
-        public static void Main()
+        public static void Main(string[] args)
         {
             try
             {
+                if (!args.Contains("/ns"))
+                    SplashWindow.Show();
                 try
                 {
                     if (File.Exists("DELETE_ME")) File.Delete("DELETE_ME");

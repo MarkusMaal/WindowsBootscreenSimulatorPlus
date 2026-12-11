@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              mc:Ignorable="d" Loaded="UserControl_Loaded"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid Background="White" Name="RootGrid">
@@ -16,7 +17,7 @@
             <ComboBox Padding="10,5,0,5" Margin="10" Name="OsList" SelectedIndex="0" ItemsSource="{Binding Simulators}" SelectionChanged="OsList_SelectionChanged">
                 <d:ComboBoxItem>Presets list goes here</d:ComboBoxItem>
             </ComboBox>
-            <ScrollViewer Margin="0,0,0,10" VerticalScrollBarVisibility="Auto" VerticalAlignment="Stretch" Grid.Row="1">
+            <ScrollViewer Margin="0,0,0,10" VerticalScrollBarVisibility="Auto" VerticalAlignment="Stretch" Grid.Row="1" Grid.RowSpan="2">
                 <StackPanel Name="StackyStack" Orientation="Vertical">
                     <StackPanel HorizontalAlignment="Stretch" Name="TemplateChoices" Orientation="Vertical" Margin="0" />
                     <WrapPanel Name="TemplateNumbers" Orientation="Horizontal" Margin="10,5,10,0" />
@@ -26,7 +27,12 @@
                     <WrapPanel Name="TemplateImages" Orientation="Horizontal" Margin="10,5,10,0" />
                 </StackPanel>
             </ScrollViewer>
-            <Button Grid.Row="2" Content="Simulate" HorizontalAlignment="Right" Margin="0,0,10,10" VerticalAlignment="Bottom" Height="30" Width="100" Click="Button_Click"/>
+            <Button Width="40" Height="40" Style="{StaticResource MaterialDesignFloatingActionDarkButton}" Grid.Row="2" ToolTip="Simulate a random boot screen" HorizontalAlignment="Right" Margin="0,0,70,20" VerticalAlignment="Bottom" Name="FloatingLuckyButton" Click="FloatingLuckyButton_Click">
+                <materialDesign:PackIcon Kind="QuestionMark" Width="25" Height="25"/>
+            </Button>
+            <Button Width="40" Height="40" Style="{StaticResource MaterialDesignFloatingActionDarkButton}" Grid.Row="2" ToolTip="Simulate this boot screen" HorizontalAlignment="Right" Margin="0,0,20,20" VerticalAlignment="Bottom" Click="Button_Click">
+                <materialDesign:PackIcon Kind="Play" Width="25" Height="25"/>
+            </Button>
         </Grid>
     </Grid>
 </UserControl>

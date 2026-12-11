@@ -1,10 +1,9 @@
-﻿using System.IO;
+﻿using System.Diagnostics;
+using System.IO;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 using System.Windows.Threading;
 using Image = System.Windows.Controls.Image;
 using Rectangle = System.Windows.Shapes.Rectangle;
@@ -107,33 +106,38 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             }).Start();
             if (AutoClose)
             {
-                new Thread(() =>
+                await Task.Delay(5000).ContinueWith(_ =>
                 {
-                    Thread.Sleep(5000);
                     Dispatcher.Invoke(() =>
                     {
                         Close();
                     });
-                }).Start();
+                });
             }
         }
 
 
         private void FadeInImage(int imageId, int duration, double startOpacity, double endOpacity)
         {
-            Dispatcher.Invoke(() =>
+            try
             {
-                var fadeIn = new DoubleAnimation(startOpacity, endOpacity, TimeSpan.FromMilliseconds(duration))
+                Dispatcher.Invoke(() =>
                 {
-                    AccelerationRatio = 0.0,
-                    DecelerationRatio = 0.0
-                };
-                if (FindName($"Orb{imageId}") is Image img)
-                    img.BeginAnimation(OpacityProperty, fadeIn);
-                else if (FindName($"Orb{imageId}") is Rectangle rect)
-                    rect.BeginAnimation(OpacityProperty, fadeIn);
-            });
-            Thread.Sleep(duration);
+                    var fadeIn = new DoubleAnimation(startOpacity, endOpacity, TimeSpan.FromMilliseconds(duration))
+                    {
+                        AccelerationRatio = 0.0,
+                        DecelerationRatio = 0.0
+                    };
+                    if (FindName($"Orb{imageId}") is Image img)
+                        img.BeginAnimation(OpacityProperty, fadeIn);
+                    else if (FindName($"Orb{imageId}") is Rectangle rect)
+                        rect.BeginAnimation(OpacityProperty, fadeIn);
+                });
+                Thread.Sleep(duration);
+            } catch (TaskCanceledException)
+            {
+                Debug.WriteLine("[DEBUG] Task was cancelled");
+            }
         }
     }
 }

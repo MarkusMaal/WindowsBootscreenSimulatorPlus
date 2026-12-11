@@ -41,14 +41,16 @@ namespace WindowsBootscreenSimulatorPlus
         {
             if (Current.Windows.Cast<Window>().Where(win => win.IsLoaded).ToArray().Length == 0)
             {
-                new Thread(() =>
+                Current.Shutdown();
+                return;
+                /*new Thread(() =>
                 {
                     for (int i = 0; i < 100; i++)
                     {
                         Thread.Sleep(10);
                     }
                     Environment.Exit(0);
-                }).Start();
+                }).Start();*/
             }
         }
 
@@ -166,13 +168,13 @@ namespace WindowsBootscreenSimulatorPlus
                 switch (arg)
                 {
                     case "/?":
-
                         TaskDialogOptions fileErr = new()
                         {
                             Owner = MainWindow,
                             MainInstruction = "Command line arguments",
                             Content = """
                             /? - Show command line arguments
+                            /ns - Disable splash screen
                             /f [filename] - Template file to load (/f is optional if other arguments are omitted)
                             /s [index] - Simulate bootscreen at the specified index
                             /bs - Stretch boot screen (only used if running with /s flag)
@@ -187,8 +189,15 @@ namespace WindowsBootscreenSimulatorPlus
                             CommonButtons = TaskDialogCommonButtons.OK,
                             MainIcon = TaskDialogIcon.Information
                         };
+                        if (Program.SplashWindow.IsVisible)
+                            Program.SplashWindow.Hide();
                         TaskDialog.Show(fileErr);
-                        break;
+                        if (!e.Args.Contains("/ns"))
+                            Program.SplashWindow.Close();
+                        CheckWindows();
+                        return;
+                    case "/ns":
+                        continue;
                     case "/f":
                         context = ArgTypes.FileName;
                         break;
@@ -261,6 +270,8 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 MainWindow = TemplateRegistry.Templates[simIdx].CreateWindow(null);
                 MainWindow?.Show();
+                if (Program.SplashWindow.IsVisible)
+                    Program.SplashWindow.Close();
                 if (autoClose > 0)
                 {
                     new Thread(() =>

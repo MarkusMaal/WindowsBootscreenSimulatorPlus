@@ -871,6 +871,11 @@ namespace WindowsBootscreenSimulatorPlus
                 w.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
                 w.Cursor = formCursor;
                 w.Closed += (_, _) => App.CheckWindows();
+                if (up.SelectedStretchMode == UserPreferences.StretchMode.NoStretch && !up.Bools["Fullscreen"])
+                {
+                    w.SizeToContent = SizeToContent.WidthAndHeight;
+                    w.ResizeMode = ResizeMode.CanMinimize;
+                }
                 return w;
             }
             catch (Exception ex)

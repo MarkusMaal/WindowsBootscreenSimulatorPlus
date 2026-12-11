@@ -27,14 +27,13 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             BarR.RenderTransform = new TranslateTransform(0, -101 + (VisualTreeHelper.GetDpi(this).DpiScaleY - 1) * 0.5);
             if (ShowBottomText)
             {
-                new Thread(() =>
+                Task.Delay(!Hibernation ? 5000 : 0).ContinueWith(_ =>
                 {
-                    if (!Hibernation) Thread.Sleep(5000);
                     Dispatcher.Invoke(() =>
                     {
                         BottomText.Visibility = Visibility.Visible;
                     });
-                }).Start();
+                });
             }
             if (!Hibernation) return;
             new Thread(() =>
