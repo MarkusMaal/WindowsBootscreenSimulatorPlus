@@ -691,6 +691,36 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Win3_MME {
+            get {
+                object obj = ResourceManager.GetObject("Win3_MME", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win3_MME_Pre {
+            get {
+                object obj = ResourceManager.GetObject("Win3_MME_Pre", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win30rc6boot {
+            get {
+                object obj = ResourceManager.GetObject("Win30rc6boot", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] win31 {
             get {
                 object obj = ResourceManager.GetObject("win31", resourceCulture);
@@ -701,9 +731,89 @@ namespace WindowsBootscreenSimulatorPlus.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
+        public static byte[] Win31_Beta1 {
+            get {
+                object obj = ResourceManager.GetObject("Win31_Beta1", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win31_Beta2 {
+            get {
+                object obj = ResourceManager.GetObject("Win31_Beta2", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win31_Build26 {
+            get {
+                object obj = ResourceManager.GetObject("Win31_Build26", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win31_Build57 {
+            get {
+                object obj = ResourceManager.GetObject("Win31_Build57", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win31_Final_Beta {
+            get {
+                object obj = ResourceManager.GetObject("Win31_Final_Beta", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win31_Incremental_Beta {
+            get {
+                object obj = ResourceManager.GetObject("Win31_Incremental_Beta", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
         public static byte[] win311 {
             get {
                 object obj = ResourceManager.GetObject("win311", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win311_Beta {
+            get {
+                object obj = ResourceManager.GetObject("Win311_Beta", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Win3A {
+            get {
+                object obj = ResourceManager.GetObject("Win3A", resourceCulture);
                 return ((byte[])(obj));
             }
         }

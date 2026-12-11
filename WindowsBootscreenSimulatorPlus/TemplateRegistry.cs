@@ -58,6 +58,8 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows1to2, "Windows 2.x");
             newTemplate.SetValue("Logo", Properties.Resources.Msft2, false);
             newTemplate.SetValue("Operating system", "Microsoft Windows");
+            newTemplate.SetValue("Operating system (386)", "Microsoft Windows/386");
+            newTemplate.SetValue("386 version", false);
             newTemplate.SetValue("Version", "   Version 2.03");
             newTemplate.SetValue("Copyright", "Copyright (c) Microsoft Corporation, 1987. All Rights Reserved.");
             newTemplate.SetValue("Trademark", "     Microsoft is a registered trademark of Microsoft Corp.");
@@ -79,29 +81,33 @@ namespace WindowsBootscreenSimulatorPlus
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows3, "Windows 3.0");
-            newTemplate.SetValue("Graphic", Properties.Resources.Msft3, true);
-            newTemplate.SetValue("Background", Color.FromRgb(85, 85, 170));
-            newTemplate.SetValue("Dither pattern", Colors.Black);
-            newTemplate.SetValue("Foreground", Colors.White);
-            newTemplate.SetValue("Shading", Colors.LightGray);
-            newTemplate.SetValue("Operating system", "Windows");
-            newTemplate.SetValue("Version", "Version 3.0");
-            newTemplate.SetValue("Copyright", "Copyright © Microsoft Corporation 1985-1990. All Rights Reserved.");
-            newTemplate.SetValue("Center text font", new BootscreenTemplate.TemplateFont
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
             {
-                FontFamily = "Times New Roman",
-                FontSize = 48,
+                SelectedIndex = 0,
+                Values = ["3.0", "3.0A", "Multimedia Extensions Pre-Release", "Multimedia Extensions"]
             });
-            newTemplate.SetValue("Version text font", new BootscreenTemplate.TemplateFont
+            newTemplate.SetValue("Graphic (3.0)", Properties.Resources.Win30rc6boot, true);
+            newTemplate.SetValue("Graphic (3.0A)", Properties.Resources.Win3A, true);
+            newTemplate.SetValue("Graphic (Multimedia Extensions Pre-Release)", Properties.Resources.Win3_MME_Pre, true);
+            newTemplate.SetValue("Graphic (Multimedia Extensions)", Properties.Resources.Win3_MME, true);
+            _templates.Add(newTemplate);
+
+            newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows3, "Windows 3.1x Beta");
+            newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
             {
-                FontFamily = "Times New Roman",
-                FontSize = 18,
+                SelectedIndex = 0,
+                Values = ["Build 26", "Beta 1" , "Beta 2", "Final Beta", "Final Beta, Build 57", "Incremental Beta", "3.11 Beta"]
             });
-            newTemplate.SetValue("Copyright font", new BootscreenTemplate.TemplateFont
-            {
-                FontFamily = "Times New Roman",
-                FontSize = 13,
-            });
+            newTemplate.SetValue("Graphic (Build 26)", Properties.Resources.Win31_Build26, true);
+            newTemplate.SetValue("Graphic (Beta 1)", Properties.Resources.Win31_Beta1, true);
+            newTemplate.SetValue("Graphic (Beta 2)", Properties.Resources.Win31_Beta2, true);
+            newTemplate.SetValue("Graphic (Final Beta)", Properties.Resources.Win31_Final_Beta, true);
+            newTemplate.SetValue("Graphic (Final Beta, Build 57)", Properties.Resources.Win31_Build57, true);
+            newTemplate.SetValue("Graphic (Incremental Beta)", Properties.Resources.Win31_Incremental_Beta, true);
+            newTemplate.SetValue("Graphic (3.11 Beta)", Properties.Resources.Win311_Beta, true);
+            newTemplate.SetValue("Background", Colors.Black);
+            newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Beta");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows3, "Windows 3.1x");
@@ -116,8 +122,6 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Graphic (3.11 for Workgroups)", Properties.Resources.wfw311, true);
             newTemplate.SetValue("Graphic (Pen Computing)", Properties.Resources.wfpc, true);
             newTemplate.SetValue("Background", Colors.Black);
-            newTemplate.SetValue("ThreePointOne", true);
-            newTemplate.HideValue("ThreePointOne");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.PaletteCycleSimulator, "Windows Chicago");

@@ -444,4 +444,37 @@
   <data name="flat_flag" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\flat_flag.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="Win31_Beta1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win31_Beta1.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win31_Beta2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win31_Beta2.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win31_Build26" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win31_Build26.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win31_Build57" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win31_Build57.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win31_Final_Beta" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win31_Final_Beta.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win31_Incremental_Beta" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win31_Incremental_Beta.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win311_Beta" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win311_Beta.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win30rc6boot" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win30rc6boot.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win3_MME" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win3_MME.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win3_MME_Pre" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win3_MME_Pre.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Win3A" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Win3A.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

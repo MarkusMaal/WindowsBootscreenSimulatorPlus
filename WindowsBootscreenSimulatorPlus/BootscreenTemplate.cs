@@ -550,8 +550,8 @@ namespace WindowsBootscreenSimulatorPlus
                         w = new Win1()
                         {
                             LogoData = GetDataValue("Logo"),
-                            OSName = GetStringValue("Operating system", "undefined"),
-                            Version = (GetChoice("Variant") != null) && (GetChoice("Variant")?.SelectedValue == "Premiere Edition") ? GetStringValue("Version (Premiere)", "undefined") : GetStringValue("Version", "undefined"),
+                            OSName = GetBoolValue("386 version") ? GetStringValue("Operating system (386)", "undefined") : GetStringValue("Operating system", "undefined"),
+                            Version = (GetBoolValue("386 version") ? "  " : "") + ((GetChoice("Variant") != null) && (GetChoice("Variant")?.SelectedValue == "Premiere Edition") ? GetStringValue("Version (Premiere)", "undefined") : GetStringValue("Version", "undefined")),
                             Copyright = GetStringValue("Copyright", "undefined"),
                             Trademark = GetStringValue("Trademark", "undefined"),
                             Background = new SolidColorBrush(GetColorValue("Background", Color.FromArgb(255, 0, 0, 0))),
@@ -953,6 +953,10 @@ namespace WindowsBootscreenSimulatorPlus
                     break;
                 case Simulator.PaletteCycleSimulator:
                     SetValue("Frame delay (ms)", 100);
+                    break;
+                case Simulator.Windows3:
+                    SetValue("ThreePointOne", true);
+                    HideValue("ThreePointOne");
                     break;
             }
             HideValue("FriendlyName");
