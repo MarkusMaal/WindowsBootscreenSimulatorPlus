@@ -87,7 +87,7 @@ namespace WindowsBootscreenSimulatorPlus
         public static string TranslateString(string input)
         {
             var output = input;
-            if (!Translations.TryGetValue(CultureInfo.CurrentCulture.Name, out var value1))
+            if (!Translations.TryGetValue(CultureInfo.CurrentUICulture.Name, out var value1))
                 return input;
             foreach (var str in value1)
                 output = output.Replace(str.Key, str.Value);
