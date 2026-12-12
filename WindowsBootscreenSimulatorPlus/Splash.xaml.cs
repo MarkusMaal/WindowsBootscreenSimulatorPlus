@@ -26,16 +26,16 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 try
                 {
-                    for (int i = 0; i < 10; i++)
+                    for (int i = 0; i < 5; i++)
                     {
-                        Thread.Sleep(16);
+                        Thread.Sleep(32);
                         Dispatcher.Invoke(() => {
-                            Opacity -= 0.1;
+                            Opacity -= 0.2;
                             RootGrid.Background = new SolidColorBrush(Colors.Black)
                             {
-                                Opacity = 0.6 - i * 0.06
+                                Opacity = 0.6 - i * 0.12
                             };
-                            SplashImg.Margin = new Thickness(i * 0.6);
+                            SplashImg.Margin = new Thickness(-i * 2.4);
                             //SplashImg.RenderTransform = new RotateTransform(i * 0.125, 256, 74);
                         });
                     }

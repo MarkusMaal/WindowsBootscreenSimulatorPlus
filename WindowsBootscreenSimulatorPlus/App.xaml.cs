@@ -132,7 +132,29 @@ namespace WindowsBootscreenSimulatorPlus
                         Debug.WriteLine("[DEBUG] Update check passed - this version is up to date");
                     }
                 });
-            } catch (System.Net.Http.HttpRequestException ex)
+            } catch (RateLimitExceededException)
+            {
+                if (!interactive)
+                {
+                    Debug.WriteLine("[ERROR] Rate limit exceeded for update checking, try again later");
+                    return;
+                }
+                Dispatcher.Invoke(() =>
+                {
+                    TaskDialogOptions opt = new()
+                    {
+                        Owner = MainWindow,
+                        MainInstruction = "Error checking for updates",
+                        Content = "Please try again later",
+                        FooterText = "API rate limit exceeded",
+                        CommonButtons = TaskDialogCommonButtons.OK,
+                        MainIcon = TaskDialogIcon.Error
+                    };
+                    TaskDialog.Show(opt);
+                });
+            }
+            
+            catch (System.Net.Http.HttpRequestException ex)
             {
                 if (!interactive)
                 {

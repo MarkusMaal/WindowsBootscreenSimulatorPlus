@@ -27,10 +27,10 @@
                     <WrapPanel Name="TemplateImages" Orientation="Horizontal" Margin="10,5,10,0" />
                 </StackPanel>
             </ScrollViewer>
-            <Button Width="40" Height="40" Style="{StaticResource MaterialDesignFloatingActionDarkButton}" Grid.Row="2" ToolTip="Simulate a random boot screen" HorizontalAlignment="Right" Margin="0,0,70,20" VerticalAlignment="Bottom" Name="FloatingLuckyButton" Click="FloatingLuckyButton_Click">
+            <Button Width="40" Height="40" Style="{StaticResource MaterialDesignFloatingActionDarkButton}" Grid.Row="2" HorizontalAlignment="Right" Margin="0,0,70,20" VerticalAlignment="Bottom" Name="FloatingLuckyButton" Click="FloatingLuckyButton_Click">
                 <materialDesign:PackIcon Kind="QuestionMark" Width="25" Height="25"/>
             </Button>
-            <Button Width="40" Height="40" Style="{StaticResource MaterialDesignFloatingActionDarkButton}" Grid.Row="2" ToolTip="Simulate this boot screen" HorizontalAlignment="Right" Margin="0,0,20,20" VerticalAlignment="Bottom" Click="Button_Click">
+            <Button Width="40" Height="40" Style="{StaticResource MaterialDesignFloatingActionDarkButton}" Grid.Row="2" HorizontalAlignment="Right" Margin="0,0,20,20" VerticalAlignment="Bottom" Name="SimulateFloatingButton" Click="Button_Click">
                 <materialDesign:PackIcon Kind="Play" Width="25" Height="25"/>
             </Button>
         </Grid>

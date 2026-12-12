@@ -51,6 +51,13 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
+            SimulateFloatingButton.ToolTip = "Simulate this boot screen";
+            FloatingLuckyButton.ToolTip = "Simulate a random boot screen";
+            if (((App)Application.Current).UserPreferences.Bools.TryGetValue("Display tooltips", out var tip) && !tip)
+            {
+                SimulateFloatingButton.ClearValue(ToolTipProperty);
+                FloatingLuckyButton.ClearValue(ToolTipProperty);
+            }
             parent = ((MainWindow)Window.GetWindow(this.Parent));
             RootGrid.Background = parent.Background;
             this.IsEnabled = Simulators.Length > 0;

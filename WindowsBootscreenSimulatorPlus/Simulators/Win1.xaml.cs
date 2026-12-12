@@ -42,13 +42,13 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 Dispatcher.Invoke(() =>
                 {
                     string[] lines = [OSName, Version];
-                    var centerText = WbssCommon.DrawCharacters(bgCol, fgCol, lines, 8 * lines[0].Length, lines.Length * 8);
+                    var centerText = WbssCommon.DrawCharacters(bgCol, fgCol, lines, 8 * lines[0].Length, lines.Length * 16, true);
                     CenterText.Source = centerText;
-                    CenterText.Width = lines[0].Length * 4;
+                    CenterText.Width = lines[0].Length * 8;
                     lines = [Copyright, Trademark];
-                    var bottomText = WbssCommon.DrawCharacters(bgCol, fgCol, lines, 8 * lines[0].Length, lines.Length * 8);
+                    var bottomText = WbssCommon.DrawCharacters(bgCol, fgCol, lines, 8 * lines[0].Length, lines.Length * 16, true);
                     BottomText.Source = bottomText;
-                    BottomText.Width = lines[0].Length * 4;
+                    BottomText.Width = lines[0].Length * 8;
                     BgGrid.Background = new SolidColorBrush(bgCol);
                 });
             }).Start();
@@ -84,8 +84,18 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 }
             }
 
-
-            LogoTest.Source = BitmapSource.Create(outputWidth * 4, 36, 1.0, 1.0, PixelFormats.Indexed2, new BitmapPalette(colorPalette), pixels.ToArray(), outputWidth);
+            var doublePixels = new byte[outputWidth * 74];
+            for (int y = 0; y < 74 - 2; y+=2)
+            {
+                for (int x = 0; x < outputWidth; x++)
+                {
+                    var originalPixel = pixels[(y / 2) * outputWidth + x];
+                    doublePixels[y * outputWidth + x] = originalPixel;
+                    doublePixels[(y + 1) * outputWidth + x] = originalPixel;
+                }
+            }
+            LogoTest.Source = BitmapSource.Create(outputWidth * 4, 74, 1.0, 1.0, PixelFormats.Indexed2, new BitmapPalette(colorPalette), doublePixels.ToArray(), outputWidth);
+            LogoTest.Width = outputWidth * 8;
         }
     }
 }

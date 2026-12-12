@@ -6,20 +6,18 @@
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Simulators"
         mc:Ignorable="d" Background="Black" Foreground="White" Loaded="Window_Loaded"
         Title="Windows 1.x/2.x bootscreen simulator" Height="400" Width="640">
-    <Viewbox d:Stretch="Fill" Name="VBox"
-       SnapsToDevicePixels="True"
-       UseLayoutRounding="True"
-       RenderOptions.EdgeMode="Aliased"
-       RenderOptions.BitmapScalingMode="NearestNeighbor">
-        <Viewbox Stretch="Fill" Width="320" Height="200" VerticalAlignment="Center">
-            <Grid Width="320" Height="100" Name="BgGrid">
-                <Image Width="320" Height="18" Name="LogoTest"
-                   Stretch="Fill"
-                   HorizontalAlignment="Left" VerticalAlignment="Top"
-                   Margin="0, 17, 0, 0"></Image>
-                <Image Name="CenterText" Width="72" Height="8" Margin="0,15,0,0" Stretch="Fill"></Image>
-                <Image Name="BottomText" Width="255" Height="8" Stretch="Fill" VerticalAlignment="Bottom"></Image>
-            </Grid>
-        </Viewbox>
+    <Viewbox Stretch="Uniform" Name="VBox"
+           SnapsToDevicePixels="True"
+           UseLayoutRounding="True"
+           RenderOptions.EdgeMode="Unspecified"
+           RenderOptions.BitmapScalingMode="NearestNeighbor">
+        <Grid Width="640" Height="400" Name="BgGrid">
+            <Image Width="640" Height="74" Name="LogoTest"
+                Stretch="Fill"
+                HorizontalAlignment="Left" VerticalAlignment="Top"
+                Margin="0, 68, 0, 0"></Image>
+            <Image Name="CenterText" Width="144" Height="32" Margin="0,60,0,0" Stretch="Fill"></Image>
+            <Image Name="BottomText" Width="510" Height="32" Stretch="Fill" VerticalAlignment="Bottom"></Image>
+        </Grid>
     </Viewbox>
 </Window>

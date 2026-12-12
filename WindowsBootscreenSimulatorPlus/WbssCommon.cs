@@ -20,7 +20,8 @@ namespace WindowsBootscreenSimulatorPlus
 {
     public abstract class WbssCommon
     {
-        private static readonly Dictionary<char, bool[,]> letterCache = [];
+        private static DateTime NextAllowed = DateTime.Now;
+        private static Dictionary<char, bool[,]> letterCache = [];
         public static void ResetWindow(Window w, Size size)
         {
             var bck = w.WindowStyle;
@@ -103,6 +104,10 @@ namespace WindowsBootscreenSimulatorPlus
 
         public static void CheckKey(Window w, KeyEventArgs e)
         {
+            if (DateTime.Now < NextAllowed)
+            {
+                return;
+            }
             if (e.Key == Key.F2)
             {
                 if (w.FindName("VBox") is not Viewbox vb) return;
@@ -113,7 +118,11 @@ namespace WindowsBootscreenSimulatorPlus
                     InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
                     Title = "Save screenshot as.."
                 };
-                if (ofd.ShowDialog() != true) return;
+                if (ofd.ShowDialog() != true)
+                {
+                    NextAllowed = DateTime.Now + TimeSpan.FromSeconds(1);
+                    return;
+                }
                 ScreenShot(ofd.FileName, v);
             }
             if ((e.Key != Key.Escape) && (e.Key != Key.F7)) return;
@@ -123,6 +132,16 @@ namespace WindowsBootscreenSimulatorPlus
         public static void ScreenShot(string saveAs, Visual target)
         {
             Rect bounds = VisualTreeHelper.GetDescendantBounds(target);
+
+            var lastScale = BitmapScalingMode.HighQuality;
+            if (target is Grid w)
+            {
+                if (w.FindName("LogoTest") is Image img)
+                {
+                    lastScale = RenderOptions.GetBitmapScalingMode(img);
+                    RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.NearestNeighbor);
+                }
+            }
 
             RenderTargetBitmap renderTargetBitmap = new((int)bounds.Width, (int)bounds.Height, 96, 96, PixelFormats.Pbgra32);
             renderTargetBitmap.Render(target);
@@ -154,15 +173,24 @@ namespace WindowsBootscreenSimulatorPlus
                     MainIcon = TaskDialogIcon.Error
                 };
             }
+            if (target is Grid grd)
+            {
+                if (grd.FindName("LogoTest") is Image img)
+                {
+                    RenderOptions.SetBitmapScalingMode(img, lastScale);
+                }
+            }
             TaskDialog.Show(config);
+            NextAllowed = DateTime.Now + TimeSpan.FromSeconds(1);
         }
 
-        public static BitmapSource? DrawCharacters(Color background, Color foreground, string[] lines, int width, int height)
+        public static BitmapSource? DrawCharacters(Color background, Color foreground, string[] lines, int width, int height, bool doubleHeight = false)
         {
             letterCache.Clear();
             var pixels = new byte[width * height * 3];
             var threadCnt = Math.Min(Environment.ProcessorCount, 4); // a lot of threads can be slower in some cases, 4 threads seems to be a good balance
             var finishFlags = new bool[threadCnt + 1];
+            var lineHeight = doubleHeight ? 16 : 8;
             for (int i = 0; i < finishFlags.Length; i++)
             {
                 finishFlags[i] = false;
@@ -178,10 +206,10 @@ namespace WindowsBootscreenSimulatorPlus
                         var offsetX = (rawPixelIdx % width);
                         var offsetY = (rawPixelIdx / width);
                         var offsetX8 = offsetX % 8;
-                        var offsetY8 = offsetY % 8;
+                        var offsetY8 = offsetY % lineHeight;
                         try
                         {
-                            if (offsetY / 8 >= lines.Length || offsetX / 8 >= lines[offsetY / 8].Length || !GetLetter(lines[offsetY / 8][offsetX / 8])![offsetY8, offsetX8])
+                            if (offsetY / lineHeight >= lines.Length || offsetX / 8 >= lines[offsetY / lineHeight].Length || !GetLetter(lines[offsetY / lineHeight][offsetX / 8], doubleHeight)![offsetY8, offsetX8])
                             {
                                 pixels[i] = background.R;
                                 pixels[i + 1] = background.G;
@@ -222,8 +250,9 @@ namespace WindowsBootscreenSimulatorPlus
         }
 
 #pragma warning disable CS0162
-        public static bool[,]? GetLetter(char letter)
+        public static bool[,]? GetLetter(char letter, bool win1mode)
         {
+            var cHeight = win1mode ? 16 : 8;
             for (int e = 0; e < 20; e++)
             {
                 try
@@ -232,12 +261,23 @@ namespace WindowsBootscreenSimulatorPlus
                 }
                 catch (InvalidOperationException)
                 {
-                    Debug.WriteLine("[DEBUG] Failed to read from character cache!");
+                    Debug.WriteLine("[DEBUG] Cache is corrupt, resetting it - generation will take more time than usual");
+                    letterCache = [];
                 }
                 char originalLetter = letter;
                 char[] charset = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:,.+*()[]{}/\\-_!".ToCharArray();
                 var rawChars = Properties.Resources.NtChars;
-                bool[,] output = new bool[8, 8];
+                if (win1mode)
+                {
+                    var newChars = "";
+                    foreach (var l in rawChars.Split(Environment.NewLine))
+                    {
+                        newChars += l + Environment.NewLine;
+                        newChars += l + Environment.NewLine;
+                    }
+                    rawChars = newChars;
+                }
+                bool[,] output = new bool[cHeight, 8];
                 var offset = 0;
                 var lowerCase = char.IsLower(letter);
 
@@ -257,11 +297,11 @@ namespace WindowsBootscreenSimulatorPlus
                     offset = 0;
                     lowerCase = true;
                 }
-                for (int i = offset * 8; i < offset * 8 + 8; i++)
+                for (int i = offset * cHeight; i < offset * cHeight + cHeight; i++)
                 {
                     for (int j = 0; j < 8; j++)
                     {
-                        output[i - offset * 8, j] = rawChars.Split(Environment.NewLine)[i][j + (lowerCase ? 8 : 0)] == '#';
+                        output[i - offset * cHeight, j] = rawChars.Split(Environment.NewLine)[i][j + (lowerCase ? 8 : 0)] == '#';
                     }
                 }
                 try
@@ -269,7 +309,8 @@ namespace WindowsBootscreenSimulatorPlus
                     letterCache[originalLetter] = output;
                 } catch (InvalidOperationException)
                 {
-                    Debug.WriteLine("[DEBUG] Failed to write to character cache!");
+                    Debug.WriteLine("[DEBUG] Cache is corrupt, resetting it - generation will take more time than usual");
+                    letterCache = []; // these resets are a workaround for rare cache bugs
                 }
                 return output; // this line is what the warning surpression is for
             }
