@@ -10,8 +10,8 @@
 	  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 	  <PublishSingleFile>true</PublishSingleFile>
 	  <ApplicationIcon>Resources\logo.ico</ApplicationIcon>
-	  <AssemblyVersion>0.71.0.0</AssemblyVersion>
-	  <FileVersion>0.71.0.0</FileVersion>
+	  <AssemblyVersion>0.72.0.0</AssemblyVersion>
+	  <FileVersion>0.72.0.0</FileVersion>
 	  <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 	  <PackageReadmeFile>README.md</PackageReadmeFile>
 	  <PackageIcon>logo.png</PackageIcon>
@@ -26,16 +26,17 @@
 	  <UseWindowsForms>True</UseWindowsForms>
 	  <StartupObject>WindowsBootscreenSimulatorPlus.Program</StartupObject>
 	  <ApplicationManifest>app.manifest</ApplicationManifest>
-
   </PropertyGroup>
 
   <ItemGroup>
     <None Remove="Fonts\meiryo_boot.ttf" />
     <None Remove="Fonts\segoewp.ttf" />
+    <None Remove="Localization\splash_et-EE.png" />
     <None Remove="Resources\NtChars.txt" />
     <None Remove="Resources\slit.png" />
     <None Remove="Resources\slit2k.png" />
     <None Remove="Resources\slit2kServer.png" />
+    <None Remove="Resources\splash_test.et-EE.png" />
     <None Remove="Resources\splash_test.png" />
     <None Remove="Resources\Windows-2000-CopyProgress.png" />
     <None Remove="Resources\Windows-2000-Pro.png" />
@@ -77,12 +78,35 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Resources\splash_test.et-EE.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <SplashScreen Include="Resources\splash_test.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </SplashScreen>
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Localization\Images.et-EE.Designer.cs">
+      <DependentUpon>Images.et-EE.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Localization\Images.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Images.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Localization\Strings.et-EE.Designer.cs">
+      <DependentUpon>Strings.et-EE.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Localization\Strings.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Strings.resx</DependentUpon>
+    </Compile>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -96,6 +120,22 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="Localization\Images.et-EE.resx">
+      <LastGenOutput>Images.et-EE.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\Images.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Images.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\Strings.et-EE.resx">
+      <LastGenOutput>Strings.et-EE.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\Strings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

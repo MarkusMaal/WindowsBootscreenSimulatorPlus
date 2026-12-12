@@ -1,5 +1,7 @@
-﻿using System.Windows;
+﻿using System.IO;
+using System.Windows;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -12,6 +14,11 @@ namespace WindowsBootscreenSimulatorPlus
         public Splash()
         {
             InitializeComponent();
+            var bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.StreamSource = new MemoryStream(Localization.Images.splash_test);
+            bmp.EndInit();
+            SplashImg.Source = bmp;
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)

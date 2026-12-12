@@ -30,29 +30,35 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
         private void DisplayGradient()
         {
-            Dispatcher.Invoke(() =>
+            try
             {
-                for (var i = 0; i < Colors.Length; i++)
+                Dispatcher.Invoke(() =>
                 {
-                    Colors[i] = Color.FromArgb(OpacityArr?[i] ?? 0, Colors[i].R, Colors[i].G, Colors[i].B);
-                }
-                var gb = new LinearGradientBrush();
+                    for (var i = 0; i < Colors.Length; i++)
+                    {
+                        Colors[i] = Color.FromArgb(OpacityArr?[i] ?? 0, Colors[i].R, Colors[i].G, Colors[i].B);
+                    }
+                    var gb = new LinearGradientBrush();
 
-                gb.GradientStops.Add(new GradientStop(Colors[0], 0.0));
-                gb.GradientStops.Add(new GradientStop(Colors[0], 0.25));
-                gb.GradientStops.Add(new GradientStop(Colors[1], 0.25));
-                gb.GradientStops.Add(new GradientStop(Colors[1], 0.5));
-                gb.GradientStops.Add(new GradientStop(Colors[2], 0.5));
-                gb.GradientStops.Add(new GradientStop(Colors[2], 0.75));
-                gb.GradientStops.Add(new GradientStop(Colors[3], 0.75));
-                gb.GradientStops.Add(new GradientStop(Colors[3], 1.0));
-                for (int i = 0; i < 4; i++)
-                {
-                    if (FindName($"Segment{i+1}") is not Rectangle r) continue;
-                    r.Fill = new SolidColorBrush(Colors[i]);
-                }
-                ColorBars.Stroke = gb;
-            });
+                    gb.GradientStops.Add(new GradientStop(Colors[0], 0.0));
+                    gb.GradientStops.Add(new GradientStop(Colors[0], 0.25));
+                    gb.GradientStops.Add(new GradientStop(Colors[1], 0.25));
+                    gb.GradientStops.Add(new GradientStop(Colors[1], 0.5));
+                    gb.GradientStops.Add(new GradientStop(Colors[2], 0.5));
+                    gb.GradientStops.Add(new GradientStop(Colors[2], 0.75));
+                    gb.GradientStops.Add(new GradientStop(Colors[3], 0.75));
+                    gb.GradientStops.Add(new GradientStop(Colors[3], 1.0));
+                    for (int i = 0; i < 4; i++)
+                    {
+                        if (FindName($"Segment{i + 1}") is not Rectangle r) continue;
+                        r.Fill = new SolidColorBrush(Colors[i]);
+                    }
+                    ColorBars.Stroke = gb;
+                });
+            } catch (TaskCanceledException)
+            {
+                return;
+            }
         }
 
         private void Beta2474Fader()
@@ -97,11 +103,17 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             {
                 for (int x = 0; x < 503; x += 20)
                 {
-                    Thread.Sleep(SegmentDelay);
-                    Dispatcher.Invoke(() =>
+                    try
                     {
-                        HighlightImage.RenderTransform = new TranslateTransform(x, 0);
-                    });
+                        Thread.Sleep(SegmentDelay);
+                        Dispatcher.Invoke(() =>
+                        {
+                            HighlightImage.RenderTransform = new TranslateTransform(x, 0);
+                        });
+                    } catch (TaskCanceledException)
+                    {
+                        return;
+                    }
                 }
             }
         }

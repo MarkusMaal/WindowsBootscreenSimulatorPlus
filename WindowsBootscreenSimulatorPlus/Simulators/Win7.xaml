@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus"
         mc:Ignorable="d" WindowStyle="None" Loaded="Window_Loaded"
-        Title="Windows 7 Bootscreen Simulator" Width="1024" Height="768"
+        xmlns:localization="clr-namespace:WindowsBootscreenSimulatorPlus.Localization"
+        Title="{x:Static localization:Strings.TitlesWin7}" Width="1024" Height="768"
         Closing="Window_Closing">
     <Grid Background="Black">
         <Viewbox Stretch="Uniform" Name="VBox"

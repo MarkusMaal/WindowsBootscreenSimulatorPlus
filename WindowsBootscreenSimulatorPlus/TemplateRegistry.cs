@@ -676,6 +676,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Modern loading bar", true);
             newTemplate.HideValue("Modern loading bar");
             newTemplate.SetValue("Beta", true);
+            newTemplate.HideValue("Beta");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 11");

@@ -2,11 +2,14 @@
 using Octokit;
 using System.Data;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
+using System.Reflection.Metadata;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading.Channels;
 using System.Windows;
 using TaskDialogInterop;
 using TaskDialog = TaskDialogInterop.TaskDialog;
@@ -31,7 +34,8 @@ namespace WindowsBootscreenSimulatorPlus
             BoolFullscreen,
             BoolCursor,
             ScaleFilter,
-            Timeout
+            Timeout,
+            Language
         }
         /// <summary>
         /// Terminates the app if every window is closed (i.e. kills orphaned threads).
@@ -84,36 +88,24 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     if (maxVer > asmVer)
                     {
-                        TaskDialogOptions opt = new()
+                        if (!interactive)
                         {
-                            Owner = MainWindow,
-                            MainInstruction = "Update available",
-                            Content = $"There is a new version of Windows Bootscreen Simulator Plus ({maxVer.ToString(genericCulture)}) available.\r\n\r\nWhat's new?\r\n{changes}\r\n\r\nWould like to download it now?",
-                            CommonButtons = TaskDialogCommonButtons.YesNo,
-                            MainIcon = TaskDialogIcon.Information
-                        };
-                        if (TaskDialog.Show(opt).Result == TaskDialogSimpleResult.Yes)
-                        {
-                            var updater = new Updater()
+                            if (MainWindow is MainWindow mw)
                             {
-                                DownloadUrl = maxUrl,
-                                Background = MainWindow.Background
-                            };
-                            updater.Show();
-                            MainWindow.Close();
-                            updater.Closing += (_, _) =>
-                            {
-                                var exePath = System.Windows.Forms.Application.ExecutablePath;
-                                File.Move(exePath, "DELETE_ME");
-                                File.SetAttributes("DELETE_ME", FileAttributes.Hidden);
-                                File.Move("dload.dat", exePath);
-                                Process.Start(new ProcessStartInfo(exePath)
+                                mw.SnackBarMessage1.ActionClick += (sender, e) =>
                                 {
-                                    UseShellExecute = true,
-                                    Arguments = "/update"
+                                    mw.SnackBar1.IsActive = false;
+                                    UpdateNow(MainWindow, maxVer, maxUrl, changes, genericCulture);
+                                };
+                                mw.SnackBar1.IsActive = true;
+                                Task.Delay(8000).ContinueWith(_ =>
+                                {
+                                    Dispatcher.Invoke(() => mw.SnackBar1.IsActive = false);
                                 });
-                                Environment.Exit(0);
-                            };
+                            }
+                        } else
+                        {
+                            UpdateNow(MainWindow, maxVer, maxUrl, changes, genericCulture);
                         }
                     }
                     else if (interactive)
@@ -121,8 +113,8 @@ namespace WindowsBootscreenSimulatorPlus
                         TaskDialogOptions opt = new()
                         {
                             Owner = MainWindow,
-                            MainInstruction = "No updates available",
-                            Content = "This version of Windows Bootscreen Simulator Plus is up to date.",
+                            MainInstruction = Localization.Strings.NoUpdates,
+                            Content = Localization.Strings.UpToDate,
                             CommonButtons = TaskDialogCommonButtons.OK,
                             MainIcon = TaskDialogIcon.Information
                         };
@@ -144,9 +136,9 @@ namespace WindowsBootscreenSimulatorPlus
                     TaskDialogOptions opt = new()
                     {
                         Owner = MainWindow,
-                        MainInstruction = "Error checking for updates",
-                        Content = "Please try again later",
-                        FooterText = "API rate limit exceeded",
+                        MainInstruction = Localization.Strings.ErrorsUpdateCheckHeader,
+                        Content = Localization.Strings.ErrorsTryAgain,
+                        FooterText = Localization.Strings.ErrorsApiQuota,
                         CommonButtons = TaskDialogCommonButtons.OK,
                         MainIcon = TaskDialogIcon.Error
                     };
@@ -167,14 +159,51 @@ namespace WindowsBootscreenSimulatorPlus
                     TaskDialogOptions opt = new()
                     {
                         Owner = MainWindow,
-                        MainInstruction = "Error checking for updates",
-                        Content = "Make sure you are connected to a network and have access to the internet.",
+                        MainInstruction = Localization.Strings.ErrorsUpdateCheckHeader,
+                        Content = Localization.Strings.ErrorsNoInternet,
                         FooterText = ex.Source + ": " + ex.Message,
                         CommonButtons = TaskDialogCommonButtons.OK,
                         MainIcon = TaskDialogIcon.Error
                     };
                     TaskDialog.Show(opt);
                 });
+            }
+        }
+
+        private static void UpdateNow(Window MainWindow, double maxVer, string maxUrl, string changes, CultureInfo genericCulture)
+        {
+
+            
+            TaskDialogOptions opt = new()
+            {
+                Owner = MainWindow,
+                MainInstruction = Localization.Strings.UpdateAvailable,
+                Content = string.Format(Localization.Strings.UpdateMessage, maxVer.ToString(genericCulture), changes),
+                CommonButtons = TaskDialogCommonButtons.YesNo,
+                MainIcon = TaskDialogIcon.Information
+            };
+            if (TaskDialog.Show(opt).Result == TaskDialogSimpleResult.Yes)
+            {
+                var updater = new Updater()
+                {
+                    DownloadUrl = maxUrl,
+                    Background = MainWindow.Background
+                };
+                updater.Show();
+                MainWindow.Close();
+                updater.Closing += (_, _) =>
+                {
+                    var exePath = System.Windows.Forms.Application.ExecutablePath;
+                    File.Move(exePath, "DELETE_ME");
+                    File.SetAttributes("DELETE_ME", FileAttributes.Hidden);
+                    File.Move("dload.dat", exePath);
+                    Process.Start(new ProcessStartInfo(exePath)
+                    {
+                        UseShellExecute = true,
+                        Arguments = "/update"
+                    });
+                    Environment.Exit(0);
+                };
             }
         }
 
@@ -193,21 +222,8 @@ namespace WindowsBootscreenSimulatorPlus
                         TaskDialogOptions fileErr = new()
                         {
                             Owner = MainWindow,
-                            MainInstruction = "Command line arguments",
-                            Content = """
-                            /? - Show command line arguments
-                            /ns - Disable splash screen
-                            /f [filename] - Template file to load (/f is optional if other arguments are omitted)
-                            /s [index] - Simulate bootscreen at the specified index
-                            /bs - Stretch boot screen (only used if running with /s flag)
-                            /bn - 1:1 scale boot screen (only used if running with /s flag)
-                            /bf - Enable full screen mode (only used if running with /s flag)
-                            /bh - Hide cursor (only used if running with /s flag)
-                            /bm - Blank secondary displays (only used if running with /s flag)
-                            /de - Disable easter eggs (only used if running with /s flag)
-                            /filter - Specify scale filtering mode (requires /s flag, valid values include: NearestNeighbor, HighQuality)
-                            /t [milliseconds] - Close the simulator after specified amount of time (required /s flag)
-                            """,
+                            MainInstruction = Localization.Strings.CliArgsHeader,
+                            Content = Localization.Strings.CliArgs,
                             CommonButtons = TaskDialogCommonButtons.OK,
                             MainIcon = TaskDialogIcon.Information
                         };
@@ -239,6 +255,9 @@ namespace WindowsBootscreenSimulatorPlus
                     case "/bm":
                         UserPreferences.Bools["Blank secondary monitors"] = true;
                         break;
+                    case "/lang":
+                        context = ArgTypes.Language;
+                        break;
                     case "/bf":
                         UserPreferences.Bools["Fullscreen"] = true;
                         break;
@@ -257,6 +276,16 @@ namespace WindowsBootscreenSimulatorPlus
                     default:
                         switch (context)
                         {
+                            case ArgTypes.Language:
+                                try
+                                {
+                                    CultureInfo.CurrentCulture = new CultureInfo(arg);
+                                    CultureInfo.CurrentUICulture = new CultureInfo(arg);
+                                } catch (CultureNotFoundException)
+                                {
+                                    ShowError(Localization.Strings.ErrorsBadLanguage);
+                                }
+                                break;
                             case ArgTypes.FileName:
                                 try
                                 {
@@ -271,7 +300,7 @@ namespace WindowsBootscreenSimulatorPlus
                                     simIdx = value;
                                     break;
                                 }
-                                ShowError("Simulator value was not in the valid range");
+                                ShowError(Localization.Strings.ErrorsBadSimulatorRange);
                                 break;
                             case ArgTypes.ScaleFilter:
                                 UserPreferences.Enums["Scale filtering"] = arg == "NearestNeighbor" ? UserPreferences.ScaleFilter.NearestNeighbor : arg == "HighQuality" ? UserPreferences.ScaleFilter.HighQuality : UserPreferences.ScaleFilter.Auto;
@@ -282,7 +311,7 @@ namespace WindowsBootscreenSimulatorPlus
                                     autoClose = v2;
                                     break;
                                 }
-                                ShowError("Timeout value was not in the valid range");
+                                ShowError(Localization.Strings.ErrorsTimeoutRange);
                                 break;
                         }
                         break;
@@ -323,7 +352,7 @@ namespace WindowsBootscreenSimulatorPlus
                                 TaskDialogOptions opt = new()
                                 {
                                     Owner = MainWindow,
-                                    MainInstruction = "Update successful",
+                                    MainInstruction = Localization.Strings.UpdateSuccess,
                                     CommonButtons = TaskDialogCommonButtons.OK,
                                     MainIcon = TaskDialogIcon.Information
                                 };
@@ -341,7 +370,7 @@ namespace WindowsBootscreenSimulatorPlus
             TaskDialogOptions fileErr = new()
             {
                 Owner = MainWindow,
-                MainInstruction = "Error",
+                MainInstruction = Localization.Strings.ErrorGeneric,
                 Content = message,
                 CommonButtons = TaskDialogCommonButtons.OK,
                 MainIcon = TaskDialogIcon.Error
@@ -363,7 +392,7 @@ namespace WindowsBootscreenSimulatorPlus
 
             if (!File.Exists(arg))
             {
-                ShowError("The file specified does not exist");
+                ShowError(Localization.Strings.FileNotExists);
                 return;
             }
             var content = "";
@@ -396,19 +425,19 @@ namespace WindowsBootscreenSimulatorPlus
                 var onlineSum = SHA256.HashData(buffer);
                 if (!onlineSum.SequenceEqual(offlineSum))
                 {
-                    throw new InvalidDataException("Incorrect SHA256 checksum. The file may be corrupt or created with a newer version of Windows Bootscreen Simulator Plus.\r\n\r\nMinimum version: " + majorVer + "." + minorVer);
+                    throw new InvalidDataException(string.Format(Localization.Strings.ErrorsBadSha, majorVer, minorVer));
                 }
                 if (majorVer > Assembly.GetExecutingAssembly().GetName().Version?.Major)
                 {
-                    throw new NotImplementedException("This file was created for a newer version of Windows Bootscreen Simulator Plus and it's incompatible with this release.\r\n\r\nMinimum version: " + majorVer + "." + minorVer);
+                    throw new NotImplementedException(string.Format(Localization.Strings.ErrorsIncompatible, majorVer, minorVer));
                 }
                 if (minorVer > Assembly.GetExecutingAssembly().GetName().Version?.Minor)
                 {
                     TaskDialogOptions compWarnConfig = new()
                     {
                         Owner = MainWindow,
-                        MainInstruction = "Warning",
-                        Content = $"The file was created for a newer version of Windows Bootscreen Simulator Plus than you're currently using. You may try to open it, but it will be missing features present in newer versions of Windows Bootscreen Simulator Plus. Are you sure you want to continue?\r\n\r\nMinimum version: {majorVer}.{minorVer}",
+                        MainInstruction = Localization.Strings.WarningGeneric,
+                        Content = string.Format(Localization.Strings.WarningGeneric, majorVer, minorVer),
                         CommonButtons = TaskDialogCommonButtons.YesNo,
                         MainIcon = TaskDialogIcon.Warning
                     };
@@ -436,7 +465,7 @@ namespace WindowsBootscreenSimulatorPlus
                 }
                 if (content.Length != jsonLength)
                 {
-                    throw new InvalidDataException("JSON data length is invalid");
+                    throw new InvalidDataException(Localization.Strings.ErrorsJsonLength);
                 }
                 ofs.Close();
             }

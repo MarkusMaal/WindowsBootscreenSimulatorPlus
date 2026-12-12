@@ -1,5 +1,6 @@
 ﻿
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Text.Json.Serialization;
 using System.Windows;
@@ -37,6 +38,91 @@ namespace WindowsBootscreenSimulatorPlus
             WindowsWhistler,
             Windows7BetaM2,
             Windows7BetaM3
+        }
+
+        private static Dictionary<string, Dictionary<string, string>> Translations { get; } = new()
+        {
+            {"et-EE", new()
+                {
+                    {"Frame delay (ms)", "Kaadri viivis (ms)" },
+                    {"Background", "Tagaplaan" },
+                    {"Foreground", "Esiplaan" },
+                    {"Operating system", "Operatsioonisüsteem" },
+                    {"Version", "Versioon" },
+                    {"Version (Premiere)", "Versioon (esiväljaanne)" },
+                    {"Copyright", "Autoriõigus" },
+                    {"Trademark", "Kaubamärk" },
+                    {"386 version", "386 versioon" },
+                    {"Operating system (386)", "Operatsioonisüsteem (386)" },
+                    {"Graphic", "Graafika" },
+                    {"Final beta frame delay (ms)", "Viimase beeta kaadri viivis (ms)" },
+                    {"Frame step (pixels)", "Kaadri samm (pikslites)" },
+                    {"OS information", "Info OS kohta" },
+                    {"Computer information", "Info arvuti kohta" },
+                    {"Slit (", "Pilu (" },
+                    {"Slit animation duration (ms)", "Pilu animatsiooni kestus (ms)" },
+                    {"Progress bar offset", "Laadimisriba nihe" },
+                    {"Progress", "Edenemine" },
+                    {"fast boot", "kiirkäivitus" },
+                    {"Fast boot", "Kiirkäivitus" },
+                    {"Throbber frame delay (ms)", "Laadimisriba kaadri viivis (ms)" },
+                    {"Throbber", "Laadimisriba" },
+                    {"Fade frame delay (ms)", "Hajumise kaadri viivis (ms)" },
+                    {"Fade-in frame delay (ms)", "Sisse hajumise kaadri viivis (ms)" },
+                    {"Fade-out frame delay (ms)", "Välja hajumise kaadri viivis (ms)" },
+                    {"Segment frame delay (ms)", "Segmendi kaadri viivis (ms)" },
+                    {"Segment fade offset (ms)", "Segmendi hajumise nihe (ms)" },
+                    {"Segment (red)", "Segment (punane)" },
+                    {"Segment (green)", "Segment (roheline)" },
+                    {"Segment (blue)", "Segment (sinine)" },
+                    {"Segment (yellow)", "Segment (kollane)" },
+                    {"Simulate fade-in", "Sisse hajumise simuleerimine" },
+                    {"Simulate fade-out", "Välja hajumise simuleerimine" },
+                    {"Vertical throbber margin", "Vertikaalne laadimisriba veeris" },
+                    {"Horizontal throbber margin", "Horisontaalne laadimisriba veeris" },
+                    {"Segment count", "Segmentide arv" },
+                    {"olive", "oliivroheline" },
+                    {"silver", "hõbe" },
+                    {"frame:", "kaader:" },
+                    {"full:", "täis:" },
+                    {"Frame count", "Kaadrite arv" },
+                    {"Frame width", "Kaadri laius" },
+                    {"Frame height", "Kaadri kõrgus" },
+                    {"Autoclose", "Automaatne sulgemine" },
+                    {"Play startup sound", "Esita käivitusheli" },
+                    {"Resume from hibernation", "Talveunest ärkamine" },
+                    {"Startup text", "Käivitumise tekst" },
+                    {"Resuming text", "Taastumise tekst" },
+                    {"Bottom text font", "Alumise teksti font" },
+                    {"Center text font", "Keskmise teksti font" },
+                    {"Copyright font", "Autoriõiguse font" },
+                    {"Progress bar", "Edenemisriba" },
+                    {"glow", "kuma" },
+                    {"Secondary", "Teisejärguline" },
+                    {"Loop start frame", "Tsükli esimene kaader" },
+                    {"Initial delay (ms)", "Algviivis (ms)" },
+                    {"Loading bar size", "Laadimisriba suurus" },
+                    {"Logo offset", "Logo nihe" },
+                    {"Logo size", "Logo suurus" },
+                    {"Line thickness", "Joone paksus" },
+                    {"Enable BGRT", "Kasuta BGRT-d" },
+                    {"Logo gradient A", "Logo üleminek A" },
+                    {"Logo gradient B", "Logo üleminek B" },
+                    {"Modern loading bar", "Kasuta moodsat laadimisriba" },
+                    {"Shading", "Varjud" },
+                    {"Simulate Bootskin throbber", "Bootskin'i laadimisriba simuleerimine" },
+                }
+            }
+        };
+
+        public static string TranslateString(string input)
+        {
+            var output = input;
+            if (!Translations.TryGetValue(CultureInfo.CurrentCulture.Name, out var value1))
+                return input;
+            foreach (var str in value1)
+                output = output.Replace(str.Key, str.Value);
+            return output;
         }
 
         [JsonInclude]
@@ -154,14 +240,14 @@ namespace WindowsBootscreenSimulatorPlus
         {
             return key switch
             {
-                "Enable BGRT" => "Shows a custom logo instead of the default Windows logo",
-                "Simulate fade-in" => "Fades in the boot screen when first starting it",
-                "Simulate fade-out" => "Fades out the boot screen when closing it",
-                "Fast boot" => "Uses a different colored progress bar and also speeds up the boot progress",
-                "Autoclose" => "Closes the boot screen once finished",
-                "Play startup sound" => "Plays a sound during the animation",
-                "Resume from hibernation" => "Uses a different variant of the boot screen that is normally displayed when a computer wakes up from hibernation",
-                "Modern loading bar" => "Newer builds of Windows 11 have a different loading bar on the boot screen",
+                "Enable BGRT" => Localization.Strings.TooltipBgrt,
+                "Simulate fade-in" => Localization.Strings.TooltipFadeIn,
+                "Simulate fade-out" => Localization.Strings.TooltipFadeOut,
+                "Fast boot" => Localization.Strings.TooltipFastBoot,
+                "Autoclose" => Localization.Strings.TooltipAutoclose,
+                "Play startup sound" => Localization.Strings.TooltipSound,
+                "Resume from hibernation" => Localization.Strings.TooltipResume,
+                "Modern loading bar" => Localization.Strings.TooltipModern,
                 _ => null
             };
         }
@@ -724,7 +810,7 @@ namespace WindowsBootscreenSimulatorPlus
                             Content = "This simulator has not been implemented in this version of Windows Bootscreen Simulator Plus",
                             CustomButtons = ["OK"],
                             MainIcon = TaskDialogIcon.Error,
-                            Title = "Windows Bootscreen Simulator Plus"
+                            Title = Localization.Strings.ProgramName
                         };
                         TaskDialog.Show(config);
                         return null;

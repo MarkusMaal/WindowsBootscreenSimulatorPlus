@@ -31,7 +31,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 var cb = new CheckBox()
                 {
                     IsChecked = up.Bools[key],
-                    Content = key,
+                    Content = UserPreferences.TranslateString(key),
                     ToolTip = tip
                 };
                 cb.Checked += (_, _) => up.Bools[key] = cb.IsChecked ?? false;
@@ -49,7 +49,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 var humanNames = UserPreferences.HumanizeEnumValues(up.Enums[key].GetType());
                 RootStackPanel.Children.Add(new Label()
                 {
-                    Content = key,
+                    Content = UserPreferences.TranslateString(key),
                     VerticalAlignment = VerticalAlignment.Center,
                     Foreground = Foreground
                 });
@@ -61,7 +61,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                     var rb = new RadioButton()
                     {
                         IsChecked = Convert.ToInt32(up.Enums[key]) == i,
-                        Content = humanNames[i],
+                        Content = UserPreferences.TranslateString(humanNames[i]),
                         ToolTip = tip
                     };
                     var t = up.Enums[key].GetType();

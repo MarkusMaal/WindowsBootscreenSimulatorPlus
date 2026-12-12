@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Simulators"
         mc:Ignorable="d" Background="Black" Loaded="Window_Loaded" Closing="Window_Closing"
-        Title="Windows Whistler bootscreen simulator" Height="480" Width="640">
+        xmlns:localization="clr-namespace:WindowsBootscreenSimulatorPlus.Localization"
+        Title="{x:Static localization:Strings.TitlesWinWhistler}" Height="480" Width="640">
     <Viewbox d:Stretch="Fill" Name="VBox"
        SnapsToDevicePixels="True"
        UseLayoutRounding="True"

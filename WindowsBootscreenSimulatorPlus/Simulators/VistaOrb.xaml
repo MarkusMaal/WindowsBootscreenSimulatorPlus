@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Simulators"
         mc:Ignorable="d" Background="Black" Closing="Window_Closing"
-        Title="Windows Vista startup orb animation simulator" Height="768" Width="1024" Loaded="Window_Loaded">
+        xmlns:localization="clr-namespace:WindowsBootscreenSimulatorPlus.Localization"
+        Title="{x:Static localization:Strings.TitlesVistaOrb}" Height="768" Width="1024" Loaded="Window_Loaded">
 
     <Viewbox Stretch="Uniform" Name="VBox"
      SnapsToDevicePixels="True"

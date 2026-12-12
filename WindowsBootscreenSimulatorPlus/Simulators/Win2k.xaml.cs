@@ -138,7 +138,13 @@ namespace WindowsBootscreenSimulatorPlus
                             // first frame
                             if (BetaBar.Source is BitmapImage bmp)
                             {
-                                bmp.CopyPixels(rawPixels, stride, 0);
+                                try
+                                {
+                                    bmp.CopyPixels(rawPixels, stride, 0);
+                                } catch (ObjectDisposedException)
+                                {
+                                    return;
+                                }
                             }
                             // all other frames
                             else if (BetaBar.Source is BitmapSource bmpS)

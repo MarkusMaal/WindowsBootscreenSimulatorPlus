@@ -49,7 +49,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             SelectedPresetLabel.SetValue(Grid.ColumnSpanProperty, 1);
             if (SelectedProgressTemplate.Items.Count > 1)
             {
-                SelectedPresetLabel.Content = "Selected preset:";
+                SelectedPresetLabel.Content = string.Format(Localization.Strings.ProgressBarsSel, "");
                 return;
             }
             SelectedProgressTemplate.Visibility = Visibility.Collapsed;
@@ -57,10 +57,10 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             SelectedPresetLabel.SetValue(Grid.ColumnSpanProperty, 2);
             if (SelectedProgressTemplate.Items.Count == 0)
             {
-                SelectedPresetLabel.Content = "Not available";
+                SelectedPresetLabel.Content = Localization.Strings.ProgressBarsNa;
                 return;
             }
-            SelectedPresetLabel.Content = $"Selected preset: {SelectedProgressTemplate.SelectedItem.ToString()}";
+            SelectedPresetLabel.Content = string.Format(Localization.Strings.ProgressBarsSel, SelectedProgressTemplate.SelectedItem.ToString());
         }
 
         private void ReloadSelection()

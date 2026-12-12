@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus"
         mc:Ignorable="d" WindowStyle="None" Loaded="Window_Loaded" Background="Black"
-        Title="Windows 8.x/10 Bootscreen Simulator" Height="768" Width="1024"
+        xmlns:localization="clr-namespace:WindowsBootscreenSimulatorPlus.Localization"
+        Title="{x:Static localization:Strings.TitlesWin10}"  Height="768" Width="1024"
         Closing="Window_Closing" 
         DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Viewbox Stretch="Uniform" Name="VBox"

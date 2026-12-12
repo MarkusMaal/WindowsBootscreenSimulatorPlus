@@ -14,6 +14,7 @@ namespace WindowsBootscreenSimulatorPlus
         public Updater()
         {
             InitializeComponent();
+            Title = Localization.Strings.TitlesUpdater;
         }
 
         public void DownloadFile(string urlAddress, string location)
@@ -26,9 +27,9 @@ namespace WindowsBootscreenSimulatorPlus
                     Dispatcher.Invoke(() =>
                     {
                         if (!this.IsVisible) return;
-                        ProgressLabel.Content = $"Downloading update ({(int)Math.Round(progressPercentage ?? 0.0, 0)}% complete)";
+                        ProgressLabel.Content = string.Format(Localization.Strings.UpdaterProgress, (int)Math.Round(progressPercentage ?? 0.0, 0));
                         DownloadProgress.Value = progressPercentage ?? 0;
-                        BottomLabel.Content = $"{GetFriendlySize(totalBytesDownloaded)} downloaded";
+                        BottomLabel.Content = string.Format(Localization.Strings.UpdaterDownloaded, GetFriendlySize(totalBytesDownloaded));
                     });
                 };
                 await client.StartDownload();

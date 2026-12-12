@@ -1,0 +1,525 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>Teave</value>
+  </data>
+  <data name="AboutCompany" xml:space="preserve">
+    <value>Markuse tarkvara</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Tööriist, mis võimaldab kasutajal simuleerida erinevaid buutimisekraane operatsioonsüsteemist Microsoft Windows.</value>
+  </data>
+  <data name="AboutLegal" xml:space="preserve">
+    <value>Kaubamärgid ja autoriõigused erinevate logode ja graafikate jaoks kuuluvad nende vastavatele omanikele. Sellel programmil PUUDUB IGASUGUNE GARANTII ja seda pakutakse NII NAGU ON.</value>
+  </data>
+  <data name="AboutThanks" xml:space="preserve">
+    <value>Eriline tänu Jeffrey Bush'ile (coderforlife), kes avaldas Windows 7 buutimisanimatsiooni BMPde jadana ja betawiki.net-ile, kus dokumenteeriti informatsiooni erinevate buutimisekraanide kohta!</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Versioon:</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Lisa</value>
+  </data>
+  <data name="ButtonClearAll" xml:space="preserve">
+    <value>Tühjenda kõik</value>
+  </data>
+  <data name="ButtonDefaults" xml:space="preserve">
+    <value>Taasta vaikesätted</value>
+  </data>
+  <data name="ButtonDeselect" xml:space="preserve">
+    <value>Tühista valik</value>
+  </data>
+  <data name="ButtonExport" xml:space="preserve">
+    <value>Ekspordi</value>
+  </data>
+  <data name="ButtonImport" xml:space="preserve">
+    <value>Impordi</value>
+  </data>
+  <data name="ButtonModify" xml:space="preserve">
+    <value>Muuda</value>
+  </data>
+  <data name="ButtonRemove" xml:space="preserve">
+    <value>Eemalda</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Otsi värskendusi</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Laadi alla</value>
+  </data>
+  <data name="FileNotExists" xml:space="preserve">
+    <value>Faili ei eksisteeri</value>
+  </data>
+  <data name="DropOk" xml:space="preserve">
+    <value>Viska siia, et see fail importida</value>
+  </data>
+  <data name="DropUnsupported" xml:space="preserve">
+    <value>Failitüüpi ei toetata</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nimi</value>
+  </data>
+  <data name="NoUpdates" xml:space="preserve">
+    <value>Värskendusi pole saadaval</value>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>Eelistused</value>
+  </data>
+  <data name="ProgramName" xml:space="preserve">
+    <value>Windows Buutimisekraani Simulaator Pluss</value>
+  </data>
+  <data name="ProgressBars" xml:space="preserve">
+    <value>Edenemisribad</value>
+  </data>
+  <data name="ProgressBarsCount" xml:space="preserve">
+    <value>Kokku:</value>
+  </data>
+  <data name="ProgressBarsDelay" xml:space="preserve">
+    <value>Viivis (ms)</value>
+  </data>
+  <data name="ProgressBarsNa" xml:space="preserve">
+    <value>Pole saadaval</value>
+  </data>
+  <data name="ProgressBarsSel" xml:space="preserve">
+    <value>Valitud eelseadistus: {0}</value>
+  </data>
+  <data name="Registry" xml:space="preserve">
+    <value>Registrid</value>
+  </data>
+  <data name="ReportBug" xml:space="preserve">
+    <value>Teavita veast</value>
+  </data>
+  <data name="Simulator" xml:space="preserve">
+    <value>Simulaator</value>
+  </data>
+  <data name="SimulatorFloatRandom" xml:space="preserve">
+    <value>Simuleeri juhuslikku buutimisekraani</value>
+  </data>
+  <data name="SimulatorFloatSimulate" xml:space="preserve">
+    <value>Simuleeri seda käivitusekraani</value>
+  </data>
+  <data name="Templates" xml:space="preserve">
+    <value>Mallid</value>
+  </data>
+  <data name="TemplatesAdd" xml:space="preserve">
+    <value>Lisa uus</value>
+  </data>
+  <data name="TemplatesAddBase" xml:space="preserve">
+    <value>Baseerub mallil</value>
+  </data>
+  <data name="TemplatesAddImport" xml:space="preserve">
+    <value>Impordi käivitusekraan</value>
+  </data>
+  <data name="TemplatesAddManual" xml:space="preserve">
+    <value>Vali simulaator käsitsi</value>
+  </data>
+  <data name="TitleImportBootscreen" xml:space="preserve">
+    <value>Impordi käivitusekraan</value>
+  </data>
+  <data name="TooltipAuto" xml:space="preserve">
+    <value>Automaatselt vali parim valik olukorrast sõltuvalt</value>
+  </data>
+  <data name="TooltipAutoclose" xml:space="preserve">
+    <value>Sulgeb buutimisekraani selle lõppemisel</value>
+  </data>
+  <data name="TooltipBeta" xml:space="preserve">
+    <value>Peidab beetaversioonid "Simulaator"vahekaardil</value>
+  </data>
+  <data name="TooltipBgrt" xml:space="preserve">
+    <value>Kuvab kohandatud logo tavalise Windowsi logo asemel</value>
+  </data>
+  <data name="TooltipBlank" xml:space="preserve">
+    <value>Kui mitu monitori on kasutusel täisekraanirežiimis, muudab see seadistus teised monitorid mustaks nagu päriselt buutimise käigus</value>
+  </data>
+  <data name="TooltipCursor" xml:space="preserve">
+    <value>Väljalülitamisel peidetakse kursor automaatselt simulaatori aknas</value>
+  </data>
+  <data name="TooltipEgue" xml:space="preserve">
+    <value>Lülitab sisse peidetud funktsionaalsuse (mõjutab jõudlust veidi)</value>
+  </data>
+  <data name="TooltipFadeIn" xml:space="preserve">
+    <value>Hajutab alguses käivitusekraani</value>
+  </data>
+  <data name="TooltipFadeOut" xml:space="preserve">
+    <value>Hajutab sulgemisel käivitusekraani</value>
+  </data>
+  <data name="TooltipFastBoot" xml:space="preserve">
+    <value>Kasutab teist värvi edenemisriba ja samuti kiirendab buutimise protsessi</value>
+  </data>
+  <data name="TooltipFill" xml:space="preserve">
+    <value>Venitab buutimisekraani täites terve ekraani</value>
+  </data>
+  <data name="TooltipFullscreen" xml:space="preserve">
+    <value>Kasuta tervet ekraani simulaatorite jaoks ühe akna asemel</value>
+  </data>
+  <data name="TooltipHighQuality" xml:space="preserve">
+    <value>Kasutab lineaarset skaleerimist, mis ei ole nii piksline, kuid on udusem</value>
+  </data>
+  <data name="TooltipModern" xml:space="preserve">
+    <value>Uuemad Windows 11 järgud kasutavad teistsugust laadimisriba buutimisekraanil</value>
+  </data>
+  <data name="TooltipNearest" xml:space="preserve">
+    <value>Kasutab pikselleeritud skaleerimist</value>
+  </data>
+  <data name="TooltipNoStretch" xml:space="preserve">
+    <value>Kasutab 1:1 skaalat buutimisekraani jaoks</value>
+  </data>
+  <data name="TooltipResume" xml:space="preserve">
+    <value>Kasutab teistsugust variatsiooni buutimisekraanist, mida tavaliselt kuvatakse siis, kui arvuti ärkab talveunest</value>
+  </data>
+  <data name="TooltipSound" xml:space="preserve">
+    <value>Mängib heli animatsiooni käigus</value>
+  </data>
+  <data name="TooltipTooltips" xml:space="preserve">
+    <value>Kuvab sellised nõuanded erinevate kasutajaliidese elementidel hooverdamisel</value>
+  </data>
+  <data name="TooltipUniform" xml:space="preserve">
+    <value>Suurendab buutimisekraani ilma seda venitamata</value>
+  </data>
+  <data name="TooltipUpdates" xml:space="preserve">
+    <value>Anna märku, kui uus versioon on saadaval</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Tüüp</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Värskendus saadaval</value>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>See Windowsi Buutimisekraani Simulaator Pluss versioon on ajakohane.</value>
+  </data>
+  <data name="DropFolder" xml:space="preserve">
+    <value>Kaustasid ei ole võimalik importida</value>
+  </data>
+  <data name="DropMulti" xml:space="preserve">
+    <value>Mitut faili ei ole võimalik importida</value>
+  </data>
+  <data name="DropUnknown" xml:space="preserve">
+    <value>Ei tunne visatud objekti</value>
+  </data>
+  <data name="DropUnknownData" xml:space="preserve">
+    <value>Ei tunne vistatud andmetüüpi</value>
+  </data>
+  <data name="ErrorsGraphicReplacement" xml:space="preserve">
+    <value>Graafika asendamine nurjus. Olge kindlad, et imporditud kujutis oleks õigete mõõtmetega ning see pole rikutud!</value>
+  </data>
+  <data name="HeaderGraphicReplace" xml:space="preserve">
+    <value>Graafika asendamine</value>
+  </data>
+  <data name="ButtonReplace" xml:space="preserve">
+    <value>Asenda</value>
+  </data>
+  <data name="ButtonChange" xml:space="preserve">
+    <value>Muuda</value>
+  </data>
+  <data name="ErrorsUpdateCheckHeader" xml:space="preserve">
+    <value>Värskenduste otsimine nurjus</value>
+  </data>
+  <data name="ErrorsTryAgain" xml:space="preserve">
+    <value>Palun proovige hiljem uuesti</value>
+  </data>
+  <data name="ErrorsApiQuota" xml:space="preserve">
+    <value>API kvoot ületati</value>
+  </data>
+  <data name="ErrorsNoInternet" xml:space="preserve">
+    <value>Veenduge, et arvuti oleks võrguühenduses ning ligipääs internetti oleks saadaval.</value>
+  </data>
+  <data name="UpdateMessage" xml:space="preserve">
+    <value>Uus Windowsi Buutimisekraani Simulaator Plussi versioon ({0}) on saadaval.
+
+Mis on uut?
+{1}
+
+Kas soovite selle kohe alla laadida?</value>
+  </data>
+  <data name="CliArgs" xml:space="preserve">
+    <value>/? - Kuva käsurea argumendid
+/ns - Keela laadimisgraafika
+/f [faili nimi] - Malli fail, mida laadida (/f on valikuline kui teised argumendid puuduvad)
+/s [indeks] - Simuleeri buutimisekraan, mis asub määratud indeksis
+/bs - Venita buutimisekraani (ainult /s sildiga)
+/bn - 1:1 skaala (ainult /s sildiga)
+/bf - Täisekraanirežiim (ainult /s sildiga)
+/bh - Peida kursor (ainult /s sildiga)
+/bm - Tühjenda teised monitorid (ainult /s sildiga)
+/de - Keela easter egg-id (ainult /s sildiga)
+/filter - Määra skaala filtreerimise režiim (ainult /s sildiga, sobivad väärtused on: NearestNeighbor, HighQuality)
+/t [millisekundid] - Sulgeb simulaatori pärast määratud ajavahemikku (ainult /s sildiga)
+/lang - Set a specific language for the application</value>
+  </data>
+  <data name="CliArgsHeader" xml:space="preserve">
+    <value>Käsurea argumendid</value>
+  </data>
+  <data name="ErrorsBadLanguage" xml:space="preserve">
+    <value>Keel pole saadaval</value>
+  </data>
+  <data name="ErrorsBadSimulatorRange" xml:space="preserve">
+    <value>Simulaatori väärtus ei ole sobivas vahemikus</value>
+  </data>
+  <data name="ErrorsTimeoutRange" xml:space="preserve">
+    <value>Ajalõpu väärtus ei olnud sobivas vahemikus</value>
+  </data>
+  <data name="UpdateSuccess" xml:space="preserve">
+    <value>Värskendamine õnnestus</value>
+  </data>
+  <data name="ErrorGeneric" xml:space="preserve">
+    <value>Viga</value>
+  </data>
+  <data name="ErrorsJsonLength" xml:space="preserve">
+    <value>JSONi suurus ei ole õige</value>
+  </data>
+  <data name="WarningGeneric" xml:space="preserve">
+    <value>Hoiatus</value>
+  </data>
+  <data name="WarningOldVersion" xml:space="preserve">
+    <value>See fail loodi uuema versiooni jaoks võrreldes selle Windowsi Buutimisekraani Simulaaotr Pluss versiooniga, mida te parasjagu kasutate. Te võite proovida seda avada, kuid funktsioonid, mis on saadaval uuemates versioonides ei pruugi olla saadaval. Kas olete kindel, et soovite jätkata?
+
+Minimaalne versioon: {0}.{1}</value>
+  </data>
+  <data name="ErrorsBadSha" xml:space="preserve">
+    <value>Vale SHA256 kontrollsumma. Fail võib olla rikutud või loodud uuema Windowsi Buutimisekraani Simulaator Plussi versiooniga.
+
+Minimaalne versioon: {0}.{1}</value>
+  </data>
+  <data name="ErrorsIncompatible" xml:space="preserve">
+    <value>See fail loodi uuema Windowsi Buutimisekraani Simulaator Pluss versiooniga ja ei ühildu selle väljaandega.
+
+Minimaalne versioon: {0}.{1}</value>
+  </data>
+  <data name="RegistryExportData" xml:space="preserve">
+    <value>Ekspordi andmed</value>
+  </data>
+  <data name="SaveOk" xml:space="preserve">
+    <value>Fail salvestati edukalt</value>
+  </data>
+  <data name="OutputFilenameHeader" xml:space="preserve">
+    <value>Määra väljundfail</value>
+  </data>
+  <data name="EgueHeader" xml:space="preserve">
+    <value>Aktiveeri easter egg?</value>
+  </data>
+  <data name="EgueNotice" xml:space="preserve">
+    <value>Salvestamata muudatused lähevad kaotsi. Kas olete kindel, et soovite jätkata?
+
+Kui vajutate "Ei", siis imporditakse buutimisekraan nagu tavaliselt.</value>
+  </data>
+  <data name="EgueFoundMe" xml:space="preserve">
+    <value>Sa leidsid mu üles!</value>
+  </data>
+  <data name="TemplatesImport" xml:space="preserve">
+    <value>Impordi eelseadistused</value>
+  </data>
+  <data name="LoadOk" xml:space="preserve">
+    <value>Fail avati edukalt</value>
+  </data>
+  <data name="InputFilenameHeader" xml:space="preserve">
+    <value>Määra sisendfail</value>
+  </data>
+  <data name="TemplatesExport" xml:space="preserve">
+    <value>Ekspordi eelseadistused</value>
+  </data>
+  <data name="DummyText" xml:space="preserve">
+    <value>See on näidisleht ilma sisuta...</value>
+  </data>
+  <data name="CrashBugReportText" xml:space="preserve">
+    <value>Oh ei, tundub, et Windowsi Buutimisekraani Simulaator Pluss joosksis kokku ja peab nüüd sulguma.
+
+Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. Kui aga see ilmneb korduvalt proovi leida konkreetne põhjus, miks programm kokku jookseb ja seejärel saada vearaport arendaja(te)le täpse veakirjeldusega.</value>
+  </data>
+  <data name="BugReportSend" xml:space="preserve">
+    <value>Saada vearaport</value>
+  </data>
+  <data name="BugReportWaive" xml:space="preserve">
+    <value>Ära saada</value>
+  </data>
+  <data name="BugUnhandled" xml:space="preserve">
+    <value>Käsitsemata erand</value>
+  </data>
+  <data name="FileformatCbst" xml:space="preserve">
+    <value>Tihendatud malli fail</value>
+  </data>
+  <data name="FileformatJson" xml:space="preserve">
+    <value>Javascripti objektnotatsioon</value>
+  </data>
+  <data name="FileformatAllSupportedConfig" xml:space="preserve">
+    <value>Kõik toetatud konfiguratsioonifaili formaadid</value>
+  </data>
+  <data name="FileformatLogosys" xml:space="preserve">
+    <value>Windows 9x käivitusekraani failid</value>
+  </data>
+  <data name="FileformatBootskin" xml:space="preserve">
+    <value>Stardock Bootskin XP failid</value>
+  </data>
+  <data name="ErrorSource" xml:space="preserve">
+    <value>Allikas: {0}</value>
+  </data>
+  <data name="TitlesPalCycle" xml:space="preserve">
+    <value>Paletti tsükli simulaator</value>
+  </data>
+  <data name="TitlesWin1" xml:space="preserve">
+    <value>Windows 1.x/2.x buutimisekraani simulaator</value>
+  </data>
+  <data name="TitlesWin3" xml:space="preserve">
+    <value>Windows 3.x buutimisekraani simulaator</value>
+  </data>
+  <data name="TitlesWin10" xml:space="preserve">
+    <value>Windows 8.x/10 Buutimisekraani Simulaator</value>
+  </data>
+  <data name="TitlesWin2k" xml:space="preserve">
+    <value>Windows 2000 Buutimisekraani Simulaator</value>
+  </data>
+  <data name="TitlesWin7" xml:space="preserve">
+    <value>Windows 7 Buutimisekraani Simulaator</value>
+  </data>
+  <data name="TitlesWin7_M2" xml:space="preserve">
+    <value>Windows 7 Milestone 2 buutimisekraani simulaator</value>
+  </data>
+  <data name="TitlesWin7_M3" xml:space="preserve">
+    <value>Windows 7 Milestone 3 buutimisekraani simulaator</value>
+  </data>
+  <data name="TitlesWin9x" xml:space="preserve">
+    <value>9x Buutimisekraani Simulaator</value>
+  </data>
+  <data name="TitlesWinNT" xml:space="preserve">
+    <value>Windows NT Buutimisekraani Simulaator</value>
+  </data>
+  <data name="TitlesWinWhistler" xml:space="preserve">
+    <value>Windows Whistler'i buutimisekraani simulaator</value>
+  </data>
+  <data name="TitlesWinVista" xml:space="preserve">
+    <value>Windows Vista buutimisekraani simulaator</value>
+  </data>
+  <data name="TitlesWinXP" xml:space="preserve">
+    <value>XP/Vista Buutimisekraani Simulaator</value>
+  </data>
+  <data name="TitlesVistaOrb" xml:space="preserve">
+    <value>Windows Vista käivitusanimatsiooni simulaator</value>
+  </data>
+  <data name="TitlesUpdater" xml:space="preserve">
+    <value>Uuendaja</value>
+  </data>
+  <data name="UpdaterProgress" xml:space="preserve">
+    <value>Värskenduse alla laadimine ({0}% valmis)</value>
+  </data>
+  <data name="UpdaterDownloaded" xml:space="preserve">
+    <value>{0} alla laaditud</value>
+  </data>
+</root>

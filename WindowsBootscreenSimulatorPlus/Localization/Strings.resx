@@ -1,0 +1,536 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+    <comment>Tab header</comment>
+  </data>
+  <data name="AboutCompany" xml:space="preserve">
+    <value>Markus' software</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>A tool that lets the user simulate various bootscreens from the Microsoft Windows operating system.</value>
+  </data>
+  <data name="AboutLegal" xml:space="preserve">
+    <value>Trademark rights and the copyright of the various graphics and logos belong to their respective owners. This program comes with ABSOLUTELY NO WARRANTY and is provided AS IS.</value>
+  </data>
+  <data name="AboutThanks" xml:space="preserve">
+    <value>Special thanks to Jeffrey Bush (coderforlife) for providing the Windows 7 boot animation sequence as BMPs and betawiki.net for providing information about various boot screens!</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version:</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="ButtonClearAll" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="ButtonDefaults" xml:space="preserve">
+    <value>Restore defaults</value>
+  </data>
+  <data name="ButtonDeselect" xml:space="preserve">
+    <value>Deselect</value>
+  </data>
+  <data name="ButtonExport" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="ButtonImport" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="ButtonModify" xml:space="preserve">
+    <value>Modify</value>
+  </data>
+  <data name="ButtonRemove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+    <comment>Button in about tab</comment>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+    <comment>Button in snackbar when auto-update detects that an update is available</comment>
+  </data>
+  <data name="FileNotExists" xml:space="preserve">
+    <value>File does not exist</value>
+  </data>
+  <data name="DropOk" xml:space="preserve">
+    <value>Drop to import this file</value>
+  </data>
+  <data name="DropUnsupported" xml:space="preserve">
+    <value>File type is not supported</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NoUpdates" xml:space="preserve">
+    <value>No updates available</value>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>Preferences</value>
+    <comment>Tab header</comment>
+  </data>
+  <data name="ProgramName" xml:space="preserve">
+    <value>Windows Bootscreen Simulator Plus</value>
+  </data>
+  <data name="ProgressBars" xml:space="preserve">
+    <value>Progress bars</value>
+    <comment>Tab header</comment>
+  </data>
+  <data name="ProgressBarsCount" xml:space="preserve">
+    <value>Count:</value>
+  </data>
+  <data name="ProgressBarsDelay" xml:space="preserve">
+    <value>Delay (ms)</value>
+  </data>
+  <data name="ProgressBarsNa" xml:space="preserve">
+    <value>Not available</value>
+  </data>
+  <data name="ProgressBarsSel" xml:space="preserve">
+    <value>Selected preset: {0}</value>
+  </data>
+  <data name="Registry" xml:space="preserve">
+    <value>Registry</value>
+    <comment>Tab header</comment>
+  </data>
+  <data name="ReportBug" xml:space="preserve">
+    <value>Report a bug</value>
+    <comment>Button in about tab</comment>
+  </data>
+  <data name="Simulator" xml:space="preserve">
+    <value>Simulator</value>
+    <comment>Tab header</comment>
+  </data>
+  <data name="SimulatorFloatRandom" xml:space="preserve">
+    <value>Simulate a random boot screen</value>
+  </data>
+  <data name="SimulatorFloatSimulate" xml:space="preserve">
+    <value>Simulate this boot screen</value>
+  </data>
+  <data name="Templates" xml:space="preserve">
+    <value>Templates</value>
+    <comment>Tab header</comment>
+  </data>
+  <data name="TemplatesAdd" xml:space="preserve">
+    <value>Add new</value>
+  </data>
+  <data name="TemplatesAddBase" xml:space="preserve">
+    <value>Base template</value>
+  </data>
+  <data name="TemplatesAddImport" xml:space="preserve">
+    <value>Import boot screen</value>
+  </data>
+  <data name="TemplatesAddManual" xml:space="preserve">
+    <value>Specify simulator manually</value>
+  </data>
+  <data name="TitleImportBootscreen" xml:space="preserve">
+    <value>Import boot screen</value>
+  </data>
+  <data name="TooltipAuto" xml:space="preserve">
+    <value>Automatically decide the best option depending on the situation</value>
+  </data>
+  <data name="TooltipAutoclose" xml:space="preserve">
+    <value>Closes the boot screen once finished</value>
+  </data>
+  <data name="TooltipBeta" xml:space="preserve">
+    <value>Hides beta boot screens from the "Simulator" tab</value>
+  </data>
+  <data name="TooltipBgrt" xml:space="preserve">
+    <value>Shows a custom logo instead of the default Windows logo</value>
+  </data>
+  <data name="TooltipBlank" xml:space="preserve">
+    <value>If you're using multiple monitors, when fullscreen mode is enabled, this option makes the other monitors blank like they would be during boot</value>
+  </data>
+  <data name="TooltipCursor" xml:space="preserve">
+    <value>If disabled, the cursor is automatically hidden inside the simulator window</value>
+  </data>
+  <data name="TooltipEgue" xml:space="preserve">
+    <value>Allow hidden functionality inside the program (has a slight performance impact)</value>
+  </data>
+  <data name="TooltipFadeIn" xml:space="preserve">
+    <value>Fades in the boot screen when first starting it</value>
+  </data>
+  <data name="TooltipFadeOut" xml:space="preserve">
+    <value>Fades out the boot screen when closing it</value>
+  </data>
+  <data name="TooltipFastBoot" xml:space="preserve">
+    <value>Uses a different colored progress bar and also speeds up the boot progress</value>
+  </data>
+  <data name="TooltipFill" xml:space="preserve">
+    <value>Stretches the boot screen to fill the screen</value>
+  </data>
+  <data name="TooltipFullscreen" xml:space="preserve">
+    <value>Makes simulators utilize the entire screen instead of just a window</value>
+  </data>
+  <data name="TooltipHighQuality" xml:space="preserve">
+    <value>Uses Fant scaling, which is less pixelated, but blurrier</value>
+  </data>
+  <data name="TooltipModern" xml:space="preserve">
+    <value>Newer builds of Windows 11 have a different loading bar on the boot screen</value>
+  </data>
+  <data name="TooltipNearest" xml:space="preserve">
+    <value>Uses pixelated scaling</value>
+  </data>
+  <data name="TooltipNoStretch" xml:space="preserve">
+    <value>Uses 1:1 scale for the boot screen</value>
+  </data>
+  <data name="TooltipResume" xml:space="preserve">
+    <value>Uses a different variant of the boot screen that is normally displayed when a computer wakes up from hibernation</value>
+  </data>
+  <data name="TooltipSound" xml:space="preserve">
+    <value>Plays a sound during the animation</value>
+  </data>
+  <data name="TooltipTooltips" xml:space="preserve">
+    <value>Shows tips like this when hovering over certain UI elements</value>
+  </data>
+  <data name="TooltipUniform" xml:space="preserve">
+    <value>Scales up the boot screen without stretching it</value>
+  </data>
+  <data name="TooltipUpdates" xml:space="preserve">
+    <value>This allows you to get notified when a newer version is available</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+    <comment>Used for a column on the "Templates" tab</comment>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Update available</value>
+    <comment>Used for both update snackbar and the window that prompts if you want to install updates</comment>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>This version of Windows Bootscreen Simulator Plus is up to date.</value>
+  </data>
+  <data name="DropFolder" xml:space="preserve">
+    <value>Cannot import folders</value>
+  </data>
+  <data name="DropMulti" xml:space="preserve">
+    <value>Cannot import multiple files</value>
+  </data>
+  <data name="DropUnknown" xml:space="preserve">
+    <value>Unsupported file drop object</value>
+  </data>
+  <data name="DropUnknownData" xml:space="preserve">
+    <value>Unsupported data format</value>
+  </data>
+  <data name="ErrorsGraphicReplacement" xml:space="preserve">
+    <value>Failed to replace graphic. Make sure that the imported image is within the expected dimensions and that it's not corrupted!</value>
+  </data>
+  <data name="HeaderGraphicReplace" xml:space="preserve">
+    <value>Graphic replacement</value>
+  </data>
+  <data name="ButtonReplace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="ButtonChange" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="ErrorsUpdateCheckHeader" xml:space="preserve">
+    <value>Error checking for updates</value>
+  </data>
+  <data name="ErrorsTryAgain" xml:space="preserve">
+    <value>Please try again later</value>
+  </data>
+  <data name="ErrorsApiQuota" xml:space="preserve">
+    <value>API rate limit exceeded</value>
+  </data>
+  <data name="ErrorsNoInternet" xml:space="preserve">
+    <value>Make sure you are connected to a network and have access to the internet.</value>
+  </data>
+  <data name="UpdateMessage" xml:space="preserve">
+    <value>There is a new version of Windows Bootscreen Simulator Plus ({0}) available.
+
+What's new?
+{1}
+
+Would like to download it now?</value>
+  </data>
+  <data name="CliArgs" xml:space="preserve">
+    <value>/? - Show command line arguments
+/ns - Disable splash screen
+/f [filename] - Template file to load (/f is optional if other arguments are omitted)
+/s [index] - Simulate bootscreen at the specified index
+/bs - Stretch boot screen (only used if running with /s flag)
+/bn - 1:1 scale boot screen (only used if running with /s flag)
+/bf - Enable full screen mode (only used if running with /s flag)
+/bh - Hide cursor (only used if running with /s flag)
+/bm - Blank secondary displays (only used if running with /s flag)
+/de - Disable easter eggs (only used if running with /s flag)
+/filter - Specify scale filtering mode (requires /s flag, valid values include: NearestNeighbor, HighQuality)
+/t [milliseconds] - Close the simulator after specified amount of time (required /s flag)
+/lang - Set a specific language for the application</value>
+  </data>
+  <data name="CliArgsHeader" xml:space="preserve">
+    <value>Command line arguments</value>
+  </data>
+  <data name="ErrorsBadLanguage" xml:space="preserve">
+    <value>Language specified is not available</value>
+  </data>
+  <data name="ErrorsBadSimulatorRange" xml:space="preserve">
+    <value>Simulator value was not in the valid range</value>
+  </data>
+  <data name="ErrorsTimeoutRange" xml:space="preserve">
+    <value>Timeout value was not in the valid range</value>
+  </data>
+  <data name="UpdateSuccess" xml:space="preserve">
+    <value>Update successful</value>
+  </data>
+  <data name="ErrorGeneric" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ErrorsJsonLength" xml:space="preserve">
+    <value>JSON data length is invalid</value>
+  </data>
+  <data name="WarningGeneric" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="WarningOldVersion" xml:space="preserve">
+    <value>The file was created for a newer version of Windows Bootscreen Simulator Plus than you're currently using. You may try to open it, but it will be missing features present in newer versions of Windows Bootscreen Simulator Plus. Are you sure you want to continue?
+
+Minimum version: {0}.{1}</value>
+  </data>
+  <data name="ErrorsBadSha" xml:space="preserve">
+    <value>Incorrect SHA256 checksum. The file may be corrupt or created with a newer version of Windows Bootscreen Simulator Plus.
+
+Minimum version: {0}.{1}</value>
+  </data>
+  <data name="ErrorsIncompatible" xml:space="preserve">
+    <value>This file was created for a newer version of Windows Bootscreen Simulator Plus and it's incompatible with this release.
+
+Minimum version: {0}.{1}</value>
+  </data>
+  <data name="RegistryExportData" xml:space="preserve">
+    <value>Export data</value>
+  </data>
+  <data name="SaveOk" xml:space="preserve">
+    <value>The file was saved successfuly</value>
+  </data>
+  <data name="OutputFilenameHeader" xml:space="preserve">
+    <value>Specify output filename</value>
+  </data>
+  <data name="EgueHeader" xml:space="preserve">
+    <value>Activate easter egg?</value>
+  </data>
+  <data name="EgueNotice" xml:space="preserve">
+    <value>Any unsaved changes will be lost. Are you sure you want to continue?
+
+Pressing "No" will allow you to import a boot screen as usual.</value>
+  </data>
+  <data name="EgueFoundMe" xml:space="preserve">
+    <value>You found me!</value>
+  </data>
+  <data name="TemplatesImport" xml:space="preserve">
+    <value>Import presets</value>
+  </data>
+  <data name="LoadOk" xml:space="preserve">
+    <value>The file was loaded successfuly</value>
+  </data>
+  <data name="InputFilenameHeader" xml:space="preserve">
+    <value>Specify input filename</value>
+  </data>
+  <data name="TemplatesExport" xml:space="preserve">
+    <value>Export presets</value>
+  </data>
+  <data name="DummyText" xml:space="preserve">
+    <value>This is a dummy page with no content...</value>
+  </data>
+  <data name="CrashBugReportText" xml:space="preserve">
+    <value>Uh oh, looks like Windows Bootscreen Simulator Plus has crashed and must now close.
+
+If this is the first time this has happened, restart the program. If this keeps happening, try figuring out exactly the cause of the crash and then send a bug report to the developer(s) describing the bug.</value>
+  </data>
+  <data name="BugReportSend" xml:space="preserve">
+    <value>Send bug report</value>
+  </data>
+  <data name="BugReportWaive" xml:space="preserve">
+    <value>Don't send</value>
+  </data>
+  <data name="BugUnhandled" xml:space="preserve">
+    <value>Unhandled exception</value>
+  </data>
+  <data name="FileformatCbst" xml:space="preserve">
+    <value>Compressed template file</value>
+  </data>
+  <data name="FileformatJson" xml:space="preserve">
+    <value>Javascript Object Notation</value>
+  </data>
+  <data name="FileformatAllSupportedConfig" xml:space="preserve">
+    <value>All supported configuration file formats</value>
+  </data>
+  <data name="FileformatLogosys" xml:space="preserve">
+    <value>Windows 9x bootscreen files</value>
+  </data>
+  <data name="FileformatBootskin" xml:space="preserve">
+    <value>Stardock Bootskin XP files</value>
+  </data>
+  <data name="ErrorSource" xml:space="preserve">
+    <value>Source: {0}</value>
+  </data>
+  <data name="TitlesPalCycle" xml:space="preserve">
+    <value>Palette cycling simulator</value>
+  </data>
+  <data name="TitlesWin1" xml:space="preserve">
+    <value>Windows 1.x/2.x boot screen simulator</value>
+  </data>
+  <data name="TitlesWin3" xml:space="preserve">
+    <value>Windows 3.x bootscreen simulator</value>
+  </data>
+  <data name="TitlesWin10" xml:space="preserve">
+    <value>Windows 8.x/10 Bootscreen Simulator</value>
+  </data>
+  <data name="TitlesWin2k" xml:space="preserve">
+    <value>Windows 2000 Bootscreen Simulator</value>
+  </data>
+  <data name="TitlesWin7" xml:space="preserve">
+    <value>Windows 7 Bootscreen Simulator</value>
+  </data>
+  <data name="TitlesWin7_M2" xml:space="preserve">
+    <value>Windows 7 Milestone 2 bootscreen simulator</value>
+  </data>
+  <data name="TitlesWin7_M3" xml:space="preserve">
+    <value>Windows 7 Milestone 3 bootscreen simulator</value>
+  </data>
+  <data name="TitlesWin9x" xml:space="preserve">
+    <value>9x Bootscreen Simulator</value>
+  </data>
+  <data name="TitlesWinNT" xml:space="preserve">
+    <value>Windows NT Bootscreen Simulator</value>
+  </data>
+  <data name="TitlesWinWhistler" xml:space="preserve">
+    <value>Windows Whistler bootscreen simulator</value>
+  </data>
+  <data name="TitlesWinVista" xml:space="preserve">
+    <value>Windows Vista bootscreen simulator</value>
+  </data>
+  <data name="TitlesWinXP" xml:space="preserve">
+    <value>XP/Vista Bootscreen Simulator</value>
+  </data>
+  <data name="TitlesVistaOrb" xml:space="preserve">
+    <value>Windows Vista startup animation simulator</value>
+  </data>
+  <data name="TitlesUpdater" xml:space="preserve">
+    <value>Updater</value>
+  </data>
+  <data name="UpdaterProgress" xml:space="preserve">
+    <value>Downloading update ({0}% complete)</value>
+  </data>
+  <data name="UpdaterDownloaded" xml:space="preserve">
+    <value>{0} downloaded</value>
+  </data>
+</root>

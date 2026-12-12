@@ -91,6 +91,75 @@ namespace WindowsBootscreenSimulatorPlus
                     });
                 });
             }
+
+            if (!Program.Test) return;
+
+            for (int k = 0; k < 4; k++)
+            {
+                var i = 0;
+                foreach (var tmp in tr.AllTemplates)
+                {
+                    var variants = tmp.GetChoice("Variant");
+                    if (tmp.GetChoice("Variant") != null)
+                    {
+                        for (int j = 0; j < variants?.Values.Count; j++)
+                        {
+                            tmp.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+                            {
+                                SelectedIndex = j,
+                                Values = variants?.Values ?? []
+                            });
+                            if (tmp.GetAllBoolKeys().Any(p => p == "Resume from hibernation"))
+                                tmp.SetValue("Resume from hibernation", false);
+                            var simWindow = tmp.CreateWindow(this);
+                            if (simWindow == null) continue;
+                            simWindow.Loaded += TestExit;
+                            simWindow?.Show();
+                            if (tmp.GetAllBoolKeys().Any(p => p == "Resume from hibernation"))
+                            {
+                                tmp.SetValue("Resume from hibernation", true);
+                                simWindow = tmp.CreateWindow(this);
+                                if (simWindow == null) continue;
+                                simWindow.Loaded += TestExit;
+                                simWindow?.Show();
+                            }
+                        }
+                    }
+                    else
+                    {
+                        tmp.SetValue("Play startup sound", false);
+                        var simWindow = tmp.CreateWindow(this);
+                        if (simWindow == null) continue;
+                        simWindow.Loaded += TestExit;
+                        simWindow?.Show();
+                        if (tmp.GetAllBoolKeys().Any(p => p == "Resume from hibernation"))
+                        {
+                            tmp.SetValue("Resume from hibernation", true);
+                            simWindow = tmp.CreateWindow(this);
+                            if (simWindow == null) continue;
+                            simWindow.Loaded += TestExit;
+                            simWindow?.Show();
+                        }
+                    }
+                    i++;
+                }
+            }
+        }
+
+        private void TestExit(object? sender, EventArgs e)
+        {
+            if (sender is Visual v)
+            {
+                var w = GetWindow(v);
+                Debug.WriteLine("Opened " + w.Title);
+                Task.Delay(r.Next(0, 50)).ContinueWith(_ =>
+                {
+                    w.Dispatcher.Invoke(() => {
+                        Debug.WriteLine("Closing " + w.Title);
+                        w.Close();
+                    });
+                });
+            }
         }
 
         public void Button_Click(object sender, RoutedEventArgs e)
@@ -115,7 +184,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var tip = showTips ? BootscreenTemplate.GetTooltip(b) : null;
                 var cb = new CheckBox()
                 {
-                    Content = b,
+                    Content = BootscreenTemplate.TranslateString(b),
                     IsChecked = bsT.GetBoolValue(b),
                     ToolTip = tip
                 };
@@ -143,7 +212,7 @@ namespace WindowsBootscreenSimulatorPlus
 
                 var l = new Label()
                 {
-                    Content = c,
+                    Content = BootscreenTemplate.TranslateString(c),
                     Margin = new Thickness(0,0,5,0)
                 };
                 l.SetValue(Grid.ColumnProperty, 0);
@@ -173,7 +242,7 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 var l = new Label()
                 {
-                    Content = b,
+                    Content = BootscreenTemplate.TranslateString(b),
                     Margin = new Thickness(0,0,10,0)
                 };
                 var cb = new NumericUpDown()
@@ -206,7 +275,7 @@ namespace WindowsBootscreenSimulatorPlus
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
                 var lbl = new Label()
                 {
-                    Content = key,
+                    Content = BootscreenTemplate.TranslateString(key),
                 };
                 lbl.SetValue(Grid.RowProperty, 0);
                 sp.Children.Add(lbl);
@@ -260,7 +329,7 @@ namespace WindowsBootscreenSimulatorPlus
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
                 var lbl = new Label()
                 {
-                    Content = s,
+                    Content = BootscreenTemplate.TranslateString(s),
                 };
                 lbl.SetValue(Grid.RowProperty, 0);
                 sp.Children.Add(lbl);
@@ -290,13 +359,13 @@ namespace WindowsBootscreenSimulatorPlus
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
                 var lbl = new Label
                 {
-                    Content = $"{key}: {bsT.GetFontValue(key)?.FontFamily}, {bsT.GetFontValue(key)?.FontSize}pt"
+                    Content = $"{BootscreenTemplate.TranslateString(key)}: {bsT.GetFontValue(key)?.FontFamily}, {bsT.GetFontValue(key)?.FontSize}pt"
                 };
                 lbl.SetValue(Grid.RowProperty, 0);
                 sp.Children.Add(lbl);
                 var btn = new Button()
                 {
-                    Content = "Change",
+                    Content = Localization.Strings.ButtonChange,
                     HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
                     HorizontalContentAlignment = System.Windows.HorizontalAlignment.Left,
                     Margin = new Thickness(0,5,0,0)
@@ -339,7 +408,7 @@ namespace WindowsBootscreenSimulatorPlus
                 sp.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
                 var lbl = new Label()
                 {
-                    Content = key,
+                    Content = BootscreenTemplate.TranslateString(key),
                 };
                 lbl.SetValue(Grid.RowProperty, 0);
                 sp.Children.Add(lbl);
@@ -364,17 +433,17 @@ namespace WindowsBootscreenSimulatorPlus
                         var rect = new Int32Rect(0, bmp.PixelHeight - h, Math.Min(bmp.PixelWidth, w), h);
                         CroppedBitmap cbmp = new(bmp, rect);
                         img.Source = cbmp;
-                        lbl.Content = $"{key} (frame: {w}x{h}, full: {bmp.PixelWidth}x{bmp.PixelHeight})";
+                        lbl.Content = BootscreenTemplate.TranslateString($"{key} (frame: {w}x{h}, full: {bmp.PixelWidth}x{bmp.PixelHeight})");
                     } catch when (!Debugger.IsAttached)
                     {
                         img.Source = null;
-                        lbl.Content = $"{key}";
+                        lbl.Content = BootscreenTemplate.TranslateString($"{key}");
                     }
                 }
                 else
                 {
                     img.Source = bmp;
-                    lbl.Content = $"{key} ({bmp.PixelWidth}x{bmp.PixelHeight})";
+                    lbl.Content = BootscreenTemplate.TranslateString($"{key} ({bmp.PixelWidth}x{bmp.PixelHeight})");
                 }
                 img.SetValue(Grid.RowProperty, 1);
                 img.Unloaded += (_, _) =>
@@ -384,7 +453,7 @@ namespace WindowsBootscreenSimulatorPlus
                 sp.Children.Add(img);
                 var btn = new Button()
                 {
-                    Content = "Replace",
+                    Content = Localization.Strings.ButtonReplace,
                     HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
                     HorizontalContentAlignment = System.Windows.HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center,
@@ -433,11 +502,11 @@ namespace WindowsBootscreenSimulatorPlus
                             TaskDialogOptions config = new()
                             {
                                 Owner = this,
-                                MainInstruction = "Graphic replacement",
-                                Content = "Failed to replace graphic. Make sure that the imported image is within the expected dimensions and that it's not corrupted!",
+                                MainInstruction = Localization.Strings.HeaderGraphicReplace,
+                                Content = Localization.Strings.ErrorsGraphicReplacement,
                                 CustomButtons = ["OK"],
                                 MainIcon = TaskDialogIcon.Error,
-                                Title = "Windows Bootscreen Simulator Plus"
+                                Title = Localization.Strings.ProgramName
                             };
                             TaskDialog.Show(config);
                             bsT.SetValue("Graphic", backup, true);
@@ -471,38 +540,38 @@ namespace WindowsBootscreenSimulatorPlus
             DropBorder.Opacity = 0;
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
             {
-                DropText.Text = "Unsupported data format";
+                DropText.Text = Localization.Strings.DropUnknownData;
                 return [];
             }
             if (e.Data.GetData(DataFormats.FileDrop) is not string[] data)
             {
-                DropText.Text = "Unsupported file drop object";
+                DropText.Text = Localization.Strings.DropUnsupported;
                 return [];
             }
             if (data.Length != 1)
             {
-                DropText.Text = "Cannot import multiple files";
+                DropText.Text = Localization.Strings.DropMulti;
                 return [];
             }
             if (Directory.Exists(data[0]))
             {
-                DropText.Text = "Cannot import folders";
+                DropText.Text = Localization.Strings.DropFolder;
                 return [];
             }
             if (!File.Exists(data[0]))
             {
-                DropText.Text = "File does not exist";
+                DropText.Text = Localization.Strings.FileNotExists;
                 return [];
             }
             if (!new FileInfo(data[0]).Extension.Equals(".json", StringComparison.InvariantCultureIgnoreCase) &&
                 !new FileInfo(data[0]).Extension.Equals(".cbst", StringComparison.InvariantCultureIgnoreCase))
             {
-                DropText.Text = "File type is not supported";
+                DropText.Text = Localization.Strings.DropUnsupported;
                 return [];
             }
             DropBorder.Opacity = 0.5;
             e.Effects = DragDropEffects.Copy | DragDropEffects.Move;
-            DropText.Text = "Drop to import this file";
+            DropText.Text = Localization.Strings.DropOk;
             DropText.Foreground = new SolidColorBrush(Colors.WhiteSmoke);
             return data;
         }
@@ -573,7 +642,7 @@ namespace WindowsBootscreenSimulatorPlus
         {
             if (!this.IsLoaded) return;
             if (TabV.SelectedItem is not TabItem tI) return;
-            TopHeader.Content = tI.Header;
+            TopHeader.Content = $"< {tI.Header} >";
         }
 
         internal void FloatingLuckyButton_Click(object sender, RoutedEventArgs e)

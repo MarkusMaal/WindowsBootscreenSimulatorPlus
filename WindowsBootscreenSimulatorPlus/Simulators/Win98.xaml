@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" Closing="Window_Closing"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus" Icon="/Resources/logo.png"
         mc:Ignorable="d" WindowStyle="None" Loaded="Window_Loaded" Background="Black"
-        Title="9x Bootscreen Simulator" Height="400" Width="640">
+        xmlns:localization="clr-namespace:WindowsBootscreenSimulatorPlus.Localization"
+        Title="{x:Static localization:Strings.TitlesWin9x}" Height="400" Width="640">
     <Viewbox Stretch="Uniform" Name="VBox"
        SnapsToDevicePixels="True"
        UseLayoutRounding="True"

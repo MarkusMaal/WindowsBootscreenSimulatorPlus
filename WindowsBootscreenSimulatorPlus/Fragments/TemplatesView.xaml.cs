@@ -93,8 +93,8 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         {
             SaveFileDialog sfd = new()
             {
-                Filter = "Compressed template file (*.cbst)|*.cbst|Javascript Object Notation (*.json)|*.json",
-                Title = "Specify output filename",
+                Filter = $"{Localization.Strings.FileformatCbst} (*.cbst)|*.cbst|{Localization.Strings.FileformatJson} (*.json)|*.json",
+                Title = Localization.Strings.OutputFilenameHeader,
                 InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
             };
             var w = Window.GetWindow(this);
@@ -140,8 +140,8 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 TaskDialogOptions config = new()
                 {
                     Owner = w,
-                    MainInstruction = "Export presets",
-                    Content = "The file was saved successfuly",
+                    MainInstruction = Localization.Strings.TemplatesExport,
+                    Content = Localization.Strings.SaveOk,
                     CustomButtons = ["OK"],
                     MainIcon = TaskDialogIcon.Information
                 };
@@ -158,9 +158,9 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             TaskDialogOptions config = new()
             {
                 Owner = w,
-                MainInstruction = "An error ocurred!",
+                MainInstruction = Localization.Strings.ErrorGeneric,
                 Content = ex.Message,
-                FooterText = "Source: " + ex.Source,
+                FooterText = string.Format(Localization.Strings.ErrorSource, ex.Source),
                 CustomButtons = ["OK"],
                 MainIcon = icon
             };
@@ -171,8 +171,8 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         {
             OpenFileDialog ofd = new()
             {
-                Filter = "All supported configuration file formats (*.cbst, *.json)|*.cbst;*.json|Compressed template file (*.cbst)|*.cbst|Javascript Object Notation (*.json)|*.json",
-                Title = "Specify input filename",
+                Filter = $"{Localization.Strings.FileformatAllSupportedConfig} (*.cbst, *.json)|*.cbst;*.json|{Localization.Strings.FileformatCbst} (*.cbst)|*.cbst|{Localization.Strings.FileformatJson} (*.json)|*.json",
+                Title = Localization.Strings.InputFilenameHeader,
                 InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
             };
             var w = Window.GetWindow(this);
@@ -186,8 +186,8 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 TaskDialogOptions config = new()
                 {
                     Owner = w,
-                    MainInstruction = "Import presets",
-                    Content = "The file was loaded successfuly",
+                    MainInstruction = Localization.Strings.TemplatesImport,
+                    Content = Localization.Strings.LoadOk,
                     CustomButtons = ["OK"],
                     MainIcon = TaskDialogIcon.Information
                 };
@@ -258,10 +258,10 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                             TaskDialogOptions config = new()
                             {
                                 Owner = Window.GetWindow(this),
-                                MainInstruction = "Activate easter egg?",
-                                Content = "Any unsaved changes will be lost. Are you sure you want to continue?\r\n\r\nPressing \"No\" will allow you to import a boot screen as usual.",
+                                MainInstruction = Localization.Strings.EgueHeader,
+                                Content = Localization.Strings.EgueNotice,
                                 CommonButtons = TaskDialogCommonButtons.YesNo,
-                                Title = "You found me!",
+                                Title = Localization.Strings.EgueFoundMe,
                                 MainIcon = TaskDialogIcon.Warning,
                                 AllowDialogCancellation = true,
                             };
@@ -296,8 +296,8 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             }
             OpenFileDialog ofd = new()
             {
-                Filter = "Windows 9x bootscreen files (*.sys,*.bmp)|*.sys;*.bmp|Stardock Bootskin XP files (*.bootskin)|*.bootskin",
-                Title = "Import from LOGO.SYS",
+                Filter = $"{Localization.Strings.FileformatLogosys} (*.sys,*.bmp)|*.sys;*.bmp|{Localization.Strings.FileformatBootskin} (*.bootskin)|*.bootskin",
+                Title = Localization.Strings.TitleImportBootscreen,
                 InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
             };
             if (ofd.ShowDialog() == true)

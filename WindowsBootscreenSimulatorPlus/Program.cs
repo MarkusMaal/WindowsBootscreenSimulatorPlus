@@ -11,6 +11,7 @@ namespace WindowsBootscreenSimulatorPlus
     {
         private const string RepoUrl = "https://github.com/MarkusMaal/WindowsBootscreenSimulatorPlus";
         public static Splash SplashWindow = new();
+        public static bool Test { get; set; } = false;
 
         [STAThread]
         public static void Main(string[] args)
@@ -19,6 +20,9 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 if (!args.Contains("/ns"))
                     SplashWindow.Show();
+
+                if (args.Contains("/test"))
+                    Test = true;
                 try
                 {
                     if (File.Exists("DELETE_ME")) File.Delete("DELETE_ME");
@@ -42,11 +46,11 @@ namespace WindowsBootscreenSimulatorPlus
             TaskDialogOptions opt = new()
             {
                 Owner = null,
-                MainInstruction = "Unhandled exception",
+                MainInstruction = Localization.Strings.BugUnhandled,
                 MainIcon = TaskDialogIcon.Error,
-                Content = $"Uh oh, looks like Windows Bootscreen Simulator Plus has crashed and must now close.\r\n\r\nIf this is the first time this has happened, restart the program. If this keeps happening, try figuring out exactly the cause of the crash and then send a bug report to the developer(s) describing the bug.",
+                Content = Localization.Strings.CrashBugReportText,
                 CustomMainIcon = Properties.Resources.bug,
-                CustomButtons = ["Send bug report", "Don't send"]
+                CustomButtons = [Localization.Strings.BugReportSend, Localization.Strings.BugReportWaive]
             };
             var res = TaskDialog.Show(opt).CustomButtonResult;
             if (res == 0)

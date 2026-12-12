@@ -1,19 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using TaskDialogInterop;
 using Application = System.Windows.Application;
 using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
@@ -92,7 +80,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             SaveFileDialog sfd = new()
             {
                 Filter = "Any file (*.*)|*.*",
-                Title = "Specify output filename",
+                Title = Localization.Strings.OutputFilenameHeader,
                 InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
             };
 
@@ -117,8 +105,8 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             TaskDialogOptions config = new()
             {
                 Owner = Window.GetWindow(this),
-                MainInstruction = "Export data",
-                Content = "The file was saved successfuly",
+                MainInstruction = Localization.Strings.RegistryExportData,
+                Content = Localization.Strings.SaveOk,
                 CustomButtons = ["OK"],
                 MainIcon = TaskDialogIcon.Information
             };

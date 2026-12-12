@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Simulators"
         mc:Ignorable="d" Background="Black" Loaded="Window_Loaded" Closing="Window_Closing"
-        Title="Windows 7 Milestone 2 bootscreen simulator" Height="768" Width="1024">
+        xmlns:localization="clr-namespace:WindowsBootscreenSimulatorPlus.Localization"
+        Title="{x:Static localization:Strings.TitlesWin7_M2}" Height="768" Width="1024">
     <Viewbox Stretch="Uniform" Name="VBox"
            SnapsToDevicePixels="True"
            UseLayoutRounding="True"

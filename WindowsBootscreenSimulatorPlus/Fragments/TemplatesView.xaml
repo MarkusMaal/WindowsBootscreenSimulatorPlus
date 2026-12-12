@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus.Fragments"
              mc:Ignorable="d"  d:Background="White"
+             xmlns:localization="clr-namespace:WindowsBootscreenSimulatorPlus.Localization"
              DataContext="{Binding RelativeSource={RelativeSource Self}}"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
@@ -18,13 +19,13 @@
         </Grid.ColumnDefinitions>
         <DataGrid Name="TemplatesListView" Grid.Row="0" Margin="0, 10, 0, 0" ItemsSource="{Binding Templates}" BorderThickness="0"  KeyDown="TemplatesListView_KeyDown" CanUserAddRows="False" AutoGenerateColumns="False" CurrentCellChanged="TemplatesListView_CurrentCellChanged">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding Name}" Header="Name" />
-                <DataGridTextColumn Binding="{Binding Type}" Header="Type" IsReadOnly="True" />
+                <DataGridTextColumn Binding="{Binding Name}" Header="{x:Static localization:Strings.Name}" />
+                <DataGridTextColumn Binding="{Binding Type}" Header="{x:Static localization:Strings.Type}" IsReadOnly="True" />
             </DataGrid.Columns>
         </DataGrid>
         <ScrollViewer Grid.Column="0" Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="120">
             <WrapPanel Margin="0,10">
-                <Button Margin="5" Content="Remove" Click="Remove_Click">
+                <Button Margin="5" Content="{x:Static localization:Strings.ButtonRemove}" Click="Remove_Click">
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
                             <Setter Property="Button.IsEnabled" Value="True" />
@@ -36,21 +37,21 @@
                         </Style>
                     </Button.Style>
                 </Button>
-                <Button Name="ClearButton" Margin="5" Click="ClearButton_Click">Clear all</Button>
-                <Button Name="RestoreDefaultsButton" Click="RestoreDefaultsButton_Click" Margin="5">Restore defaults</Button>
-                <Button Name="ExportButton" Click="ExportButton_Click" Margin="5">Export</Button>
-                <Button Name="ImportButton" Margin="5" Click="ImportButton_Click">Import</Button>
+                <Button Name="ClearButton" Margin="5" Click="ClearButton_Click" Content="{x:Static localization:Strings.ButtonClearAll}" />
+                <Button Name="RestoreDefaultsButton" Click="RestoreDefaultsButton_Click" Margin="5" Content="{x:Static localization:Strings.ButtonDefaults}" />
+                <Button Name="ExportButton" Click="ExportButton_Click" Margin="5" Content="{x:Static localization:Strings.ButtonExport}"/>
+                <Button Name="ImportButton" Margin="5" Click="ImportButton_Click" Content="{x:Static localization:Strings.ButtonImport}" />
             </WrapPanel>
         </ScrollViewer>
         <ScrollViewer Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
             <StackPanel Orientation="Vertical" Margin="20">
-                <TextBlock Grid.Column="1" Grid.Row="0" FontSize="20" TextAlignment="Center">Add new</TextBlock>
+                <TextBlock Grid.Column="1" Grid.Row="0" FontSize="20" TextAlignment="Center" Text="{x:Static localization:Strings.TemplatesAdd}" />
                 <Grid Margin="0,10">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="100"></ColumnDefinition>
                         <ColumnDefinition Width="*"></ColumnDefinition>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Margin="0,0,10,0">Name</TextBlock>
+                    <TextBlock Grid.Column="0" Margin="0,0,10,0" Text="{x:Static localization:Strings.Name}" />
                     <TextBox Grid.Column="1" Name="NewPresetName" TextChanged="NewPresetName_TextChanged"></TextBox>
                 </Grid>
                 <Grid Margin="0,10">
@@ -58,7 +59,7 @@
                         <ColumnDefinition Width="100"></ColumnDefinition>
                         <ColumnDefinition Width="*"></ColumnDefinition>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Margin="0,0,10,0">Base template</TextBlock>
+                    <TextBlock Grid.Column="0" Margin="0,0,10,0" Text="{x:Static localization:Strings.TemplatesAddBase}"></TextBlock>
                     <ComboBox Grid.Column="1" Name="NewPresetComboBox" ItemsSource="{Binding BaseTemplates}" SelectionChanged="NewPresetComboBox_SelectionChanged"></ComboBox>
                 </Grid>
                 <Grid Margin="0,10">
@@ -66,13 +67,13 @@
                         <ColumnDefinition Width="100"></ColumnDefinition>
                         <ColumnDefinition Width="*"></ColumnDefinition>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Margin="0,0,10,0">Simulator</TextBlock>
+                    <TextBlock Grid.Column="0" Margin="0,0,10,0" Text="{x:Static localization:Strings.Simulator}"></TextBlock>
                     <ComboBox IsEnabled="{Binding ElementName=ManualSimulatorCheckBox, Path=IsChecked}" Grid.Column="1" Name="NewPresetOsComboBox" ItemsSource="{Binding Systems}"></ComboBox>
                 </Grid>
-                <CheckBox Margin="0,10" Name="ManualSimulatorCheckBox">Specify simulator manually</CheckBox>
+                <CheckBox Margin="0,10" Name="ManualSimulatorCheckBox" Content="{x:Static localization:Strings.TemplatesAddManual}"></CheckBox>
                 <WrapPanel HorizontalAlignment="Left">
-                    <Button Click="AddPresetButton_Click" Name="AddPresetButton" Margin="10" Content="Add" Width="100" IsEnabled="False"/>
-                    <Button Name="AddFromLogoButton" Margin="10" Click="AddFromLogoButton_Click" Content="Import boot screen" Width="150" IsEnabled="False" />
+                    <Button Click="AddPresetButton_Click" Name="AddPresetButton" Margin="10" Content="{x:Static localization:Strings.Add}" Width="100" IsEnabled="False"/>
+                    <Button Name="AddFromLogoButton" Margin="10" Click="AddFromLogoButton_Click" Content="{x:Static localization:Strings.TemplatesAddImport}" MinWidth="150" IsEnabled="False" />
                 </WrapPanel>
             </StackPanel>
         </ScrollViewer>

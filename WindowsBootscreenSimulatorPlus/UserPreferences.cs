@@ -1,6 +1,7 @@
 ﻿using MaterialDesignThemes.Wpf;
 using Microsoft.Win32;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -56,6 +57,43 @@ namespace WindowsBootscreenSimulatorPlus
             HighQuality
         };
 
+
+        private static Dictionary<string, Dictionary<string, string>> Translations { get; } = new()
+        {
+            {"et-EE", new()
+                {
+                    {"Fullscreen", "Täisekraan" },
+                    {"Show cursor", "Näita kursorit" },
+                    {"Enable easter eggs", "Luba easter egg-id" },
+                    {"Blank secondary monitors", "Tühjenda teised monitorid" },
+                    {"Automatically check for updates", "Otsi automaatselt värskendusi" },
+                    {"Display tooltips", "Näita kohtspikreid" },
+                    {"Hide betas", "Peida beetaversioonid" },
+                    {"Stretch mode", "Venitamise režiim" },
+                    {"Theme preference", "Teema eelistus" },
+                    {"Scale filtering", "Skaala filtreerimine" },
+                    {"Uniform", "Ühtlane" },
+                    {"Fill", "Täida" },
+                    {"No stretch", "Ära venita" },
+                    {"Dark", "Tume" },
+                    {"Light", "Hele" },
+                    {"Auto", "Automaatne" },
+                    {"Nearest neighbor", "Lähim naaber" },
+                    {"High quality", "Kõrge kvaliteet" },
+                }
+            }
+        };
+
+        public static string TranslateString(string input)
+        {
+            var output = input;
+            if (!Translations.TryGetValue(CultureInfo.CurrentCulture.Name, out var value1))
+                return input;
+            foreach (var str in value1)
+                output = output.Replace(str.Key, str.Value);
+            return output;
+        }
+
         public UserPreferences()
         {
             using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
@@ -76,19 +114,19 @@ namespace WindowsBootscreenSimulatorPlus
         {
             return key switch
             {
-                "Fullscreen" => "Makes simulators utilize the entire screen instead of just a window",
-                "Show cursor" => "If disabled, the cursor is automatically hidden inside the simulator window",
-                "Enable easter eggs" => "Allow hidden functionality inside the program (has a slight performance impact)",
-                "Blank secondary monitors" => "If you're using multiple monitors, when fullscreen mode is enabled, this option makes the other monitors blank like they would be during boot",
-                "Automatically check for updates" => "This allows you to get notified when a newer version is available",
-                "Display tooltips" => "Shows tips like this when hovering over certain UI elements",
-                "Uniform" => "Scales up the boot screen without stretching it",
-                "Fill" => "Stretches the boot screen to fill the screen",
-                "No stretch" => "Uses 1:1 scale for the boot screen",
-                "Auto" => "Automatically decide the best option depending on the situation",
-                "Nearest neighbor" => "Uses pixelated scaling",
-                "High quality" => "Uses Fant scaling, which is less pixelated, but blurrier",
-                "Hide betas" => "Hides beta boot screens from the \"Simulator\" tab",
+                "Fullscreen" => Localization.Strings.TooltipFullscreen,
+                "Show cursor" => Localization.Strings.TooltipCursor,
+                "Enable easter eggs" => Localization.Strings.TooltipEgue,
+                "Blank secondary monitors" => Localization.Strings.TooltipBlank,
+                "Automatically check for updates" => Localization.Strings.TooltipUpdates,
+                "Display tooltips" => Localization.Strings.TooltipTooltips,
+                "Uniform" => Localization.Strings.TooltipUniform,
+                "Fill" => Localization.Strings.TooltipFill,
+                "No stretch" => Localization.Strings.TooltipNoStretch,
+                "Auto" => Localization.Strings.TooltipAuto,
+                "Nearest neighbor" => Localization.Strings.TooltipNearest,
+                "High quality" => Localization.Strings.TooltipHighQuality,
+                "Hide betas" => Localization.Strings.TooltipBeta,
                 _ => null
             };
         }
