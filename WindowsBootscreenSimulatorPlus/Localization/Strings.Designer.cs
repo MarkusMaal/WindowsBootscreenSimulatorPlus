@@ -473,6 +473,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Make sure you have write access to the destination folder.
+        /// </summary>
+        public static string ErrorsPermission {
+            get {
+                return ResourceManager.GetString("ErrorsPermission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Timeout value was not in the valid range.
         /// </summary>
         public static string ErrorsTimeoutRange {
@@ -527,6 +536,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Image files.
+        /// </summary>
+        public static string FileformatImages {
+            get {
+                return ResourceManager.GetString("FileformatImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Javascript Object Notation.
         /// </summary>
         public static string FileformatJson {
@@ -545,11 +563,29 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Portable Network Graphics.
+        /// </summary>
+        public static string FileformatPng {
+            get {
+                return ResourceManager.GetString("FileformatPng", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to File does not exist.
         /// </summary>
         public static string FileNotExists {
             get {
                 return ResourceManager.GetString("FileNotExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Generating bootscreen....
+        /// </summary>
+        public static string Generating {
+            get {
+                return ResourceManager.GetString("Generating", resourceCulture);
             }
         }
         
@@ -689,6 +725,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Choose replacement graphic.
+        /// </summary>
+        public static string ReplacementGraphicHeader {
+            get {
+                return ResourceManager.GetString("ReplacementGraphicHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Report a bug.
         /// </summary>
         public static string ReportBug {
@@ -703,6 +748,33 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         public static string SaveOk {
             get {
                 return ResourceManager.GetString("SaveOk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Screenshot was not saved.
+        /// </summary>
+        public static string ScreenshotFailHeader {
+            get {
+                return ResourceManager.GetString("ScreenshotFailHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Screenshot was saved successfully.
+        /// </summary>
+        public static string ScreenshotSaveOk {
+            get {
+                return ResourceManager.GetString("ScreenshotSaveOk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save screenshot as...
+        /// </summary>
+        public static string ScreenshotSaveTitle {
+            get {
+                return ResourceManager.GetString("ScreenshotSaveTitle", resourceCulture);
             }
         }
         
@@ -730,6 +802,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         public static string SimulatorFloatSimulate {
             get {
                 return ResourceManager.GetString("SimulatorFloatSimulate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Success.
+        /// </summary>
+        public static string Success {
+            get {
+                return ResourceManager.GetString("Success", resourceCulture);
             }
         }
         

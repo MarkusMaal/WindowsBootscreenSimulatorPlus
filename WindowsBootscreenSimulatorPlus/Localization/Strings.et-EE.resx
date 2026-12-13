@@ -522,4 +522,31 @@ Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. 
   <data name="UpdaterDownloaded" xml:space="preserve">
     <value>{0} alla laaditud</value>
   </data>
+  <data name="FileformatPng" xml:space="preserve">
+    <value>Kaasaskantav võrgugraafika</value>
+  </data>
+  <data name="ScreenshotSaveTitle" xml:space="preserve">
+    <value>Salvesta kuvatõmmis nimega...</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Õnnestus</value>
+  </data>
+  <data name="ScreenshotSaveOk" xml:space="preserve">
+    <value>Kuvatõmmis salvestati edukalt</value>
+  </data>
+  <data name="ScreenshotFailHeader" xml:space="preserve">
+    <value>Kuvatõmmist ei salvestatud</value>
+  </data>
+  <data name="ErrorsPermission" xml:space="preserve">
+    <value>Olge kindalad, et teil oleks kirjutamise ligipääs sihtkaustale</value>
+  </data>
+  <data name="Generating" xml:space="preserve">
+    <value>Buutimisekraani genereerimine...</value>
+  </data>
+  <data name="FileformatImages" xml:space="preserve">
+    <value>Pildifailid</value>
+  </data>
+  <data name="ReplacementGraphicHeader" xml:space="preserve">
+    <value>Vali asendatav graafika</value>
+  </data>
 </root>

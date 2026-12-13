@@ -111,6 +111,7 @@ namespace WindowsBootscreenSimulatorPlus
                     {"Modern loading bar", "Kasuta moodsat laadimisriba" },
                     {"Shading", "Varjud" },
                     {"Simulate Bootskin throbber", "Bootskin'i laadimisriba simuleerimine" },
+                    {"Variant", "Variatsioon" },
                 }
             }
         };
@@ -177,6 +178,31 @@ namespace WindowsBootscreenSimulatorPlus
             SimulatorType = simulator;
             Strings["FriendlyName"] = friendlyName;
             InitializeSimulator();
+        }
+
+        private BootscreenTemplate(BootscreenTemplate original)
+        {
+            Strings = original.Strings.ToDictionary(entry => entry.Key, entry => entry.Value);
+            Data = original.Data.ToDictionary(entry => entry.Key, entry => entry.Value);
+            ImageData = original.ImageData.ToDictionary(entry => entry.Key, entry => entry.Value);
+            Integers = original.Integers.ToDictionary(entry => entry.Key, entry => entry.Value);
+            Progressors = original.Progressors.ToDictionary(entry => entry.Key, entry => entry.Value);
+            var dict = new Dictionary<string, TemplateChoice>();
+            foreach (var choice in original.Choices)
+            {
+                dict.Add(choice.Key, choice.Value.Clone());
+            }
+            Choices = dict;
+            Bools = original.Bools.ToDictionary(entry => entry.Key, entry => entry.Value);
+            Colors = original.Colors.ToDictionary(entry => entry.Key, entry => entry.Value);
+            Fonts = original.Fonts.ToDictionary(entry => entry.Key, entry => entry.Value);
+            HiddenValues = original.HiddenValues;
+            Type = original.Type;
+        }
+
+        public BootscreenTemplate Clone()
+        {
+            return new BootscreenTemplate(this);
         }
 
         public void SetValue(string key, string value) => Strings[key] = value;
@@ -271,6 +297,17 @@ namespace WindowsBootscreenSimulatorPlus
             public override readonly string ToString()
             {
                 return $"[TemplateChoice Values=[{string.Join(',', Values)}], SelectedIndex={SelectedIndex}]";
+            }
+
+            private TemplateChoice(TemplateChoice original)
+            {
+                SelectedIndex = original.SelectedIndex;
+                Values = original.Values;
+            }
+
+            public TemplateChoice Clone()
+            {
+                return new TemplateChoice(this);
             }
         }
 
@@ -669,6 +706,7 @@ namespace WindowsBootscreenSimulatorPlus
                                 w3.VersionText.FontSize = GetFontValue("Version text font")?.FontSize ?? 0.0;
                                 w3.BottomText.FontFamily = new FontFamily(GetFontValue("Copyright font")?.FontFamily);
                                 w3.BottomText.FontSize = GetFontValue("Copyright font")?.FontSize ?? 0.0;
+                                w3.MsftLogo.Margin = new Thickness(3, 5, 0, 0);
                             }
                         }
                         break;

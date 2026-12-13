@@ -464,12 +464,12 @@ namespace WindowsBootscreenSimulatorPlus
 
                     OpenFileDialog ofd = new()
                     {
-                        Filter = "Image files (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe|Windows 9x bootscreen files (*.sys)|*.sys",
-                        Title = "Choose replacement graphic",
+                        Filter = $"{Localization.Strings.FileformatImages} (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe|{Localization.Strings.FileformatLogosys} (*.sys)|*.sys",
+                        Title = Localization.Strings.ReplacementGraphicHeader,
                         InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)
                     };
                     if (bsT.Type == BootscreenTemplate.Simulator.PaletteCycleSimulator)
-                        ofd.Filter = "Windows 9x bootscreen files (*.sys)|*.sys|Image files (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe";
+                        ofd.Filter = $"{Localization.Strings.FileformatLogosys} (*.sys)|*.sys|{Localization.Strings.FileformatImages} (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe";
                     if (ofd.ShowDialog() == true)
                     {
                         var backup = bsT.GetImageValue(key);
@@ -648,18 +648,44 @@ namespace WindowsBootscreenSimulatorPlus
         internal void FloatingLuckyButton_Click(object sender, RoutedEventArgs e)
         {
             if (Mw1.OsList.Items.Count == 0) return;
+            List<BootscreenTemplate> allVariants = [];
             var tr = ((App)Application.Current).TemplateRegistry;
-            var idx = r.Next(0, Mw1.OsList.Items.Count - 1);
-            var variant = tr.Templates[idx].GetChoice("Variant");
-            if (variant != null)
+            foreach (var template in tr.Templates)
             {
-                tr.Templates[idx].SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+                var variant = template.GetChoice("Variant");
+                if (variant != null)
                 {
-                    Values = variant?.Values ?? [],
-                    SelectedIndex = r.Next(0, (variant?.Values.Count ?? 0) - 1)
-                });
+                    for (int i = 0; i < variant?.Values.Count; i++)
+                    {
+                        var activeTemplate = template.Clone();
+                        activeTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
+                        {
+                            Values = variant?.Values ?? [],
+                            SelectedIndex = i
+                        });
+                        allVariants.Add(activeTemplate);
+                        if (activeTemplate.Bools.ContainsKey("Resume from hibernation"))
+                        {
+                            var secTemplate = activeTemplate.Clone();
+                            secTemplate.SetValue("Resume from hibernation", !activeTemplate.GetBoolValue("Resume from hibernation"));
+                            allVariants.Add(secTemplate);
+                        }
+                    }
+                }
+                else
+                {
+                    allVariants.Add(template);
+
+                    if (template.Bools.ContainsKey("Resume from hibernation"))
+                    {
+                        var secTemplate = template.Clone();
+                        secTemplate.SetValue("Resume from hibernation", !template.GetBoolValue("Resume from hibernation"));
+                        allVariants.Add(secTemplate);
+                    }
+                }
             }
-            tr.Simulate(idx, this);
+            var chosenVariant = allVariants[r.Next(0, allVariants.Count - 1)];
+            chosenVariant.Show(this);
         }
     }
 }

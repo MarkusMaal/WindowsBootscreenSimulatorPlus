@@ -1,5 +1,4 @@
-﻿using Microsoft.Win32;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -114,9 +113,9 @@ namespace WindowsBootscreenSimulatorPlus
                 if (vb.Child is not Visual v) return;
                 SaveFileDialog ofd = new()
                 {
-                    Filter = "Portable Network Graphics (*.png)|*.png",
+                    Filter = $"{Localization.Strings.FileformatPng} (*.png)|*.png",
                     InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-                    Title = "Save screenshot as.."
+                    Title = Localization.Strings.ScreenshotSaveTitle
                 };
                 if (ofd.ShowDialog() != true)
                 {
@@ -157,8 +156,8 @@ namespace WindowsBootscreenSimulatorPlus
                 config = new()
                 {
                     Owner = Window.GetWindow(target),
-                    MainInstruction = "Success",
-                    Content = "Screenshot was saved successfully",
+                    MainInstruction = Localization.Strings.Success,
+                    Content = Localization.Strings.ScreenshotSaveOk,
                     CustomButtons = ["OK"],
                     MainIcon = TaskDialogIcon.Information
                 };
@@ -167,8 +166,8 @@ namespace WindowsBootscreenSimulatorPlus
                 config = new()
                 {
                     Owner = Window.GetWindow(target),
-                    MainInstruction = "Screenshot was not saved",
-                    Content = "Make sure you have write access to the destination folder",
+                    MainInstruction = Localization.Strings.ScreenshotFailHeader,
+                    Content = Localization.Strings.ErrorsPermission,
                     CustomButtons = ["OK"],
                     MainIcon = TaskDialogIcon.Error
                 };

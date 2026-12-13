@@ -533,4 +533,31 @@ If this is the first time this has happened, restart the program. If this keeps 
   <data name="UpdaterDownloaded" xml:space="preserve">
     <value>{0} downloaded</value>
   </data>
+  <data name="FileformatPng" xml:space="preserve">
+    <value>Portable Network Graphics</value>
+  </data>
+  <data name="ScreenshotSaveTitle" xml:space="preserve">
+    <value>Save screenshot as..</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ScreenshotSaveOk" xml:space="preserve">
+    <value>Screenshot was saved successfully</value>
+  </data>
+  <data name="ScreenshotFailHeader" xml:space="preserve">
+    <value>Screenshot was not saved</value>
+  </data>
+  <data name="ErrorsPermission" xml:space="preserve">
+    <value>Make sure you have write access to the destination folder</value>
+  </data>
+  <data name="Generating" xml:space="preserve">
+    <value>Generating bootscreen...</value>
+  </data>
+  <data name="FileformatImages" xml:space="preserve">
+    <value>Image files</value>
+  </data>
+  <data name="ReplacementGraphicHeader" xml:space="preserve">
+    <value>Choose replacement graphic</value>
+  </data>
 </root>
