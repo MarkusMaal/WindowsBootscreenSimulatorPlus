@@ -197,10 +197,6 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             if (AltMode || Beta1Mode || Build2474Mode)
             {
                 ColorBars.Visibility = Visibility.Hidden;
-                GraphicEdge1.Visibility = Visibility.Hidden;
-                GraphicEdge2.Visibility = Visibility.Hidden;
-                GraphicEdge3.Visibility = Visibility.Hidden;
-                GraphicEdge4.Visibility = Visibility.Hidden;
                 if (AltMode)
                 {
                     SeparatedColorBars.Visibility = Visibility.Visible;

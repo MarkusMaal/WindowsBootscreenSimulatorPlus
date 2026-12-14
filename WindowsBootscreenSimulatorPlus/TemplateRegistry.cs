@@ -249,6 +249,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.HideValue("Beta");
             newTemplate.HideValue("ProgressL");
             newTemplate.HideValue("ProgressT");
+            newTemplate.HideValue("Graphic (Bottom)");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows NT 5.0 (Beta 2)");
@@ -271,6 +272,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("AnimateBar", true);
             newTemplate.HideValue("AnimateBar");
             newTemplate.SetValue("Frame step (pixels)", 1);
+            newTemplate.HideValue("Graphic (Bottom)");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows NT 5.0 (Beta 3)");
@@ -294,6 +296,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("AnimateBar", true);
             newTemplate.HideValue("AnimateBar");
             newTemplate.SetValue("Frame step (pixels)", 1);
+            newTemplate.HideValue("Graphic (Bottom)");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows 2000");
@@ -341,8 +344,8 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Simulate fade-out", true);
             newTemplate.SetValue("Fade-in frame delay (ms)", 100);
             newTemplate.SetValue("Fade-out frame delay (ms)", 50);
-            newTemplate.SetValue("Segment frame delay (ms)", 100);
-            newTemplate.SetValue("Segment fade offset (ms)", 150);
+            newTemplate.SetValue("Segment frame delay (ms)", 50);
+            newTemplate.SetValue("Segment fade offset (ms)", 120);
             newTemplate.SetValue("Segment (red)", Color.FromRgb(0xFA, 0x30, 0x0C));
             newTemplate.SetValue("Segment (green)", Color.FromRgb(0x67, 0xBE, 0x32));
             newTemplate.SetValue("Segment (blue)", Color.FromRgb(0x1C, 0x90, 0xC0));
@@ -358,8 +361,8 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Simulate fade-out", true);
             newTemplate.SetValue("Fade-in frame delay (ms)", 100);
             newTemplate.SetValue("Fade-out frame delay (ms)", 50);
-            newTemplate.SetValue("Segment frame delay (ms)", 100);
-            newTemplate.SetValue("Segment fade offset (ms)", 150);
+            newTemplate.SetValue("Segment frame delay (ms)", 50);
+            newTemplate.SetValue("Segment fade offset (ms)", 120);
             newTemplate.SetValue("Segment (red)", Color.FromRgb(0xFA, 0x30, 0x0C));
             newTemplate.SetValue("Segment (green)", Color.FromRgb(0x67, 0xBE, 0x32));
             newTemplate.SetValue("Segment (blue)", Color.FromRgb(0x1C, 0x90, 0xC0));
@@ -438,10 +441,18 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Frame count", 216);
             newTemplate.SetValue("Frame width", 410);
             newTemplate.SetValue("Frame height", 50);
+            newTemplate.SetValue("Initial delay (ms)", 0);
+            newTemplate.SetValue("Loop start frame", 0);
+            newTemplate.SetValue("Loop end frame", 216);
+            newTemplate.SetValue("Simulate fade-in", false);
             newTemplate.HideValue("Left");
             newTemplate.HideValue("Top");
             newTemplate.SetValue("Beta", true);
             newTemplate.HideValue("Beta");
+            newTemplate.HideValue("Initial delay (ms)");
+            newTemplate.HideValue("Loop start frame");
+            newTemplate.HideValue("Loop end frame");
+            newTemplate.HideValue("Simulate fade-in");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsXPVista, "Windows Longhorn (Milestone 9)");
@@ -527,6 +538,7 @@ namespace WindowsBootscreenSimulatorPlus
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7BetaM3, "Windows 7 Beta (late Milestone 3)");
             newTemplate.SetValue("Frame delay (ms)", 100);
+            newTemplate.SetValue("Initial delay (ms)", 500);
             newTemplate.SetValue("Startup text", "Starting Windows...");
             newTemplate.SetValue("Copyright", "© Microsoft Corporation");
             newTemplate.SetValue("Background", Colors.Black);
@@ -535,6 +547,9 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Frame count", 120);
             newTemplate.SetValue("Frame width", 225);
             newTemplate.SetValue("Frame height", 34);
+            newTemplate.SetValue("Loop start frame", 60);
+            newTemplate.SetValue("Loop end frame", 90);
+            newTemplate.SetValue("Simulate fade-in", true);
             newTemplate.SetValue("Center text font", new BootscreenTemplate.TemplateFont
             {
                 FontFamily = "Segoe UI Semilight",
@@ -552,6 +567,7 @@ namespace WindowsBootscreenSimulatorPlus
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows7, "Windows 7");
             newTemplate.SetValue("Graphic", Properties.Resources.activity_compressed, true);
+            newTemplate.SetValue("Initial delay (ms)", 5000);
             newTemplate.SetValue("Startup text", "Starting Windows");
             newTemplate.SetValue("Resuming text", "Resuming Windows");
             newTemplate.SetValue("Copyright", "© Microsoft Corporation");
@@ -588,6 +604,13 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Beta", true);
             newTemplate.HideValue("Beta");
             newTemplate.HideValue("Line thickness");
+            _templates.Add(newTemplate);
+
+            newTemplate = _templates[^1].Clone();
+            newTemplate.SetValue("FriendlyName", "Windows 8 Developer Preview (build 7989)");
+            newTemplate.SetValue("SmallBottomText", true);
+            newTemplate.SetValue("BottomText", false);
+            newTemplate.HideValue("SmallBottomText");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsMetro, "Windows 8 Developer Preview (build 8102)");

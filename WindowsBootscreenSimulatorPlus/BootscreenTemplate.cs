@@ -100,6 +100,7 @@ namespace WindowsBootscreenSimulatorPlus
                     {"glow", "kuma" },
                     {"Secondary", "Teisejärguline" },
                     {"Loop start frame", "Tsükli esimene kaader" },
+                    {"Loop end frame", "Tsükli viimane kaader" },
                     {"Initial delay (ms)", "Algviivis (ms)" },
                     {"Loading bar size", "Laadimisriba suurus" },
                     {"Logo offset", "Logo nihe" },
@@ -549,6 +550,7 @@ namespace WindowsBootscreenSimulatorPlus
                         var (w2kss, ms2) = GetImage("Slit (server)");
                         var (w2kg, ms3) = GetImage("Graphic");
                         var (w2ks, ms4) = GetImage("Slit");
+                        var (w2kb, msb) = GetImage("Graphic (Bottom)");
                         if (GetBoolValue("Beta") && !GetBoolValue("Neptune"))
                         {
                             w2k.ProgressPos = new System.Windows.Point(GetIntValue("ProgressL"), GetIntValue("ProgressT"));
@@ -563,6 +565,10 @@ namespace WindowsBootscreenSimulatorPlus
                         w2k.Duration = TimeSpan.FromMilliseconds(GetIntValue("Slit animation duration (ms)"));
                         w2k.SlitA.Source = w2ks;
                         w2k.SlitB.Source = w2ks;
+                        w2k.BottomLoader.Background = new ImageBrush(w2kb)
+                        {
+                            Stretch = Stretch.UniformToFill
+                        };
                         if (!GetAllColorKeys().Contains("Progress"))
                         {
                             w2k.progressColor = GetColorValue("Progress (Professional)", Color.FromArgb(255, 255, 0, 0));
@@ -652,7 +658,8 @@ namespace WindowsBootscreenSimulatorPlus
                             InitialDelay = !GetBoolValue("Resume from hibernation"),
                             FrameCount = GetIntValue("Frame count"),
                             FrameWidth = GetIntValue("Frame width"),
-                            FrameHeight = GetIntValue("Frame height")
+                            FrameHeight = GetIntValue("Frame height"),
+                            InitialDelayMs = GetIntValue("Initial delay (ms)")
                         };
                         if (w is Win7 w7)
                         {
@@ -808,7 +815,11 @@ namespace WindowsBootscreenSimulatorPlus
                             EarlyBuild = GetBoolValue("EarlyM3"),
                             FrameCount = GetIntValue("Frame count"),
                             FrameWidth = GetIntValue("Frame width"),
-                            FrameHeight = GetIntValue("Frame height")
+                            FrameHeight = GetIntValue("Frame height"),
+                            InitialDelay = GetIntValue("Initial delay (ms)"),
+                            Loop = GetIntValue("Loop start frame"),
+                            LoopEnd = GetIntValue("Loop end frame"),
+                            FadeIn = GetBoolValue("Simulate fade-in")
                         };
                         if (w is Win7_M3 w7m3)
                         {
@@ -1055,6 +1066,7 @@ namespace WindowsBootscreenSimulatorPlus
                         increments.Add(r.Next(0, 5000));
                     }
                     SetValue("Blocks progress", [.. increments]);
+                    SetValue("Graphic (Bottom)", Properties.Resources.Windows_2000_CopyProgress, true);
                     break;
                 case Simulator.WindowsXPVista:
                     SetValue("Simulate fade-in", true);

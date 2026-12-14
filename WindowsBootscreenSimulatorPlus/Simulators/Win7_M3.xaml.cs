@@ -16,6 +16,10 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         public required int FrameWidth { get; init; }
         public required int FrameHeight { get; init; }
         public required int FrameCount { get; init; }
+        public required int InitialDelay { get; init; }
+        public required int Loop { get; init; }
+        public required int LoopEnd { get; init; }
+        public required bool FadeIn { get; init; }
         private bool terminate = false;
         public Win7_M3()
         {
@@ -43,7 +47,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 var localWidth = totalWidth;
                 while (!terminate)
                 {
-                    for (int x = 0; x < totalWidth - 16; x += 16)
+                    for (int x = 0; x < totalWidth; x += 16)
                     {
                         Dispatcher.Invoke(() =>
                         {
@@ -68,7 +72,8 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             var ms = new MemoryStream(Graphic);
             var animationBitmap = new BitmapImage();
             CroppedBitmap?[] frames = new CroppedBitmap?[FrameCount]; // 120
-            new Thread(() =>
+
+            var animThread = new Thread(() =>
             {
                 if (!terminate)
                 {
@@ -100,11 +105,32 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 }
                 int i;
 
+                var startFrame = Loop;
+                var opacity = FadeIn ? 0.0 : 1.0;
+                if (frames.Length > 0)
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                        ProgressBarImg.Source = frames[0];
+                    });
+                }
+                if (FadeIn)
+                {
+                    while (opacity < 1.0)
+                    {
+                        Dispatcher.Invoke(() =>
+                        {
+                            ProgressBarImg.Opacity = opacity;
+                        });
+                        opacity += 0.1;
+                        Thread.Sleep(delay);
+                    }
+                }
                 // loop
                 while (!terminate)
                 {
                     // beginning
-                    for (i = 0; i < FrameCount; i++)
+                    for (i = startFrame; i < Math.Min(LoopEnd, FrameCount); i++)
                     {
                         if (terminate) break;
                         Thread.Sleep(delay);
@@ -113,6 +139,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                             ProgressBarImg.Source = frames[i];
                         });
                     }
+                    startFrame = Loop;
                 }
 
                 if (!terminate)
@@ -128,7 +155,8 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 }
                 ms.Close();
                 GC.Collect();
-            }).Start();
+            });
+            Task.Delay(InitialDelay).ContinueWith(_ => animThread.Start());
         }
 
         private void Window_Closed(object sender, EventArgs e)

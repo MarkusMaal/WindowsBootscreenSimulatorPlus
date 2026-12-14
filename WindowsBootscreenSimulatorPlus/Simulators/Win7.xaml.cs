@@ -13,6 +13,7 @@ namespace WindowsBootscreenSimulatorPlus
         public required int LoopFrame { get; init; }
         public required int FrameDelay { get; init; }
         public required bool InitialDelay { get; init; }
+        public required int InitialDelayMs { get; init; }
         public required int FrameWidth { get; init; }
         public required int FrameHeight { get; init; }
         public required int FrameCount { get; init; }
@@ -29,7 +30,7 @@ namespace WindowsBootscreenSimulatorPlus
             var ms = new MemoryStream(Graphic);
             var animationBitmap = new BitmapImage();
             CroppedBitmap?[] frames = new CroppedBitmap?[FrameCount]; // 105
-            Task.Delay(InitialDelay ? 5000 : 0).ContinueWith(_ =>
+            Task.Delay(InitialDelay ? InitialDelayMs : 0).ContinueWith(_ =>
             {
                 new Thread(() =>
                 {

@@ -13,7 +13,7 @@
        RenderOptions.EdgeMode="Aliased"
        RenderOptions.BitmapScalingMode="NearestNeighbor">
         <Grid Name="RootGrid" d:Opacity="1.0" Opacity="0.0" Width="640" Height="480">
-            <Image Name="GraphicImage" Source="/Resources/WhistlerBeta1.png" />
+            <Image Name="GraphicImage" Source="/Resources/Whistler24282469Boot.png" />
             <Rectangle Name="FadeRect" Visibility="Hidden" Fill="Black" HorizontalAlignment="Left" VerticalAlignment="Top" Width="66" Height="18">
                 <Rectangle.RenderTransform>
                     <TranslateTransform X="224" Y="337"></TranslateTransform>
@@ -38,7 +38,10 @@
                 <Rectangle Margin="3,0,0,0" Name="Segment3" d:Fill="#1C90C0" Width="37" Height="3" />
                 <Rectangle Margin="3,0,0,0" Name="Segment4" d:Fill="#FCCC10" Width="37" Height="3" />
             </StackPanel>
-            <Line d:Visibility="Hidden" Name="ColorBars" Margin="9,50,0,0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="5" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" X1="3" Y1="1" X2="175" Y2="1">
+            <Line d:Visibility="Visible" Name="ColorBars" Margin="9,50,0,0" VerticalAlignment="Center" HorizontalAlignment="Center" StrokeThickness="6" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" X1="3" Y1="1" X2="175" Y2="1">
+                <Line.Clip>
+                    <RectangleGeometry Rect="3,0,172,4" RadiusX="2" RadiusY="2"></RectangleGeometry>
+                </Line.Clip>
                 <Line.Stroke>
                     <LinearGradientBrush>
                         <GradientStop Color="#F8300C" Offset="0" />
@@ -52,10 +55,6 @@
                     </LinearGradientBrush>
                 </Line.Stroke>
             </Line>
-            <Rectangle d:Visibility="Hidden" Name="GraphicEdge1" Fill="Black" Width="1" Margin="411,261,228,218"/>
-            <Rectangle d:Visibility="Hidden" Name="GraphicEdge2" Fill="Black" Width="1" Margin="411,266,228,213"/>
-            <Rectangle d:Visibility="Hidden" Name="GraphicEdge3" Fill="Black" Width="1" Margin="240,261,399,218"/>
-            <Rectangle d:Visibility="Hidden" Name="GraphicEdge4" Fill="Black" Width="1" Margin="240,266,399,213"/>
         </Grid>
     </Viewbox>
 </Window>

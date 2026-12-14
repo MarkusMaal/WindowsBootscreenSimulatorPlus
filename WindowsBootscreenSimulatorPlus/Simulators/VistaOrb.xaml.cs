@@ -31,46 +31,50 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            Terminate = true;
-            if (File.Exists(tmpFile)) File.Delete(tmpFile);
-            Orb1Source.Close();
-            Orb2Source.Close();
-            Orb3Source.Close();
-            Orb4Source.Close();
+            Dispatcher.Invoke(() =>
+            {
+                mp?.Stop();
+            });
+            new Thread(() =>
+            {
+                Terminate = true;
+                if (File.Exists(tmpFile)) File.Delete(tmpFile);
+                Orb1Source.Close();
+                Orb2Source.Close();
+                Orb3Source.Close();
+                Orb4Source.Close();
+            }).Start();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             if (Orb1Source.Length == 0 || Orb2Source.Length == 0 || Orb3Source.Length == 0 || Orb4Source.Length == 0) return;
+            mp = new();
             Task.Delay(100).ContinueWith(_ =>
             {
-                Dispatcher.Invoke(async () =>
+                Dispatcher.Invoke(() =>
                 {
                     BitmapImage bmp = new();
 
                     bmp.BeginInit();
-                    bmp.CacheOption = BitmapCacheOption.OnLoad;
                     bmp.StreamSource = Orb1Source;
                     bmp.EndInit();
                     Orb1.Source = bmp;
 
                     bmp = new();
                     bmp.BeginInit();
-                    bmp.CacheOption = BitmapCacheOption.OnLoad;
                     bmp.StreamSource = Orb2Source;
                     bmp.EndInit();
                     Orb2.Source = bmp;
 
                     bmp = new();
                     bmp.BeginInit();
-                    bmp.CacheOption = BitmapCacheOption.OnLoad;
                     bmp.StreamSource = Orb3Source;
                     bmp.EndInit();
                     Orb3.Source = bmp;
 
                     bmp = new();
                     bmp.BeginInit();
-                    bmp.CacheOption = BitmapCacheOption.OnLoad;
                     bmp.StreamSource = Orb4Source;
                     bmp.EndInit();
                     Orb4.Source = bmp;
@@ -84,19 +88,21 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                     {
                         new Thread(() =>
                         {
-                            mp = new();
                             tmpFile = Path.ChangeExtension(Path.GetTempFileName(), ".wav");
                             using var str = File.OpenWrite(tmpFile);
                             var buff = new byte[Properties.Resources.vistart.Length];
                             Properties.Resources.vistart.ReadExactly(buff);
                             str.Write(buff);
                             str.Close();
-                            mp.Open(new Uri(tmpFile));
-                            mp.MediaEnded += (_, _) =>
+                            Dispatcher.Invoke(() =>
                             {
-                                if (File.Exists(tmpFile)) File.Delete(tmpFile);
-                            };
-                            mp.Play();
+                                mp.Open(new Uri(tmpFile));
+                                mp.MediaEnded += (_, _) =>
+                                {
+                                    if (File.Exists(tmpFile)) File.Delete(tmpFile);
+                                };
+                                mp.Play();
+                            });
                         }).Start();
                     }
                     new Thread(async () =>
@@ -110,16 +116,17 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                         FadeInImage(4, 600, 0, 1);
                         FadeInImage(5, 500, 0, 1);
                     }).Start();
-                    if (AutoClose)
+                    Task.Delay(4700).ContinueWith(_ =>
                     {
-                        await Task.Delay(5000).ContinueWith(_ =>
+                        Dispatcher.Invoke(() =>
                         {
-                            Dispatcher.Invoke(() =>
+                            mp?.Stop();
+                            if (AutoClose)
                             {
                                 Close();
-                            });
+                            }
                         });
-                    }
+                    });
                 });
             });
         }

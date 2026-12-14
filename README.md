@@ -97,6 +97,7 @@ This is a list of every single boot screen variation available with this simulat
 * Windows 7 (Startup)
 * Windows 7 (Resuming)
 * Windows 8 Developer Preview (build 7985) (Startup)
+* Windows 8 Developer Preview (build 7989) (Startup)
 * Windows 8 Developer Preview (build 8102) (Startup)
 * Windows Server 2012 (build 7965) (Startup)
 * Windows 8 Consumer Preview (Startup)
@@ -107,7 +108,7 @@ This is a list of every single boot screen variation available with this simulat
 * Windows 10X (Startup)
 * Windows 11 (Startup)
 
-In total, this program has 93+3 different boot screen variations (extra ones are resuming screens), 52 boot screen templates and 14 simulators.
+In total, this program has 94+3 different boot screen variations (extra ones are resuming screens), 53 boot screen templates and 14 simulators.
 
 ## Features
 
