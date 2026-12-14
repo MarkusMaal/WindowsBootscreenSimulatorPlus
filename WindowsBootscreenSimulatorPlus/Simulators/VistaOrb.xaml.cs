@@ -21,6 +21,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         public required MemoryStream Orb2Source { get; set; }
         public required MemoryStream Orb3Source { get; set; }
         public required MemoryStream Orb4Source { get; set; }
+        public required byte[] Sound { get; set; }
         private bool Terminate { get; set; } = false;
         private MediaPlayer? mp;
         private string? tmpFile;
@@ -90,9 +91,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                         {
                             tmpFile = Path.ChangeExtension(Path.GetTempFileName(), ".wav");
                             using var str = File.OpenWrite(tmpFile);
-                            var buff = new byte[Properties.Resources.vistart.Length];
-                            Properties.Resources.vistart.ReadExactly(buff);
-                            str.Write(buff);
+                            str.Write(Sound);
                             str.Close();
                             Dispatcher.Invoke(() =>
                             {

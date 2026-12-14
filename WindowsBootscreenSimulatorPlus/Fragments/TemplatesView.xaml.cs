@@ -1,8 +1,11 @@
-﻿using ICSharpCode.SharpZipLib.Core;
+﻿using ICSharpCode.SharpZipLib;
+using ICSharpCode.SharpZipLib.Core;
 using ICSharpCode.SharpZipLib.Zip;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
@@ -24,6 +27,10 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
     /// </summary>
     public partial class TemplatesView : UserControl
     {
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        private extern static bool DestroyIcon(IntPtr handle);
+
         public TemplatesView()
         {
             InitializeComponent();
@@ -223,6 +230,13 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             if (((App)Application.Current).UserPreferences.Bools["Enable easter eggs"])
             {
                 using var ms = new MemoryStream(Properties.Resources.EE);
+                ms.Position = 0x7E0;
+                var icon = new byte[0x720];
+                ms.ReadExactly(icon);
+                var iconStr = new MemoryStream(icon);
+                Bitmap drBmp = new(iconStr);
+                var iconHandle = drBmp.GetHicon();
+                var iconObj = Icon.FromHandle(iconHandle);
                 ms.Position = 0xC;
                 var buffer = new byte[4];
                 ms.ReadExactly(buffer);
@@ -240,7 +254,12 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                     ms.ReadExactly(buffer);
                     using var sInput = new MemoryStream(buffer);
                     using var zf = new ZipFile(sInput);
-                    if (string.IsNullOrEmpty(NewPresetName.Text)) return;
+                    if (string.IsNullOrEmpty(NewPresetName.Text))
+                    {
+                        iconStr.Close();
+                        DestroyIcon(iconHandle);
+                        return;
+                    }
                     zf.Password = NewPresetName.Text;
                     try
                     {
@@ -263,6 +282,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                                 CommonButtons = TaskDialogCommonButtons.YesNo,
                                 Title = Localization.Strings.EgueFoundMe,
                                 MainIcon = TaskDialogIcon.Warning,
+                                CustomMainIcon = iconObj,
                                 AllowDialogCancellation = true,
                             };
                             switch (TaskDialog.Show(config).Result)
@@ -283,16 +303,21 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                             File.Delete(outFile);
                             break;
                         }
-                    } catch (ZipException ze)
+                    }
+                    catch (SharpZipBaseException ze)
                     {
-                        if (!ze.Message.Equals("Invalid password")) 
+                        Debug.WriteLine("[DEBUG] Zip error: " + ze.Message);
+                        if (!ze.Message.Equals("Invalid password"))
                             throw;
                     }
                     sInput.Close();
                 }
 
                 ms.Close();
-                if (ok) return;
+                iconStr.Close();
+                DestroyIcon(iconHandle);
+                if (ok)
+                    return;
             }
             OpenFileDialog ofd = new()
             {

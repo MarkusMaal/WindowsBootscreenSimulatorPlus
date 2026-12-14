@@ -423,6 +423,12 @@ namespace WindowsBootscreenSimulatorPlus
                         };
                         break;
                     case Simulator.WindowsVistaOrb:
+                        var soundData = GetDataValue("Startup sound");
+                        if (soundData == null)
+                        {
+                            soundData = new byte[Properties.Resources.vistart.Length];
+                            Properties.Resources.vistart.ReadExactly(soundData);
+                        }
                         w = new VistaOrb()
                         {
                             AutoClose = GetBoolValue("Autoclose", true),
@@ -431,6 +437,7 @@ namespace WindowsBootscreenSimulatorPlus
                             Orb2Source = new MemoryStream(GetImageValue("Logo 2")),
                             Orb3Source = new MemoryStream(GetImageValue("Logo 3")),
                             Orb4Source = new MemoryStream(GetImageValue("Logo 4")),
+                            Sound = soundData
                         };
                         break;
                     case Simulator.WindowsXPVista:

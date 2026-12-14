@@ -480,6 +480,9 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Logo 2", Properties.Resources.vista_2, true);
             newTemplate.SetValue("Logo 3", Properties.Resources.vista_3, true);
             newTemplate.SetValue("Logo 4", Properties.Resources.vista_4, true);
+            var sndArr = new byte[Properties.Resources.vistart.Length];
+            Properties.Resources.vistart.ReadExactly(sndArr);
+            newTemplate.SetValue("Startup sound", sndArr, false);
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsVistaNative, "Windows Vista (aurora)");

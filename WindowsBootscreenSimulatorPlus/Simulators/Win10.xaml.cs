@@ -45,6 +45,8 @@ namespace WindowsBootscreenSimulatorPlus
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             BottomText.Foreground = this.Foreground;
+            MeiryoLoader.Foreground = this.Foreground;
+            WpLoader.Foreground = this.Foreground;
             SquareLogo.Visibility = (Win11Mode && !CustGraphic) ? Visibility.Visible : Visibility.Collapsed;
             TiltLogo.Visibility = (!Win11Mode && !CustGraphic) ? Visibility.Visible : Visibility.Collapsed;
             BootGraphicData.Visibility = CustGraphic ? Visibility.Visible : Visibility.Collapsed;
