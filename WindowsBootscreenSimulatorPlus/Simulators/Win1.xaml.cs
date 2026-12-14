@@ -42,13 +42,13 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 Dispatcher.Invoke(() =>
                 {
                     string[] lines = [OSName, Version];
-                    var centerText = WbssCommon.DrawCharacters(bgCol, fgCol, lines, 8 * lines[0].Length, lines.Length * 16, true);
+                    var centerText = WbssCommon.DrawCharacters(bgCol, fgCol, lines, 8 * Math.Max(lines[0].Length, lines[^1].Length), lines.Length * 16, true);
                     CenterText.Source = centerText;
-                    CenterText.Width = lines[0].Length * 8;
+                    CenterText.Width = Math.Max(lines[0].Length, lines[^1].Length) * 8;
                     lines = [Copyright, Trademark];
-                    var bottomText = WbssCommon.DrawCharacters(bgCol, fgCol, lines, 8 * lines[0].Length, lines.Length * 16, true);
+                    var bottomText = WbssCommon.DrawCharacters(bgCol, fgCol, lines, 8 * Math.Max(lines[0].Length, lines[^1].Length), lines.Length * 16, true);
                     BottomText.Source = bottomText;
-                    BottomText.Width = lines[0].Length * 8;
+                    BottomText.Width = Math.Max(lines[0].Length, lines[^1].Length) * 8;
                     BgGrid.Background = new SolidColorBrush(bgCol);
                 });
             }).Start();

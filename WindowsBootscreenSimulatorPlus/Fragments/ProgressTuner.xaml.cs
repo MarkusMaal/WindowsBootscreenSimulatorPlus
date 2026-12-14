@@ -87,14 +87,14 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             if (PresetData.SelectedIndex.Equals(-1)) return;
             selectedTemplate.DelProgressorValue(progressor, PresetData.SelectedIndex);
             PresetData.SelectedIndex = -1;
-            EditText.Text = "";
+            EditText.Value = 0;
             ReloadSelection();
         }
 
         private void SetKf_Click(object sender, RoutedEventArgs e)
         {
             if (selectedTemplate == null || progressor == null) return;
-            if (!int.TryParse(EditText.Text, out var value)) return;
+            var value = EditText.Value;
             if (PresetData.SelectedIndex.Equals(-1))
             {
                 selectedTemplate.PushProgressorValue(progressor, value);
@@ -103,7 +103,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 selectedTemplate.SetProgressorValue(progressor, PresetData.SelectedIndex, value);
             }
             PresetData.SelectedIndex = -1;
-            EditText.Text = "";
+            EditText.Value = 0;
             ReloadSelection();
         }
 
@@ -111,7 +111,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         {
             if (selectedTemplate == null || progressor == null) return;
             if (PresetData.SelectedIndex.Equals(-1)) return;
-            EditText.Text = selectedTemplate.GetProgressorValue(progressor)[PresetData.SelectedIndex].ToString();
+            EditText.Value = selectedTemplate.GetProgressorValue(progressor)[PresetData.SelectedIndex];
         }
 
         private void DeselButton_Click(object sender, RoutedEventArgs e)

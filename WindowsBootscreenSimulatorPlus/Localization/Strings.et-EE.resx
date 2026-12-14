@@ -549,4 +549,13 @@ Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. 
   <data name="ReplacementGraphicHeader" xml:space="preserve">
     <value>Vali asendatav graafika</value>
   </data>
+  <data name="Manual" xml:space="preserve">
+    <value>Kasutusjuhend</value>
+  </data>
+  <data name="ErrorsSlitFormat" xml:space="preserve">
+    <value>Pilu kujutis ei ole toetatud formaadis</value>
+  </data>
+  <data name="ErrorsSlitColorDepth" xml:space="preserve">
+    <value>Kujutis laadimisriba jaoks peab olema mitte-palettiseeritud pilt, kus iga piksli jaoks on eraldadatud 32 bitti</value>
+  </data>
 </root>

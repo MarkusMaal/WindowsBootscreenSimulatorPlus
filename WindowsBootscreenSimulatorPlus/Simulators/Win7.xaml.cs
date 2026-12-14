@@ -65,7 +65,7 @@ namespace WindowsBootscreenSimulatorPlus
                     try
                     {
                         // beginning
-                        for (i = 0; i < loopPoint; i++)
+                        for (i = 0; i < Math.Min(loopPoint, FrameCount); i++)
                         {
                             if (terminate) break;
                             Thread.Sleep(delay);

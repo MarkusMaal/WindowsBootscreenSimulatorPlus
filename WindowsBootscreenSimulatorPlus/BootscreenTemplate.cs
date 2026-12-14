@@ -554,6 +554,7 @@ namespace WindowsBootscreenSimulatorPlus
                             w2k.ProgressPos = new System.Windows.Point(GetIntValue("ProgressL"), GetIntValue("ProgressT"));
                             w2k.BetaLoader.Background = (GetChoice("Variant")?.SelectedValue.StartsWith("Server") ?? false) ? new ImageBrush(w2kgs) : new ImageBrush(w2kg);
                             w2k.StackPanel1.Background = new SolidColorBrush(GetColorValue("Background"));
+                            w2k.FrameStep = GetIntValue("Frame step (pixels)");
                             if (GetChoice("Variant")?.SelectedValue == "Server (2000)")
                                 w2k.BetaBar.Source = w2kss;
                             else

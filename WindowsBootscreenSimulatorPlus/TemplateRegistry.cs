@@ -243,7 +243,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Graphic (server)", Properties.Resources.WinNT_5_IDR_Server, true);
             newTemplate.SetValue("Progress", Color.FromRgb(0x30, 0x30, 0x98));
             newTemplate.SetValue("Background", Color.FromRgb(0x0, 0x80, 0x80));
-            newTemplate.SetValue("ProgressL", 282);
+            newTemplate.SetValue("ProgressL", 283);
             newTemplate.SetValue("ProgressT", 326);
             newTemplate.SetValue("Beta", true);
             newTemplate.HideValue("Beta");
@@ -270,6 +270,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.HideValue("ProgressT");
             newTemplate.SetValue("AnimateBar", true);
             newTemplate.HideValue("AnimateBar");
+            newTemplate.SetValue("Frame step (pixels)", 1);
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows NT 5.0 (Beta 3)");
@@ -292,6 +293,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.HideValue("ProgressT");
             newTemplate.SetValue("AnimateBar", true);
             newTemplate.HideValue("AnimateBar");
+            newTemplate.SetValue("Frame step (pixels)", 1);
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.Windows2000, "Windows 2000");

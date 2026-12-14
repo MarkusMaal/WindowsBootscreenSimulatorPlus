@@ -69,5 +69,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
                 return ((byte[])(obj));
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] WBSSP_manual {
+            get {
+                object obj = ResourceManager.GetObject("WBSSP manual", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
     }
 }

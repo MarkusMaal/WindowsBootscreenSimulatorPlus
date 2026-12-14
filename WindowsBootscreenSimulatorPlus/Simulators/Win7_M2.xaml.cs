@@ -26,8 +26,8 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                     {
                         Dispatcher.Invoke(() =>
                         {
-                            ProgressBarImg.RenderTransform = new TranslateTransform(0, 638 - i);
-                            ProgressBarImg.Clip = new RectangleGeometry(new Rect(0, i, 1024, 29));
+                            ProgressBarImg.RenderTransform = new TranslateTransform(0, 640 - i);
+                            ProgressBarImg.Clip = new RectangleGeometry(new Rect(0, i + 1, 1024, 27));
                         });
                         Thread.Sleep(Delay);
                     }

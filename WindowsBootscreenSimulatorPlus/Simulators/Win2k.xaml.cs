@@ -27,6 +27,7 @@ namespace WindowsBootscreenSimulatorPlus
         public required bool AnimatedBeta { get; set; }
         private bool Terminate { get; set; } = false;
         private bool SkipBetaAnimation { get; set; } = false;
+        public int FrameStep { get; set; } = 1;
 
         private DispatcherTimer dispatcherTimer = new();
 
@@ -100,8 +101,8 @@ namespace WindowsBootscreenSimulatorPlus
                         TaskDialogOptions fileErr = new()
                         {
                             Owner = System.Windows.Application.Current.MainWindow,
-                            MainInstruction = "Error",
-                            Content = "The source image for the loading bar must be a non-palettized image with 32 bits allocated for each pixel",
+                            MainInstruction = Localization.Strings.ErrorGeneric,
+                            Content = Localization.Strings.ErrorsSlitColorDepth,
                             CommonButtons = TaskDialogCommonButtons.OK,
                             MainIcon = TaskDialogIcon.Error
                         };
@@ -116,8 +117,8 @@ namespace WindowsBootscreenSimulatorPlus
                     TaskDialogOptions fileErr = new()
                     {
                         Owner = System.Windows.Application.Current.MainWindow,
-                        MainInstruction = "Error",
-                        Content = "The slit image is not in a supported file format",
+                        MainInstruction = Localization.Strings.ErrorGeneric,
+                        Content = Localization.Strings.ErrorsSlitFormat,
                         CommonButtons = TaskDialogCommonButtons.OK,
                         MainIcon = TaskDialogIcon.Error
                     };
@@ -151,16 +152,19 @@ namespace WindowsBootscreenSimulatorPlus
                             {
                                 bmpS.CopyPixels(rawPixels, stride, 0);
                             }
-                            var newPixels = new byte[rawPixels.Length]; // use a separate array, so we don't alter the original pixels
-
-                            for (int l = 0; l < h; l++) // row index
+                            for (int stp = 0; stp < FrameStep; stp++)
                             {
-                                for (int i = l * stride; i < l * stride + stride - 4; i++) // 4 bytes = 1 pixel
-                                    newPixels[i + 4] = rawPixels[i];
-                                for (int i = 0; i < 4; i++) // 1st pixel = last pixel of the unaltered row
-                                    newPixels[l * stride + i] = rawPixels[(l + 1) * stride - 4 + i];
+                                var newPixels = new byte[rawPixels.Length]; // use a separate array, so we don't alter the original pixels
+                                for (int l = 0; l < h; l++) // row index
+                                {
+                                    for (int i = l * stride; i < l * stride + stride - 4; i++) // 4 bytes = 1 pixel
+                                        newPixels[i + 4] = rawPixels[i];
+                                    for (int i = 0; i < 4; i++) // 1st pixel = last pixel of the unaltered row
+                                        newPixels[l * stride + i] = rawPixels[(l + 1) * stride - 4 + i];
+                                }
+                                rawPixels = newPixels;
                             }
-                            BetaBar.Source = BitmapSource.Create(w, h, 96.0, 96.0, PixelFormats.Bgra32, pal, newPixels, stride);
+                            BetaBar.Source = BitmapSource.Create(w, h, 96.0, 96.0, PixelFormats.Bgra32, pal, rawPixels, stride);
                         });
                         Thread.Sleep(32); // = 30 FPS (can be slower dep. on how good your computer is)
                     }

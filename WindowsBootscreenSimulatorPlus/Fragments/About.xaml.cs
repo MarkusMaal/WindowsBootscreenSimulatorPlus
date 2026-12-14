@@ -1,6 +1,7 @@
-﻿using System.Reflection;
+﻿using System.Diagnostics;
+using System.IO;
+using System.Reflection;
 using System.Windows;
-using System.Windows.Controls;
 using Application = System.Windows.Application;
 using UserControl = System.Windows.Controls.UserControl;
 
@@ -98,6 +99,19 @@ namespace WindowsBootscreenSimulatorPlus
         private void BugReportButton_Click(object sender, RoutedEventArgs e)
         {
             Program.SendReport(null);
+        }
+
+        private void UserManualButton_Click(object sender, RoutedEventArgs e)
+        {
+            var tmpPath = Path.ChangeExtension(Path.GetTempFileName(), ".pdf");
+            using var fs = File.OpenWrite(tmpPath);
+            fs.Write(Localization.Images.WBSSP_manual);
+            fs.Close();
+            Process.Start(new ProcessStartInfo() {
+                FileName = tmpPath,
+                UseShellExecute = true
+            });
+            Task.Delay(20000).ContinueWith(_ => File.Delete(tmpPath));
         }
     }
 }

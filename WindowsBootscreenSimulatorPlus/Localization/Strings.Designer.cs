@@ -482,6 +482,24 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The source image for the loading bar must be a non-palettized image with 32 bits allocated for each pixel.
+        /// </summary>
+        public static string ErrorsSlitColorDepth {
+            get {
+                return ResourceManager.GetString("ErrorsSlitColorDepth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The slit image is not in a supported file format.
+        /// </summary>
+        public static string ErrorsSlitFormat {
+            get {
+                return ResourceManager.GetString("ErrorsSlitFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Timeout value was not in the valid range.
         /// </summary>
         public static string ErrorsTimeoutRange {
@@ -613,6 +631,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         public static string LoadOk {
             get {
                 return ResourceManager.GetString("LoadOk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User manual.
+        /// </summary>
+        public static string Manual {
+            get {
+                return ResourceManager.GetString("Manual", resourceCulture);
             }
         }
         

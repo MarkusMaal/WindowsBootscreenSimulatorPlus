@@ -560,4 +560,13 @@ If this is the first time this has happened, restart the program. If this keeps 
   <data name="ReplacementGraphicHeader" xml:space="preserve">
     <value>Choose replacement graphic</value>
   </data>
+  <data name="Manual" xml:space="preserve">
+    <value>User manual</value>
+  </data>
+  <data name="ErrorsSlitFormat" xml:space="preserve">
+    <value>The slit image is not in a supported file format</value>
+  </data>
+  <data name="ErrorsSlitColorDepth" xml:space="preserve">
+    <value>The source image for the loading bar must be a non-palettized image with 32 bits allocated for each pixel</value>
+  </data>
 </root>
