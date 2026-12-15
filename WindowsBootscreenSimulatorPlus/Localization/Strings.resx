@@ -569,4 +569,10 @@ If this is the first time this has happened, restart the program. If this keeps 
   <data name="ErrorsSlitColorDepth" xml:space="preserve">
     <value>The source image for the loading bar must be a non-palettized image with 32 bits allocated for each pixel</value>
   </data>
+  <data name="Startup" xml:space="preserve">
+    <value>Starting up...</value>
+  </data>
+  <data name="BetaBadge" xml:space="preserve">
+    <value>Beta</value>
+  </data>
 </root>

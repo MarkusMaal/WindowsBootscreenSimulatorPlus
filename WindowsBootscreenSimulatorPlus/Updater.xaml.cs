@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using MaterialDesignThemes.Wpf;
+using System.IO;
 using System.Net.Http;
 using System.Windows;
 
@@ -11,6 +12,7 @@ namespace WindowsBootscreenSimulatorPlus
     {           
         public required string DownloadUrl { get; init; }
         public bool Result { get; set; }
+        public SnackbarMessage? SnackbarMessage { get; set; }
         public Updater()
         {
             InitializeComponent();
@@ -29,6 +31,8 @@ namespace WindowsBootscreenSimulatorPlus
                         if (!this.IsVisible) return;
                         ProgressLabel.Content = string.Format(Localization.Strings.UpdaterProgress, (int)Math.Round(progressPercentage ?? 0.0, 0));
                         DownloadProgress.Value = progressPercentage ?? 0;
+                        if (SnackbarMessage != null)
+                            SnackbarMessage.Content = string.Format(Localization.Strings.UpdaterDownloaded, GetFriendlySize(totalBytesDownloaded) + (totalFileSize != null ? "/" + GetFriendlySize(totalFileSize ?? 0) : ""));
                         BottomLabel.Content = string.Format(Localization.Strings.UpdaterDownloaded, GetFriendlySize(totalBytesDownloaded));
                     });
                 };
@@ -58,6 +62,11 @@ namespace WindowsBootscreenSimulatorPlus
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             DownloadFile(DownloadUrl, "dload.dat");
+            if (SnackbarMessage != null)
+            {
+                WindowState = WindowState.Minimized;
+                ShowInTaskbar = false;
+            }
         }
     }
 

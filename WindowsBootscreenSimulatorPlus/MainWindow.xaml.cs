@@ -81,13 +81,13 @@ namespace WindowsBootscreenSimulatorPlus
                     break;
             }
             paletteHelper.SetTheme(theme);
-            if (Program.SplashWindow.IsVisible)
+            if (Program.IsSplashVisible())
             {
                 Task.Delay(500).ContinueWith(_ =>
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        Program.SplashWindow.Close();
+                        Program.CloseSplash();
                     });
                 });
             }

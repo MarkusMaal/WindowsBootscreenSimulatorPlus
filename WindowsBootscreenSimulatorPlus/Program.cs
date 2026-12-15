@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using TaskDialogInterop;
@@ -10,7 +11,7 @@ namespace WindowsBootscreenSimulatorPlus
     internal class Program
     {
         private const string RepoUrl = "https://github.com/MarkusMaal/WindowsBootscreenSimulatorPlus";
-        public static Splash SplashWindow = new();
+        public static Splash? SplashWindow;
         public static bool Test { get; set; } = false;
 
         [STAThread]
@@ -18,9 +19,11 @@ namespace WindowsBootscreenSimulatorPlus
         {
             try
             {
-                if (!args.Contains("/ns"))
+                if (!args.Contains("/ns") && !args.Contains("/splash_test"))
+                {
+                    SplashWindow = new();
                     SplashWindow.Show();
-
+                }
                 if (args.Contains("/test"))
                     Test = true;
                 try
@@ -39,6 +42,23 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 Crash(ex);
             }
+        }
+
+        public static bool IsSplashVisible()
+        {
+            var res = false;
+            SplashWindow?.Dispatcher.Invoke(() => res = SplashWindow.IsVisible);
+            return res;
+        }
+
+        public static void HideSplash()
+        {
+            SplashWindow?.Dispatcher.Invoke(SplashWindow.Hide);
+        }
+
+        public static void CloseSplash()
+        {
+            SplashWindow?.Dispatcher.Invoke(SplashWindow.Close);
         }
 
         public static void Crash(Exception ex)

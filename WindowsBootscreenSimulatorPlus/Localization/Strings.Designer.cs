@@ -124,6 +124,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Beta.
+        /// </summary>
+        public static string BetaBadge {
+            get {
+                return ResourceManager.GetString("BetaBadge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Send bug report.
         /// </summary>
         public static string BugReportSend {
@@ -829,6 +838,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         public static string SimulatorFloatSimulate {
             get {
                 return ResourceManager.GetString("SimulatorFloatSimulate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Starting up....
+        /// </summary>
+        public static string Startup {
+            get {
+                return ResourceManager.GetString("Startup", resourceCulture);
             }
         }
         

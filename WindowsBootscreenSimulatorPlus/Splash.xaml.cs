@@ -1,7 +1,5 @@
-﻿using System.IO;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -14,11 +12,6 @@ namespace WindowsBootscreenSimulatorPlus
         public Splash()
         {
             InitializeComponent();
-            var bmp = new BitmapImage();
-            bmp.BeginInit();
-            bmp.StreamSource = new MemoryStream(Localization.Images.splash_test);
-            bmp.EndInit();
-            SplashImg.Source = bmp;
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
@@ -33,17 +26,16 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 try
                 {
-                    for (int i = 0; i < 5; i++)
+                    for (int i = 0; i < 10; i++)
                     {
-                        Thread.Sleep(32);
+                        Thread.Sleep(16);
                         Dispatcher.Invoke(() => {
-                            Opacity -= 0.2;
-                            RootGrid.Background = new SolidColorBrush(Colors.Black)
+                            Opacity -= 0.1;
+                            RootGrid.RenderTransform = new ScaleTransform(1 + i * 0.025, 1 + i * 0.025)
                             {
-                                Opacity = 0.6 - i * 0.12
+                                CenterX = RootGrid.Width / 2,
+                                CenterY = RootGrid.Height / 2
                             };
-                            SplashImg.Margin = new Thickness(-i * 2.4);
-                            //SplashImg.RenderTransform = new RotateTransform(i * 0.125, 256, 74);
                         });
                     }
                     e.Cancel = false;

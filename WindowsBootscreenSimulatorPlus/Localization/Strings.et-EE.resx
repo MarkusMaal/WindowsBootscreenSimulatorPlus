@@ -184,7 +184,7 @@
     <value>Ee_listused</value>
   </data>
   <data name="ProgramName" xml:space="preserve">
-    <value>Windows Buutimisekraani Simulaator Pluss</value>
+    <value>Windowsi Buutimisekraani Simulaator Pluss</value>
   </data>
   <data name="ProgressBars" xml:space="preserve">
     <value>_Edenemisribad</value>
@@ -557,5 +557,11 @@ Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. 
   </data>
   <data name="ErrorsSlitColorDepth" xml:space="preserve">
     <value>Kujutis laadimisriba jaoks peab olema mitte-palettiseeritud pilt, kus iga piksli jaoks on eraldadatud 32 bitti</value>
+  </data>
+  <data name="Startup" xml:space="preserve">
+    <value>Käivitamine...</value>
+  </data>
+  <data name="BetaBadge" xml:space="preserve">
+    <value>Beeta</value>
   </data>
 </root>

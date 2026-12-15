@@ -6,10 +6,8 @@ using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
-using System.Reflection.Metadata;
 using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Channels;
 using System.Windows;
 using TaskDialogInterop;
 using TaskDialog = TaskDialogInterop.TaskDialog;
@@ -47,14 +45,6 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 Current.Shutdown();
                 return;
-                /*new Thread(() =>
-                {
-                    for (int i = 0; i < 100; i++)
-                    {
-                        Thread.Sleep(10);
-                    }
-                    Environment.Exit(0);
-                }).Start();*/
             }
         }
 
@@ -81,7 +71,7 @@ namespace WindowsBootscreenSimulatorPlus
                 }
             }
             if (!double.TryParse($"{majorVer}.{minorVer}", genericCulture, out var asmVer)) return;
-            asmVer += 0.001 * assemblyVer.Build;
+            asmVer += 0.001 * (assemblyVer?.Build ?? 0);
             UpdateNow(MainWindow, maxVer, maxUrl, changes, genericCulture);
         }
 
@@ -89,7 +79,7 @@ namespace WindowsBootscreenSimulatorPlus
         {
             try
             {
-                var genericCulture = new System.Globalization.CultureInfo("en-US");
+                var genericCulture = new CultureInfo("en-US");
                 var github = new GitHubClient(new ProductHeaderValue("WindowsBootscreenSimulatorPlus"));
                 var releases = await github.Repository.Release.GetAll("MarkusMaal", "WindowsBootscreenSimulatorPlus");
                 var assemblyVer = Assembly.GetExecutingAssembly().GetName().Version;
@@ -132,7 +122,18 @@ namespace WindowsBootscreenSimulatorPlus
                             }
                         } else
                         {
-                            UpdateNow(MainWindow, maxVer, maxUrl, changes, genericCulture);
+                            TaskDialogOptions opt = new()
+                            {
+                                Owner = MainWindow,
+                                MainInstruction = Localization.Strings.UpdateAvailable,
+                                Content = string.Format(Localization.Strings.UpdateMessage, maxVer.ToString(genericCulture), changes),
+                                CommonButtons = TaskDialogCommonButtons.YesNo,
+                                MainIcon = TaskDialogIcon.Information
+                            };
+                            if (TaskDialog.Show(opt).Result == TaskDialogSimpleResult.Yes)
+                            {
+                                UpdateNow(MainWindow, maxVer, maxUrl, changes, genericCulture);
+                            }
                         }
                     }
                     else if (interactive)
@@ -199,39 +200,31 @@ namespace WindowsBootscreenSimulatorPlus
 
         private static void UpdateNow(Window MainWindow, double maxVer, string maxUrl, string changes, CultureInfo genericCulture)
         {
-
-            
-            TaskDialogOptions opt = new()
+            if (MainWindow is not MainWindow mw) return;
+            mw.SnackBar1.IsActive = true;
+            mw.SnackBarMessage1.ActionContent = null;
+            mw.SnackBarMessage1.Content = string.Format(Localization.Strings.UpdaterDownloaded, "0 B");
+            var updater = new Updater()
             {
-                Owner = MainWindow,
-                MainInstruction = Localization.Strings.UpdateAvailable,
-                Content = string.Format(Localization.Strings.UpdateMessage, maxVer.ToString(genericCulture), changes),
-                CommonButtons = TaskDialogCommonButtons.YesNo,
-                MainIcon = TaskDialogIcon.Information
+                DownloadUrl = maxUrl,
+                Background = MainWindow.Background,
+                SnackbarMessage = mw.SnackBarMessage1
             };
-            if (TaskDialog.Show(opt).Result == TaskDialogSimpleResult.Yes)
+            updater.Show();
+            updater.Closing += (_, _) =>
             {
-                var updater = new Updater()
-                {
-                    DownloadUrl = maxUrl,
-                    Background = MainWindow.Background
-                };
-                updater.Show();
                 MainWindow.Close();
-                updater.Closing += (_, _) =>
+                var exePath = System.Windows.Forms.Application.ExecutablePath;
+                File.Move(exePath, "DELETE_ME");
+                File.SetAttributes("DELETE_ME", FileAttributes.Hidden);
+                File.Move("dload.dat", exePath);
+                Process.Start(new ProcessStartInfo(exePath)
                 {
-                    var exePath = System.Windows.Forms.Application.ExecutablePath;
-                    File.Move(exePath, "DELETE_ME");
-                    File.SetAttributes("DELETE_ME", FileAttributes.Hidden);
-                    File.Move("dload.dat", exePath);
-                    Process.Start(new ProcessStartInfo(exePath)
-                    {
-                        UseShellExecute = true,
-                        Arguments = "/update"
-                    });
-                    Environment.Exit(0);
-                };
-            }
+                    UseShellExecute = true,
+                    Arguments = "/update"
+                });
+                Environment.Exit(0);
+            };
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)
@@ -254,11 +247,11 @@ namespace WindowsBootscreenSimulatorPlus
                             CommonButtons = TaskDialogCommonButtons.OK,
                             MainIcon = TaskDialogIcon.Information
                         };
-                        if (Program.SplashWindow.IsVisible)
-                            Program.SplashWindow.Hide();
+                        if (Program.IsSplashVisible())
+                            Program.HideSplash();
                         TaskDialog.Show(fileErr);
                         if (!e.Args.Contains("/ns"))
-                            Program.SplashWindow.Close();
+                            Program.CloseSplash();
                         CheckWindows();
                         return;
                     case "/ns":
@@ -268,6 +261,8 @@ namespace WindowsBootscreenSimulatorPlus
                         break;
                     case "/t":
                         context = ArgTypes.Timeout;
+                        break;
+                    case "/splash_test":
                         break;
                     case "/s":
                         context = ArgTypes.TemplateIndex;
@@ -344,14 +339,20 @@ namespace WindowsBootscreenSimulatorPlus
                         break;
                 }
             }
+            if (e.Args.Contains("/splash_test"))
+            {
+                MainWindow = new Splash();
+                MainWindow?.Show();
+                return;
+            }
             if (simIdx > -1)
             {
                 MainWindow = TemplateRegistry.Templates[simIdx].CreateWindow(null);
                 MainWindow?.Show();
-                if (Program.SplashWindow.IsVisible)
+                if (Program.IsSplashVisible())
                 {
-                    Program.SplashWindow.Hide();
-                    Program.SplashWindow.Close();
+                    Program.HideSplash();
+                    Program.CloseSplash();
                 }
                 if (autoClose > 0)
                 {
@@ -402,14 +403,14 @@ namespace WindowsBootscreenSimulatorPlus
                 MainIcon = TaskDialogIcon.Error
             };
             var spl = false;
-            if (Program.SplashWindow.IsVisible)
+            if (Program.IsSplashVisible())
             {
-                Program.SplashWindow.Hide();
+                Program.HideSplash();
                 spl = true;
             }
             TaskDialog.Show(fileErr);
             if (spl)
-                Program.SplashWindow.Close();
+                Program.CloseSplash();
             CheckWindows();
         }
 

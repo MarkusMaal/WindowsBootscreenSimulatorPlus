@@ -144,29 +144,36 @@ namespace WindowsBootscreenSimulatorPlus
 
         public static void CheckKey(Window w, KeyEventArgs e)
         {
-            if (DateTime.Now < NextAllowed)
+            switch (e.Key)
             {
-                return;
+                case Key.F11:
+                    MouseDoubleClick(w);
+                    break;
+                case Key.F9:
+                    OneToOne(w);
+                    break;
+                case Key.F2:
+                    if (DateTime.Now < NextAllowed) return;
+                    if (w.FindName("VBox") is not Viewbox vb) return;
+                    if (vb.Child is not Visual v) return;
+                    SaveFileDialog ofd = new()
+                    {
+                        Filter = $"{Localization.Strings.FileformatPng} (*.png)|*.png",
+                        InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
+                        Title = Localization.Strings.ScreenshotSaveTitle
+                    };
+                    if (ofd.ShowDialog() != true)
+                    {
+                        NextAllowed = DateTime.Now + TimeSpan.FromSeconds(1);
+                        return;
+                    }
+                    ScreenShot(ofd.FileName, v);
+                    break;
+                case Key.Escape:
+                case Key.F7:
+                    w.Close();
+                    break;
             }
-            if (e.Key == Key.F2)
-            {
-                if (w.FindName("VBox") is not Viewbox vb) return;
-                if (vb.Child is not Visual v) return;
-                SaveFileDialog ofd = new()
-                {
-                    Filter = $"{Localization.Strings.FileformatPng} (*.png)|*.png",
-                    InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-                    Title = Localization.Strings.ScreenshotSaveTitle
-                };
-                if (ofd.ShowDialog() != true)
-                {
-                    NextAllowed = DateTime.Now + TimeSpan.FromSeconds(1);
-                    return;
-                }
-                ScreenShot(ofd.FileName, v);
-            }
-            if ((e.Key != Key.Escape) && (e.Key != Key.F7)) return;
-            w.Close();
         }
 
         public static void ScreenShot(string saveAs, Visual target)

@@ -10,8 +10,8 @@
 	  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 	  <PublishSingleFile>true</PublishSingleFile>
 	  <ApplicationIcon>Resources\logo.ico</ApplicationIcon>
-	  <AssemblyVersion>0.77.0.0</AssemblyVersion>
-	  <FileVersion>0.77.0.0</FileVersion>
+	  <AssemblyVersion>0.78.0.0</AssemblyVersion>
+	  <FileVersion>0.78.0.0</FileVersion>
 	  <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 	  <PackageReadmeFile>README.md</PackageReadmeFile>
 	  <PackageIcon>logo.png</PackageIcon>
@@ -31,13 +31,10 @@
   <ItemGroup>
     <None Remove="Fonts\meiryo_boot.ttf" />
     <None Remove="Fonts\segoewp.ttf" />
-    <None Remove="Localization\splash_et-EE.png" />
     <None Remove="Resources\NtChars.txt" />
     <None Remove="Resources\slit.png" />
     <None Remove="Resources\slit2k.png" />
     <None Remove="Resources\slit2kServer.png" />
-    <None Remove="Resources\splash_test.et-EE.png" />
-    <None Remove="Resources\splash_test.png" />
     <None Remove="Resources\Windows-2000-CopyProgress.png" />
     <None Remove="Resources\Windows-2000-Pro.png" />
     <None Remove="Resources\Windows-2000-Server.png" />
@@ -75,15 +72,6 @@
     <Resource Include="Resources\Windows-98-4.10.1998-Boot.png" />
     <Resource Include="Resources\Windows-XP-SP2-Boot.png" />
     <Resource Include="Resources\xp_blue_throbber.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Resource Include="Resources\splash_test.et-EE.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <SplashScreen Include="Resources\splash_test.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </SplashScreen>
   </ItemGroup>
 
   <ItemGroup>
