@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About" xml:space="preserve">
-    <value>About</value>
+    <value>_About</value>
     <comment>Tab header</comment>
   </data>
   <data name="AboutCompany" xml:space="preserve">
@@ -140,28 +140,28 @@
     <value>Add</value>
   </data>
   <data name="ButtonClearAll" xml:space="preserve">
-    <value>Clear all</value>
+    <value>Cl_ear all</value>
   </data>
   <data name="ButtonDefaults" xml:space="preserve">
-    <value>Restore defaults</value>
+    <value>_Restore defaults</value>
   </data>
   <data name="ButtonDeselect" xml:space="preserve">
-    <value>Deselect</value>
+    <value>_Deselect</value>
   </data>
   <data name="ButtonExport" xml:space="preserve">
-    <value>Export</value>
+    <value>E_xport</value>
   </data>
   <data name="ButtonImport" xml:space="preserve">
-    <value>Import</value>
+    <value>I_mport</value>
   </data>
   <data name="ButtonModify" xml:space="preserve">
-    <value>Modify</value>
+    <value>Modi_fy</value>
   </data>
   <data name="ButtonRemove" xml:space="preserve">
-    <value>Remove</value>
+    <value>_Remove</value>
   </data>
   <data name="CheckUpdates" xml:space="preserve">
-    <value>Check for updates</value>
+    <value>_Check for updates</value>
     <comment>Button in about tab</comment>
   </data>
   <data name="Download" xml:space="preserve">
@@ -184,14 +184,14 @@
     <value>No updates available</value>
   </data>
   <data name="Preferences" xml:space="preserve">
-    <value>Preferences</value>
+    <value>P_references</value>
     <comment>Tab header</comment>
   </data>
   <data name="ProgramName" xml:space="preserve">
     <value>Windows Bootscreen Simulator Plus</value>
   </data>
   <data name="ProgressBars" xml:space="preserve">
-    <value>Progress bars</value>
+    <value>_Progress bars</value>
     <comment>Tab header</comment>
   </data>
   <data name="ProgressBarsCount" xml:space="preserve">
@@ -207,15 +207,15 @@
     <value>Selected preset: {0}</value>
   </data>
   <data name="Registry" xml:space="preserve">
-    <value>Registry</value>
+    <value>Registr_y</value>
     <comment>Tab header</comment>
   </data>
   <data name="ReportBug" xml:space="preserve">
-    <value>Report a bug</value>
+    <value>_Report a bug</value>
     <comment>Button in about tab</comment>
   </data>
   <data name="Simulator" xml:space="preserve">
-    <value>Simulator</value>
+    <value>_Simulator</value>
     <comment>Tab header</comment>
   </data>
   <data name="SimulatorFloatRandom" xml:space="preserve">
@@ -225,7 +225,7 @@
     <value>Simulate this boot screen</value>
   </data>
   <data name="Templates" xml:space="preserve">
-    <value>Templates</value>
+    <value>_Templates</value>
     <comment>Tab header</comment>
   </data>
   <data name="TemplatesAdd" xml:space="preserve">
@@ -238,7 +238,7 @@
     <value>Import boot screen</value>
   </data>
   <data name="TemplatesAddManual" xml:space="preserve">
-    <value>Specify simulator manually</value>
+    <value>Specify simulator ma_nually</value>
   </data>
   <data name="TitleImportBootscreen" xml:space="preserve">
     <value>Import boot screen</value>
@@ -336,10 +336,10 @@
     <value>Graphic replacement</value>
   </data>
   <data name="ButtonReplace" xml:space="preserve">
-    <value>Replace</value>
+    <value>Repla_ce</value>
   </data>
   <data name="ButtonChange" xml:space="preserve">
-    <value>Change</value>
+    <value>_Change</value>
   </data>
   <data name="ErrorsUpdateCheckHeader" xml:space="preserve">
     <value>Error checking for updates</value>
@@ -561,7 +561,7 @@ If this is the first time this has happened, restart the program. If this keeps 
     <value>Choose replacement graphic</value>
   </data>
   <data name="Manual" xml:space="preserve">
-    <value>User manual</value>
+    <value>_User manual</value>
   </data>
   <data name="ErrorsSlitFormat" xml:space="preserve">
     <value>The slit image is not in a supported file format</value>

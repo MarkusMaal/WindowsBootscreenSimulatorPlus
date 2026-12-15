@@ -21,6 +21,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             var up = ((App)Application.Current).UserPreferences;
+            var usedLetters = "";
             RootStackPanel.Children.Clear();
             var bwp = new WrapPanel()
             {
@@ -28,10 +29,21 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             foreach (var key in up.Bools.Keys)
             {
                 var tip = up.Bools["Display tooltips"] ? UserPreferences.GetTooltip(key) : null;
+                var tag = UserPreferences.TranslateString(key);
+                var mneumonicTag = "";
+                for (int i = 0; i < tag.Length; i++)
+                {
+                    if (!usedLetters.Contains(tag[i]) && !mneumonicTag.Contains("_"))
+                    {
+                        usedLetters += tag[i];
+                        mneumonicTag += "_";
+                    }
+                    mneumonicTag += tag[i];
+                }
                 var cb = new CheckBox()
                 {
                     IsChecked = up.Bools[key],
-                    Content = UserPreferences.TranslateString(key),
+                    Content = mneumonicTag,
                     ToolTip = tip
                 };
                 cb.Checked += (_, _) => up.Bools[key] = cb.IsChecked ?? false;
@@ -57,11 +69,22 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 var wrapPanel = new WrapPanel();
                 foreach (var enumVal in UserPreferences.GetEnumValues(up.Enums[key].GetType()))
                 {
+                    var tag = UserPreferences.TranslateString(humanNames[i]);
+                    var mneumonicTag = "";
+                    for (int j = 0; j < tag.Length; j++)
+                    {
+                        if (!usedLetters.Contains(tag[j]) && !mneumonicTag.Contains("_"))
+                        {
+                            usedLetters += tag[j];
+                            mneumonicTag += "_";
+                        }
+                        mneumonicTag += tag[j];
+                    }
                     var tip = up.Bools["Display tooltips"] ? UserPreferences.GetTooltip(humanNames[i]) : null;
                     var rb = new RadioButton()
                     {
                         IsChecked = Convert.ToInt32(up.Enums[key]) == i,
-                        Content = UserPreferences.TranslateString(humanNames[i]),
+                        Content = mneumonicTag,
                         ToolTip = tip
                     };
                     var t = up.Enums[key].GetType();

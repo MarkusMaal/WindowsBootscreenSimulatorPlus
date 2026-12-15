@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About" xml:space="preserve">
-    <value>Teave</value>
+    <value>_Teave</value>
   </data>
   <data name="AboutCompany" xml:space="preserve">
     <value>Markuse tarkvara</value>
@@ -139,28 +139,28 @@
     <value>Lisa</value>
   </data>
   <data name="ButtonClearAll" xml:space="preserve">
-    <value>Tühjenda kõik</value>
+    <value>T_ühjenda kõik</value>
   </data>
   <data name="ButtonDefaults" xml:space="preserve">
-    <value>Taasta vaikesätted</value>
+    <value>Taasta vaikes_ätted</value>
   </data>
   <data name="ButtonDeselect" xml:space="preserve">
-    <value>Tühista valik</value>
+    <value>Tühista _valik</value>
   </data>
   <data name="ButtonExport" xml:space="preserve">
-    <value>Ekspordi</value>
+    <value>E_kspordi</value>
   </data>
   <data name="ButtonImport" xml:space="preserve">
-    <value>Impordi</value>
+    <value>I_mpordi</value>
   </data>
   <data name="ButtonModify" xml:space="preserve">
-    <value>Muuda</value>
+    <value>M_uuda</value>
   </data>
   <data name="ButtonRemove" xml:space="preserve">
-    <value>Eemalda</value>
+    <value>E_emalda</value>
   </data>
   <data name="CheckUpdates" xml:space="preserve">
-    <value>Otsi värskendusi</value>
+    <value>_Otsi värskendusi</value>
   </data>
   <data name="Download" xml:space="preserve">
     <value>Laadi alla</value>
@@ -181,13 +181,13 @@
     <value>Värskendusi pole saadaval</value>
   </data>
   <data name="Preferences" xml:space="preserve">
-    <value>Eelistused</value>
+    <value>Ee_listused</value>
   </data>
   <data name="ProgramName" xml:space="preserve">
     <value>Windows Buutimisekraani Simulaator Pluss</value>
   </data>
   <data name="ProgressBars" xml:space="preserve">
-    <value>Edenemisribad</value>
+    <value>_Edenemisribad</value>
   </data>
   <data name="ProgressBarsCount" xml:space="preserve">
     <value>Kokku:</value>
@@ -202,13 +202,13 @@
     <value>Valitud eelseadistus: {0}</value>
   </data>
   <data name="Registry" xml:space="preserve">
-    <value>Registrid</value>
+    <value>Registr_id</value>
   </data>
   <data name="ReportBug" xml:space="preserve">
-    <value>Teavita veast</value>
+    <value>Teavita _veast</value>
   </data>
   <data name="Simulator" xml:space="preserve">
-    <value>Simulaator</value>
+    <value>_Simulaator</value>
   </data>
   <data name="SimulatorFloatRandom" xml:space="preserve">
     <value>Simuleeri juhuslikku buutimisekraani</value>
@@ -217,7 +217,7 @@
     <value>Simuleeri seda käivitusekraani</value>
   </data>
   <data name="Templates" xml:space="preserve">
-    <value>Mallid</value>
+    <value>_Mallid</value>
   </data>
   <data name="TemplatesAdd" xml:space="preserve">
     <value>Lisa uus</value>
@@ -229,7 +229,7 @@
     <value>Impordi käivitusekraan</value>
   </data>
   <data name="TemplatesAddManual" xml:space="preserve">
-    <value>Vali simulaator käsitsi</value>
+    <value>Vali simulaator käsits_i</value>
   </data>
   <data name="TitleImportBootscreen" xml:space="preserve">
     <value>Impordi käivitusekraan</value>
@@ -325,10 +325,10 @@
     <value>Graafika asendamine</value>
   </data>
   <data name="ButtonReplace" xml:space="preserve">
-    <value>Asenda</value>
+    <value>Asen_da</value>
   </data>
   <data name="ButtonChange" xml:space="preserve">
-    <value>Muuda</value>
+    <value>M_uuda</value>
   </data>
   <data name="ErrorsUpdateCheckHeader" xml:space="preserve">
     <value>Värskenduste otsimine nurjus</value>
@@ -550,7 +550,7 @@ Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. 
     <value>Vali asendatav graafika</value>
   </data>
   <data name="Manual" xml:space="preserve">
-    <value>Kasutusjuhend</value>
+    <value>Kasutus_juhend</value>
   </data>
   <data name="ErrorsSlitFormat" xml:space="preserve">
     <value>Pilu kujutis ei ole toetatud formaadis</value>

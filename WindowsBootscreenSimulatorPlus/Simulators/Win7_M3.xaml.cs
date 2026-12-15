@@ -139,6 +139,11 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                             ProgressBarImg.Source = frames[i];
                         });
                     }
+                    Thread.Sleep(delay);
+                    Dispatcher.Invoke(() =>
+                    {
+                        ProgressBarImg.Source = frames[0];
+                    });
                     startFrame = Loop;
                 }
 

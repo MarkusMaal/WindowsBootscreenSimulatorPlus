@@ -616,6 +616,20 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Window_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
         {
+            if (e.Key == System.Windows.Input.Key.F1 && Simulators.Length > 0)
+                Mw1.OsList.SelectedIndex = 0;
+            if (e.Key == System.Windows.Input.Key.F2 && Mw1.OsList.SelectedIndex > 0)
+                Mw1.OsList.SelectedIndex--;
+            else if (e.Key == System.Windows.Input.Key.F3 && Mw1.OsList.SelectedIndex < Mw1.OsList.Items.Count)
+                Mw1.OsList.SelectedIndex++;
+            else if (e.Key == System.Windows.Input.Key.F4 && Simulators.Length > 0)
+                Mw1.OsList.SelectedIndex = Simulators.Length - 1;
+            else if (e.Key == System.Windows.Input.Key.F5 && Simulators.Length > 0)
+                Button_Click(sender, e);
+            else if (e.Key == System.Windows.Input.Key.F6 && Simulators.Length > 0)
+                FloatingLuckyButton_Click(sender, e);
+            else if (e.Key == System.Windows.Input.Key.F8 && (SnackBar1.IsActive || Debugger.IsAttached))
+                ((App)Application.Current).UpdateNow();
             if (e.Key == System.Windows.Input.Key.F12 && ctrl)
             {
                 Registry.Visibility = Registry.Visibility == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;

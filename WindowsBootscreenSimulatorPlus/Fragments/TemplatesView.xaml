@@ -51,7 +51,7 @@
                         <ColumnDefinition Width="100"></ColumnDefinition>
                         <ColumnDefinition Width="*"></ColumnDefinition>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Margin="0,0,10,0" Text="{x:Static localization:Strings.Name}" />
+                    <Label Grid.Column="0" Margin="0,0,10,0" Content="{x:Static localization:Strings.Name}" />
                     <TextBox Grid.Column="1" Name="NewPresetName" TextChanged="NewPresetName_TextChanged"></TextBox>
                 </Grid>
                 <Grid Margin="0,10">
@@ -59,7 +59,7 @@
                         <ColumnDefinition Width="100"></ColumnDefinition>
                         <ColumnDefinition Width="*"></ColumnDefinition>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Margin="0,0,10,0" Text="{x:Static localization:Strings.TemplatesAddBase}"></TextBlock>
+                    <Label Grid.Column="0" Margin="0,0,10,0" Content="{x:Static localization:Strings.TemplatesAddBase}"></Label>
                     <ComboBox Grid.Column="1" Name="NewPresetComboBox" ItemsSource="{Binding BaseTemplates}" SelectionChanged="NewPresetComboBox_SelectionChanged"></ComboBox>
                 </Grid>
                 <Grid Margin="0,10">
@@ -67,7 +67,7 @@
                         <ColumnDefinition Width="100"></ColumnDefinition>
                         <ColumnDefinition Width="*"></ColumnDefinition>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Margin="0,0,10,0" Text="{x:Static localization:Strings.Simulator}"></TextBlock>
+                    <Label Grid.Column="0" Margin="0,0,10,0" Content="{x:Static localization:Strings.Simulator}"></Label>
                     <ComboBox IsEnabled="{Binding ElementName=ManualSimulatorCheckBox, Path=IsChecked}" Grid.Column="1" Name="NewPresetOsComboBox" ItemsSource="{Binding Systems}"></ComboBox>
                 </Grid>
                 <CheckBox Margin="0,10" Name="ManualSimulatorCheckBox" Content="{x:Static localization:Strings.TemplatesAddManual}"></CheckBox>

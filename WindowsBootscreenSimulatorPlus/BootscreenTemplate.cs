@@ -44,6 +44,9 @@ namespace WindowsBootscreenSimulatorPlus
         {
             {"et-EE", new()
                 {
+                    {"Startup text margin", "Käivitumise teksti veeris" },
+                    {"Copyright text margin", "Autoriõiguse teksti veeris" },
+                    {"Animation margin", "Animatsiooni veeris" },
                     {"Frame delay (ms)", "Kaadri viivis (ms)" },
                     {"Background", "Tagaplaan" },
                     {"Foreground", "Esiplaan" },
@@ -670,10 +673,13 @@ namespace WindowsBootscreenSimulatorPlus
                         };
                         if (w is Win7 w7)
                         {
+                            w7.StartupText.Margin = new Thickness(0, GetIntValue("Startup text margin", 235), 0, 0);
+                            w7.AnimationGrid.Margin = new Thickness(0, 0, 0, GetIntValue("Animation margin", 100));
                             w7.StartupText.Text = GetBoolValue("Resume from hibernation") ? GetStringValue("Resuming text", "undefined") : GetStringValue("Startup text", "undefined");
                             w7.StartupText.Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 255, 255, 255)));
                             w7.RootGrid.Background = new SolidColorBrush(GetColorValue("Background", Color.FromArgb(255, 0, 0, 0)));
                             w7.CopyrightText.Foreground = new SolidColorBrush(GetColorValue("Secondary", Color.FromArgb(255, 128, 128, 128)));
+                            w7.CopyrightText.Margin = new Thickness(0, 0, 0, GetIntValue("Copyright text margin", 51));
                             w7.CopyrightText.Text = GetStringValue("Copyright", "undefined");
                             if (GetFontValue("Center text font") != null && GetFontValue("Copyright font") != null)
                             {
@@ -1014,10 +1020,20 @@ namespace WindowsBootscreenSimulatorPlus
                 w.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
                 w.Cursor = formCursor;
                 w.Closed += (_, _) => App.CheckWindows();
+                w.SizeToContent = SizeToContent.Height;
+                w.ResizeMode = ResizeMode.NoResize;
+                w.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                 if (up.SelectedStretchMode == UserPreferences.StretchMode.NoStretch && !up.Bools["Fullscreen"])
                 {
                     w.SizeToContent = SizeToContent.WidthAndHeight;
                     w.ResizeMode = ResizeMode.CanMinimize;
+                } else
+                {
+                    w.Loaded += (_, _) =>
+                    {
+                        w.ResizeMode = ResizeMode.CanResize;
+                        w.SizeToContent = SizeToContent.Manual;
+                    };
                 }
                 return w;
             }
@@ -1087,6 +1103,9 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Loop start frame", 60);
                     SetValue("Frame delay (ms)", 80);
                     SetValue("Resume from hibernation", false);
+                    SetValue("Startup text margin", 235);
+                    SetValue("Copyright text margin", 51);
+                    SetValue("Animation margin", 100);
                     break;
                 case Simulator.Windows9x:
                     HideValue("Invert");

@@ -61,7 +61,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to About.
+        ///   Looks up a localized string similar to _About.
         /// </summary>
         public static string About {
             get {
@@ -151,7 +151,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Change.
+        ///   Looks up a localized string similar to _Change.
         /// </summary>
         public static string ButtonChange {
             get {
@@ -160,7 +160,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Clear all.
+        ///   Looks up a localized string similar to Cl_ear all.
         /// </summary>
         public static string ButtonClearAll {
             get {
@@ -169,7 +169,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Restore defaults.
+        ///   Looks up a localized string similar to _Restore defaults.
         /// </summary>
         public static string ButtonDefaults {
             get {
@@ -178,7 +178,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Deselect.
+        ///   Looks up a localized string similar to _Deselect.
         /// </summary>
         public static string ButtonDeselect {
             get {
@@ -187,7 +187,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Export.
+        ///   Looks up a localized string similar to E_xport.
         /// </summary>
         public static string ButtonExport {
             get {
@@ -196,7 +196,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Import.
+        ///   Looks up a localized string similar to I_mport.
         /// </summary>
         public static string ButtonImport {
             get {
@@ -205,7 +205,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Modify.
+        ///   Looks up a localized string similar to Modi_fy.
         /// </summary>
         public static string ButtonModify {
             get {
@@ -214,7 +214,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remove.
+        ///   Looks up a localized string similar to _Remove.
         /// </summary>
         public static string ButtonRemove {
             get {
@@ -223,7 +223,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Replace.
+        ///   Looks up a localized string similar to Repla_ce.
         /// </summary>
         public static string ButtonReplace {
             get {
@@ -232,7 +232,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Check for updates.
+        ///   Looks up a localized string similar to _Check for updates.
         /// </summary>
         public static string CheckUpdates {
             get {
@@ -635,7 +635,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to User manual.
+        ///   Looks up a localized string similar to _User manual.
         /// </summary>
         public static string Manual {
             get {
@@ -671,7 +671,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Preferences.
+        ///   Looks up a localized string similar to P_references.
         /// </summary>
         public static string Preferences {
             get {
@@ -689,7 +689,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Progress bars.
+        ///   Looks up a localized string similar to _Progress bars.
         /// </summary>
         public static string ProgressBars {
             get {
@@ -734,7 +734,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Registry.
+        ///   Looks up a localized string similar to Registr_y.
         /// </summary>
         public static string Registry {
             get {
@@ -761,7 +761,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Report a bug.
+        ///   Looks up a localized string similar to _Report a bug.
         /// </summary>
         public static string ReportBug {
             get {
@@ -806,7 +806,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Simulator.
+        ///   Looks up a localized string similar to _Simulator.
         /// </summary>
         public static string Simulator {
             get {
@@ -842,7 +842,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Templates.
+        ///   Looks up a localized string similar to _Templates.
         /// </summary>
         public static string Templates {
             get {
@@ -878,7 +878,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Specify simulator manually.
+        ///   Looks up a localized string similar to Specify simulator ma_nually.
         /// </summary>
         public static string TemplatesAddManual {
             get {

@@ -58,6 +58,33 @@ namespace WindowsBootscreenSimulatorPlus
             }
         }
 
+        public async void UpdateNow()
+        {
+            var genericCulture = new CultureInfo("en-US");
+            var github = new GitHubClient(new ProductHeaderValue("WindowsBootscreenSimulatorPlus"));
+            var releases = await github.Repository.Release.GetAll("MarkusMaal", "WindowsBootscreenSimulatorPlus");
+            var assemblyVer = Assembly.GetExecutingAssembly().GetName().Version;
+            var majorVer = assemblyVer?.Major;
+            var minorVer = assemblyVer?.Minor;
+            var maxVer = 0.0;
+            var maxUrl = "";
+            var changes = "";
+            var cpuArchitecture = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString().ToLower();
+            foreach (var release in releases)
+            {
+
+                if (double.TryParse(release.TagName, genericCulture, out var result) && result >= maxVer)
+                {
+                    maxVer = result;
+                    maxUrl = release.Assets.First(p => p.Name.EndsWith($"_{cpuArchitecture}.exe")).BrowserDownloadUrl;
+                    changes = release.Body.Split('\n')[0].TrimEnd('\r');
+                }
+            }
+            if (!double.TryParse($"{majorVer}.{minorVer}", genericCulture, out var asmVer)) return;
+            asmVer += 0.001 * assemblyVer.Build;
+            UpdateNow(MainWindow, maxVer, maxUrl, changes, genericCulture);
+        }
+
         public async Task CheckUpdateAsync(bool interactive)
         {
             try
@@ -346,17 +373,16 @@ namespace WindowsBootscreenSimulatorPlus
                     {
                         new Thread(() =>
                         {
-                            Thread.Sleep(500);
                             Dispatcher.Invoke(() =>
                             {
-                                TaskDialogOptions opt = new()
+                                if (MainWindow is not MainWindow mw) return;
+                                mw.SnackBar1.IsActive = true;
+                                mw.SnackBarMessage1.Content = Localization.Strings.UpdateSuccess;
+                                mw.SnackBarMessage1.ActionContent = null;
+                                Task.Delay(8000).ContinueWith(_ =>
                                 {
-                                    Owner = MainWindow,
-                                    MainInstruction = Localization.Strings.UpdateSuccess,
-                                    CommonButtons = TaskDialogCommonButtons.OK,
-                                    MainIcon = TaskDialogIcon.Information
-                                };
-                                TaskDialog.Show(opt);
+                                    Dispatcher.Invoke(() => mw.SnackBar1.IsActive = false);
+                                });
                             });
                         }).Start();
                     };

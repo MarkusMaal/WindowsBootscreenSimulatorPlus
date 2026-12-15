@@ -3,17 +3,19 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using TaskDialogInterop;
 using Color = System.Windows.Media.Color;
-using Size = System.Windows.Size;
-using KeyEventArgs = System.Windows.Input.KeyEventArgs;
-using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
-using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
-using TaskDialog = TaskDialogInterop.TaskDialog;
 using HorizontalAlignment = System.Windows.HorizontalAlignment;
 using Image = System.Windows.Controls.Image;
+using KeyEventArgs = System.Windows.Input.KeyEventArgs;
+using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
+using Size = System.Windows.Size;
+using TaskDialog = TaskDialogInterop.TaskDialog;
+using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
+using Window = System.Windows.Window;
 
 namespace WindowsBootscreenSimulatorPlus
 {
@@ -92,13 +94,52 @@ namespace WindowsBootscreenSimulatorPlus
                 }
                 w.WindowStyle = WindowStyle.None;
                 w.WindowState = WindowState.Maximized;
+                w.SizeToContent = SizeToContent.Manual;
             }
             else
             {
                 // restore window
                 w.WindowState = WindowState.Normal;
+                w.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                 w.WindowStyle = WindowStyle.SingleBorderWindow;
+                if (w.FindName("VBox") is not Viewbox vb) return;
+                if (vb.Stretch != Stretch.Fill)
+                {
+                    if (vb.MaxWidth < double.PositiveInfinity)
+                        w.SizeToContent = SizeToContent.WidthAndHeight;
+                    else if (w.Height > w.Width)
+                        w.SizeToContent = SizeToContent.Width;
+                    else
+                        w.SizeToContent = SizeToContent.Height;
+                }
+                MoveToCenter(w);
+
             }
+        }
+
+        /// <summary>
+        /// Moves the window to the center of the current screen, also considering dpi.
+        /// </summary>
+        /// <param name="window"></param>
+        /// <exception cref="ArgumentNullException"></exception>
+
+        // Source - https://stackoverflow.com/a/65755995
+        // Posted by Konstantin S.
+        // Retrieved 2026-12-15, License - CC BY-SA 4.0
+        public static void MoveToCenter(Window window)
+        {
+            window = window ?? throw new ArgumentNullException(nameof(window));
+
+            var helper = new WindowInteropHelper(window);
+            var screen = Screen.FromHandle(helper.Handle);
+            var area = screen.WorkingArea;
+
+            var source = PresentationSource.FromVisual(window);
+            var dpi = source?.CompositionTarget?.TransformFromDevice.M11 ?? 1.0;
+
+            window.Left = dpi * area.Left + (dpi * area.Width - window.Width) / 2;
+            window.Top = dpi * area.Top + (dpi * area.Height - window.Height) / 2;
+            window.SizeToContent = SizeToContent.Manual;
         }
 
         public static void CheckKey(Window w, KeyEventArgs e)
