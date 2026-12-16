@@ -166,6 +166,9 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.HideValue("Computer information");
             newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 160));
             newTemplate.SetValue("Foreground", Color.FromArgb(255, 170, 170, 170));
+            newTemplate.SetValue("Caret", true);
+            newTemplate.HideValue("Caret");
+            newTemplate.Progressors.Remove("Dots progress");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 3.5");
@@ -173,6 +176,8 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Computer information", "1 System Processor [{0} Kb Memory]");
             newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 160));
             newTemplate.SetValue("Foreground", Color.FromArgb(255, 170, 170, 170));
+            newTemplate.SetValue("Caret", true);
+            newTemplate.HideValue("Caret");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 3.51");
@@ -180,6 +185,8 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Computer information", "1 System Processor [{0} Kb Memory]");
             newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 160));
             newTemplate.SetValue("Foreground", Color.FromArgb(255, 170, 170, 170));
+            newTemplate.SetValue("Caret", true);
+            newTemplate.HideValue("Caret");
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.WindowsNT, "Windows NT 4");
@@ -187,6 +194,11 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Computer information", "1 System Processor [{0} MB Memory]");
             newTemplate.SetValue("Background", Color.FromArgb(255, 0, 0, 160));
             newTemplate.SetValue("Foreground", Color.FromArgb(255, 170, 170, 170));
+            Random r = new();
+            for (int i = 0; i < 3; i++)
+            {
+                newTemplate.PushProgressorValue("Dots progress", r.Next(0, 100));
+            }
             _templates.Add(newTemplate);
 
             newTemplate = new BootscreenTemplate(BootscreenTemplate.Simulator.PaletteCycleSimulator, "Windows Memphis");

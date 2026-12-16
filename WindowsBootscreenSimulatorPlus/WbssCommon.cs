@@ -57,18 +57,18 @@ namespace WindowsBootscreenSimulatorPlus
                         vb.VerticalAlignment = VerticalAlignment.Center;
                         if (vb.Child is Grid gr)
                         {
-                            vb.MaxWidth = gr.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
-                            vb.MaxHeight = gr.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
+                            vb.MaxWidth = gr.ActualWidth * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
+                            vb.MaxHeight = gr.ActualHeight * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
                         }
                         else if (vb.Child is Image img)
                         {
-                            vb.MaxWidth = img.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
-                            vb.MaxHeight = img.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
+                            vb.MaxWidth = img.ActualWidth * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
+                            vb.MaxHeight = img.ActualHeight * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
                         }
                         else if (vb.Child is Viewbox vb2)
                         {
-                            vb.MaxWidth = vb2.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
-                            vb.MaxHeight = vb2.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
+                            vb.MaxWidth = vb2.ActualWidth * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
+                            vb.MaxHeight = vb2.ActualHeight * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
                         }
                     }
                     break;

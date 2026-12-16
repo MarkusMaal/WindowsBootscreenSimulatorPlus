@@ -618,8 +618,13 @@ namespace WindowsBootscreenSimulatorPlus
                             OsInfo = GetStringValue("OS information", "(undefined)"),
                             HardInfo = GetStringValue("Computer information", "(undefined)"),
                             Background = new SolidColorBrush(GetColorValue("Background", Color.FromArgb(255, 0, 0, 160))),
-                            Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 170, 170, 170)))
+                            Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 170, 170, 170))),
+                            Dots = GetProgressorValue("Dots progress")
                         };
+                        if (w is WinNT wnt)
+                        {
+                            wnt.Caret.Visibility = GetBoolValue("Caret") ? Visibility.Visible : Visibility.Hidden;
+                        }
                         break;
                     case Simulator.WindowsVistaNative:
                         var selVar = GetChoice("Variant")?.SelectedValue;
@@ -1066,6 +1071,8 @@ namespace WindowsBootscreenSimulatorPlus
         /// </summary>
         private void InitializeSimulator()
         {
+            Random r = new();
+            List<int> increments;
             switch (SimulatorType)
             {
                 case Simulator.WindowsMetro:
@@ -1081,9 +1088,17 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Simulate fade-out", true);
                     SetValue("Frame delay (ms)", 32);
                     break;
+                case Simulator.WindowsNT:
+                    increments = [];
+                    increments.Add(r.Next(5000, 7000));
+                    for (int i = 0; i < 3; i++)
+                    {
+                        increments.Add(r.Next(0, 100));
+                    }
+                    SetValue("Dots progress", [.. increments]);
+                    break;
                 case Simulator.Windows2000:
-                    Random r = new();
-                    List<int> increments = [];
+                    increments = [];
                     for (int i = 0; i < 19; i++)
                     {
                         increments.Add(r.Next(0, 5000));
