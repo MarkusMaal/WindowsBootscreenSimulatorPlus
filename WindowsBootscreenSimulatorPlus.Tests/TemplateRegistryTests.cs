@@ -115,7 +115,7 @@ public class TemplateRegistryTests
 
             foreach (var p in oldPreset.GetAllProgressorKeys())
             {
-                for (int j = 0; j < p.Length; j++)
+                for (int j = 0; j < oldPreset.GetProgressorValue(p).Length; j++)
                 {
                     Assert.AreEqual(oldPreset.GetProgressorValue(p)[j], newPreset.GetProgressorValue(p)[j]);
                 }
