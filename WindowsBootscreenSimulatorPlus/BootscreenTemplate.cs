@@ -1025,7 +1025,8 @@ namespace WindowsBootscreenSimulatorPlus
                 w.MouseDoubleClick += (_, _) => WbssCommon.MouseDoubleClick(w);
                 w.Cursor = formCursor;
                 w.Closed += (_, _) => App.CheckWindows();
-                w.SizeToContent = SizeToContent.Height;
+                if (w.WindowStyle != WindowStyle.None)
+                    w.SizeToContent = SizeToContent.Height;
                 w.ResizeMode = ResizeMode.NoResize;
                 w.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                 if (up.SelectedStretchMode == UserPreferences.StretchMode.NoStretch && !up.Bools["Fullscreen"])
@@ -1036,6 +1037,7 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     w.Loaded += (_, _) =>
                     {
+                        if (w.WindowState == WindowState.Maximized && w.WindowStyle == WindowStyle.None) return;
                         w.ResizeMode = ResizeMode.CanResize;
                         w.SizeToContent = SizeToContent.Manual;
                     };

@@ -1,8 +1,8 @@
 ﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
-using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Cursors = System.Windows.Input.Cursors;
 
 namespace WindowsBootscreenSimulatorPlus
@@ -63,9 +63,17 @@ namespace WindowsBootscreenSimulatorPlus
                     }
                     try
                     {
+                        var bmp = WbssCommon.DrawCharacters(bg, fg, bootscreenText, 640, 480);
+                        bmp?.CopyPixels(pixels, bmp.PixelWidth * 3, 0);
+                        if (bmp == null) continue;
+                        var pixelWidth = bmp.PixelWidth;
+                        var pixelHeight = bmp.PixelHeight;
+                        var dpiX = bmp.DpiX;
+                        var dpiY = bmp.DpiY;
                         Dispatcher.Invoke(() =>
                         {
-                            var bmp = WbssCommon.DrawCharacters(bg, fg, bootscreenText, 640, 480);
+                            var lpixels = pixels;
+                            bmp = BitmapSource.Create(pixelWidth, pixelHeight, dpiX, dpiY, PixelFormats.Rgb24, null, lpixels, pixelWidth * 3);
                             GenerateCenterText.Visibility = Visibility.Collapsed;
                             RasterImage.Source = bmp;
                             if (Cursor != Cursors.None)
