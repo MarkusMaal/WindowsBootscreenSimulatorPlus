@@ -32,7 +32,6 @@ namespace WindowsBootscreenSimulatorPlus
     /// </summary>
     public partial class MainWindow : Window
     {
-        Random r = new();
         public MainWindow()
         {
             InitializeComponent();
@@ -47,9 +46,11 @@ namespace WindowsBootscreenSimulatorPlus
         public static readonly DependencyProperty SimulatorProperty =
             DependencyProperty.Register("Simulators", typeof(string[]), typeof(MainWindow), new PropertyMetadata(Array.Empty<string>()));
 
-        public ObservableCollection<BootscreenTemplate> Templates { get => new (((App)Application.Current).TemplateRegistry.AllTemplates);
+        public ObservableCollection<BootscreenTemplate> Templates { get => new (((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
             set {
-                ((App)Application.Current).TemplateRegistry.AllTemplates = [.. value.ToArray()];
+                var tr = ((App)Application.Current).TemplateRegistry;
+                if (tr == null) return;
+                tr.AllTemplates = [.. value.ToArray()];
             }
         }
 
@@ -152,7 +153,7 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 var w = GetWindow(v);
                 Debug.WriteLine("Opened " + w.Title);
-                Task.Delay(r.Next(0, 50)).ContinueWith(_ =>
+                Task.Delay(Program.RNG.Next(0, 50)).ContinueWith(_ =>
                 {
                     w.Dispatcher.Invoke(() => {
                         Debug.WriteLine("Closing " + w.Title);
@@ -165,7 +166,7 @@ namespace WindowsBootscreenSimulatorPlus
         public void Button_Click(object sender, RoutedEventArgs e)
         {
             if (Mw1.OsList.SelectedIndex == -1) return;
-            ((App)Application.Current).TemplateRegistry.Simulate(Mw1.OsList.SelectedIndex, this);
+            ((App)Application.Current).TemplateRegistry?.Simulate(Mw1.OsList.SelectedIndex, this);
         }
 
         public void OsSwitch()
@@ -176,9 +177,15 @@ namespace WindowsBootscreenSimulatorPlus
             Mw1.TemplateColors.Children.Clear();
             Mw1.TemplateNumbers.Children.Clear();
             Mw1.TemplateChoices.Children.Clear();
+            Mw1.TemplateConfig.Visibility = Visibility.Collapsed;
+            Mw1.TemplateStrings.Visibility = Visibility.Collapsed;
+            Mw1.TemplateColors.Visibility = Visibility.Collapsed;
+            Mw1.TemplateNumbers.Visibility = Visibility.Collapsed;
+            Mw1.TemplateChoices.Visibility = Visibility.Collapsed;
+            Mw1.TemplateImages.Visibility = Visibility.Collapsed;
             if (Mw1.OsList.SelectedIndex < 0) return;
-            var bsT = ((App)Application.Current).TemplateRegistry.Templates[Mw1.OsList.SelectedIndex];
-            var showTips = ((App)Application.Current).UserPreferences.Bools["Display tooltips"];
+            var bsT = ((App)Application.Current).TemplateRegistry?.Templates[Mw1.OsList.SelectedIndex] ?? new BootscreenTemplate();
+            var showTips = ((App)Application.Current).UserPreferences?.Bools["Display tooltips"] ?? false;
             foreach (var b in bsT.GetAllBoolKeys())
             {
                 var tip = showTips ? BootscreenTemplate.GetTooltip(b) : null;
@@ -199,12 +206,14 @@ namespace WindowsBootscreenSimulatorPlus
                 cb.Margin = new Thickness(0, 0, 10, 0);
                 Mw1.TemplateConfig.Children.Add(cb);
             }
+            if (Mw1.TemplateConfig.Children.Count > 0)
+                Mw1.TemplateConfig.Visibility = Visibility.Visible;
             foreach (var c in bsT.GetAllChoiceKeys())
             {
                 var items = bsT.GetChoice(c)?.Values ?? [];
                 var sp = new Grid()
                 {
-                    Margin = new Thickness(10)
+                    Margin = new Thickness(10,5,10,10)
                 };
 
                 sp.ColumnDefinitions.Add(new ColumnDefinition() { Width = GridLength.Auto });
@@ -213,7 +222,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var l = new Label()
                 {
                     Content = BootscreenTemplate.TranslateString(c),
-                    Margin = new Thickness(0,0,5,0)
+                    Margin = new Thickness(0,1,5,0)
                 };
                 l.SetValue(Grid.ColumnProperty, 0);
                 var cb = new ComboBox()
@@ -238,6 +247,8 @@ namespace WindowsBootscreenSimulatorPlus
                 sp.Children.Add(cb);
                 Mw1.TemplateChoices.Children.Add(sp);
             }
+            if (Mw1.TemplateChoices.Children.Count > 0)
+                Mw1.TemplateChoices.Visibility = Visibility.Visible;
             foreach (var b in bsT.GetAllIntKeys())
             {
                 var l = new Label()
@@ -263,6 +274,8 @@ namespace WindowsBootscreenSimulatorPlus
                 sp.Children.Add(cb);
                 Mw1.TemplateNumbers.Children.Add(sp);
             }
+            if (Mw1.TemplateNumbers.Children.Count > 0)
+                Mw1.TemplateNumbers.Visibility = Visibility.Visible;
 
             foreach (var key in bsT.GetAllColorKeys())
             {
@@ -317,6 +330,8 @@ namespace WindowsBootscreenSimulatorPlus
                 sp.Children.Add(rect);
                 Mw1.TemplateColors.Children.Add(sp);
             }
+            if (Mw1.TemplateColors.Children.Count > 0)
+                Mw1.TemplateColors.Visibility = Visibility.Visible;
 
             foreach (var s in bsT.GetAllStringKeys())
             {
@@ -381,7 +396,7 @@ namespace WindowsBootscreenSimulatorPlus
                         FontMustExist = true
                     };
                     var font = bsT.GetFontValue(key);
-                    fontDialog.Font = new System.Drawing.Font(new System.Drawing.FontFamily(font?.FontFamily ?? ""), (float?)font?.FontSize ?? 8, System.Drawing.FontStyle.Regular);
+                    fontDialog.Font = new Font(new System.Drawing.FontFamily(font?.FontFamily ?? ""), (float?)font?.FontSize ?? 8, System.Drawing.FontStyle.Regular);
                     if (fontDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                     {
                         bsT.SetValue(key, new BootscreenTemplate.TemplateFont()
@@ -396,6 +411,8 @@ namespace WindowsBootscreenSimulatorPlus
                 sp.Children.Add(btn);
                 Mw1.TemplateStrings.Children.Add(sp);
             }
+            if (Mw1.TemplateStrings.Children.Count > 0)
+                Mw1.TemplateStrings.Visibility = Visibility.Visible;
 
             foreach (var key in bsT.GetAllImageKeys())
             {
@@ -412,11 +429,6 @@ namespace WindowsBootscreenSimulatorPlus
                 };
                 lbl.SetValue(Grid.RowProperty, 0);
                 sp.Children.Add(lbl);
-                BitmapImage bmp = new();
-                var ms = new MemoryStream(bsT.GetImageValue(key));
-                bmp.BeginInit();
-                bmp.StreamSource = ms;
-                bmp.EndInit();
                 var img = new Image()
                 {
                     MaxWidth = 200,
@@ -424,98 +436,136 @@ namespace WindowsBootscreenSimulatorPlus
                     Margin = new Thickness(5, 5, 0, 0),
                     Stretch = Stretch.Uniform,
                 };
-                if (bsT.GetIntValue("Frame width") != -1)
+                var ms = new MemoryStream(bsT.GetImageValue(key));
+                new Thread(() =>
                 {
-                    try
+                    BitmapImage bmp = new();
+                    bmp.BeginInit();
+                    bmp.StreamSource = ms;
+                    bmp.EndInit();
+                    bmp.Freeze();
+                    if (bsT.GetIntValue("Frame width") != -1)
                     {
-                        var w = bsT.GetIntValue("Frame width");
-                        var h = bsT.GetIntValue("Frame height");
-                        var rect = new Int32Rect(0, bmp.PixelHeight - h, Math.Min(bmp.PixelWidth, w), h);
-                        CroppedBitmap cbmp = new(bmp, rect);
-                        img.Source = cbmp;
-                        lbl.Content = BootscreenTemplate.TranslateString($"{key} (frame: {w}x{h}, full: {bmp.PixelWidth}x{bmp.PixelHeight})");
-                    } catch when (!Debugger.IsAttached)
-                    {
-                        img.Source = null;
-                        lbl.Content = BootscreenTemplate.TranslateString($"{key}");
-                    }
-                }
-                else
-                {
-                    img.Source = bmp;
-                    lbl.Content = BootscreenTemplate.TranslateString($"{key} ({bmp.PixelWidth}x{bmp.PixelHeight})");
-                }
-                img.SetValue(Grid.RowProperty, 1);
-                img.Unloaded += (_, _) =>
-                {
-                    ms.Close();
-                };
-                sp.Children.Add(img);
-                var btn = new Button()
-                {
-                    Content = Localization.Strings.ButtonReplace,
-                    HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
-                    HorizontalContentAlignment = System.Windows.HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center,
-                };
-                btn.SetValue(Grid.RowProperty, 1);
-                btn.Click += (_, _) =>
-                {
-
-                    OpenFileDialog ofd = new()
-                    {
-                        Filter = $"{Localization.Strings.FileformatImages} (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe|{Localization.Strings.FileformatLogosys} (*.sys)|*.sys",
-                        Title = Localization.Strings.ReplacementGraphicHeader,
-                        InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)
-                    };
-                    if (bsT.Type == BootscreenTemplate.Simulator.PaletteCycleSimulator)
-                        ofd.Filter = $"{Localization.Strings.FileformatLogosys} (*.sys)|*.sys|{Localization.Strings.FileformatImages} (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe";
-                    if (ofd.ShowDialog() == true)
-                    {
-                        var backup = bsT.GetImageValue(key);
-                        bsT.SetValue(key, File.ReadAllBytes(ofd.FileName), true);
                         try
                         {
-                            ms.Close();
-                            BitmapImage bmp = new();
-                            ms = new MemoryStream(bsT.GetImageValue(key));
-                            bmp.BeginInit();
-                            bmp.StreamSource = ms;
-                            bmp.EndInit();
-                            if (bsT.GetIntValue("Frame width") != -1)
+                            var w = bsT.GetIntValue("Frame width");
+                            var h = bsT.GetIntValue("Frame height");
+                            var rect = new Int32Rect(0, bmp.PixelHeight - h, Math.Min(bmp.PixelWidth, w), h);
+                            CroppedBitmap cbmp = new(bmp, rect);
+                            cbmp.Freeze();
+                            Dispatcher.Invoke(() =>
                             {
-                                var w = bsT.GetIntValue("Frame width");
-                                var h = bsT.GetIntValue("Frame height");
-                                CroppedBitmap cbmp = new(bmp, new Int32Rect(0, bmp.PixelHeight - h, Math.Min(bmp.PixelWidth, w), h));
                                 img.Source = cbmp;
-                                lbl.Content = $"{key} (frame: {w}x{h}, full: {bmp.PixelWidth}x{bmp.PixelHeight})";
-                            }
-                            else
-                            {
-                                img.Source = bmp;
-                                lbl.Content = $"{key} ({bmp.PixelWidth}x{bmp.PixelHeight})";
-                            }
+                                lbl.Content = BootscreenTemplate.TranslateString($"{key} (frame: {w}x{h}, full: {bmp.PixelWidth}x{bmp.PixelHeight})");
+                            });
                         }
                         catch when (!Debugger.IsAttached)
                         {
-
-                            TaskDialogOptions config = new()
+                            Dispatcher.Invoke(() =>
                             {
-                                Owner = this,
-                                MainInstruction = Localization.Strings.HeaderGraphicReplace,
-                                Content = Localization.Strings.ErrorsGraphicReplacement,
-                                CustomButtons = ["OK"],
-                                MainIcon = TaskDialogIcon.Error,
-                                Title = Localization.Strings.ProgramName
-                            };
-                            TaskDialog.Show(config);
-                            bsT.SetValue("Graphic", backup, true);
+                                img.Source = null;
+                                lbl.Content = BootscreenTemplate.TranslateString($"{key}");
+                            });
                         }
                     }
-                };
-                sp.Children.Add(btn);
+                    else
+                    {
+                        Dispatcher.Invoke(() =>
+                        {
+                            img.Source = bmp;
+                            lbl.Content = BootscreenTemplate.TranslateString($"{key} ({bmp.PixelWidth}x{bmp.PixelHeight})");
+                        });
+                    }
+                    Dispatcher.Invoke(() =>
+                    {
+                        img.Unloaded += (_, _) =>
+                        {
+                            ms.Close();
+                        };
+                        img.SetValue(Grid.RowProperty, 1);
+                        sp.Children.Add(img);
+                        var btn = new Button()
+                        {
+                            Content = Localization.Strings.ButtonReplace,
+                            HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
+                            HorizontalContentAlignment = System.Windows.HorizontalAlignment.Center,
+                            VerticalAlignment = VerticalAlignment.Center,
+                        };
+                        btn.SetValue(Grid.RowProperty, 1);
+                        btn.Click += (_, _) =>
+                        {
+
+                            OpenFileDialog ofd = new()
+                            {
+                                Filter = $"{Localization.Strings.FileformatImages} (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe|{Localization.Strings.FileformatLogosys} (*.sys)|*.sys",
+                                Title = Localization.Strings.ReplacementGraphicHeader,
+                                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)
+                            };
+                            if (bsT.Type == BootscreenTemplate.Simulator.PaletteCycleSimulator)
+                                ofd.Filter = $"{Localization.Strings.FileformatLogosys} (*.sys)|*.sys|{Localization.Strings.FileformatImages} (*.png, *.bmp, *.jpeg)|*.png;*.bmp;*.jpeg;*.jpg;*.jpe";
+                            if (ofd.ShowDialog() == true)
+                            {
+                                var backup = bsT.GetImageValue(key);
+                                bsT.SetValue(key, File.ReadAllBytes(ofd.FileName), true);
+                                try
+                                {
+                                    ms.Close();
+                                    new Thread(() =>
+                                    {
+                                        BitmapImage bmp = new();
+                                        ms = new MemoryStream(bsT.GetImageValue(key));
+                                        bmp.BeginInit();
+                                        bmp.StreamSource = ms;
+                                        bmp.EndInit();
+                                        bmp.Freeze();
+                                        if (bsT.GetIntValue("Frame width") != -1)
+                                        {
+                                            var w = bsT.GetIntValue("Frame width");
+                                            var h = bsT.GetIntValue("Frame height");
+                                            CroppedBitmap cbmp = new(bmp, new Int32Rect(0, bmp.PixelHeight - h, Math.Min(bmp.PixelWidth, w), h));
+                                            cbmp.Freeze();
+                                            Dispatcher.Invoke(() =>
+                                            {
+                                                img.Source = cbmp;
+                                                img.Unloaded += (_, _) => ms.Close();
+                                                lbl.Content = $"{key} (frame: {w}x{h}, full: {bmp.PixelWidth}x{bmp.PixelHeight})";
+                                            });
+                                        }
+                                        else
+                                        {
+                                            Dispatcher.Invoke(() =>
+                                            {
+                                                img.Source = bmp;
+                                                img.Unloaded += (_, _) => ms.Close();
+                                                lbl.Content = $"{key} ({bmp.PixelWidth}x{bmp.PixelHeight})";
+                                            });
+                                        }
+                                    }).Start();
+                                }
+                                catch when (!Debugger.IsAttached)
+                                {
+
+                                    TaskDialogOptions config = new()
+                                    {
+                                        Owner = this,
+                                        MainInstruction = Localization.Strings.HeaderGraphicReplace,
+                                        Content = Localization.Strings.ErrorsGraphicReplacement,
+                                        CustomButtons = ["OK"],
+                                        MainIcon = TaskDialogIcon.Error,
+                                        Title = Localization.Strings.ProgramName
+                                    };
+                                    TaskDialog.Show(config);
+                                    bsT.SetValue("Graphic", backup, true);
+                                }
+                            }
+                        };
+                        sp.Children.Add(btn);
+                    });
+                }).Start();
                 Mw1.TemplateImages.Children.Add(sp);
             }
+            if (Mw1.TemplateImages.Children.Count > 0)
+                Mw1.TemplateImages.Visibility = Visibility.Visible;
         }
 
         public void Refresh()
@@ -529,7 +579,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Window_Closed(object sender, EventArgs e)
         {
-            ((App)Application.Current).UserPreferences.Save();
+            ((App)Application.Current).UserPreferences?.Save();
             App.CheckWindows();
         }
 
@@ -597,7 +647,7 @@ namespace WindowsBootscreenSimulatorPlus
                     var tr = ((App)Application.Current).TemplateRegistry;
                     if (FindName("TmpView") is TemplatesView tv)
                     {
-                        tv.Templates = new System.Collections.ObjectModel.ObservableCollection<BootscreenTemplate>(tr.Templates);
+                        tv.Templates = new ObservableCollection<BootscreenTemplate>(tr?.Templates ?? []);
                     }
                     TabV.SelectedIndex = 0;
                 } catch (Exception ex)
@@ -664,7 +714,7 @@ namespace WindowsBootscreenSimulatorPlus
             if (Mw1.OsList.Items.Count == 0) return;
             List<BootscreenTemplate> allVariants = [];
             var tr = ((App)Application.Current).TemplateRegistry;
-            foreach (var template in tr.Templates)
+            foreach (var template in tr?.Templates ?? [])
             {
                 var variant = template.GetChoice("Variant");
                 if (variant != null)
@@ -698,7 +748,7 @@ namespace WindowsBootscreenSimulatorPlus
                     }
                 }
             }
-            var chosenVariant = allVariants[r.Next(0, allVariants.Count - 1)];
+            var chosenVariant = allVariants[Program.RNG.Next(0, allVariants.Count - 1)];
             chosenVariant.Show(this);
         }
     }

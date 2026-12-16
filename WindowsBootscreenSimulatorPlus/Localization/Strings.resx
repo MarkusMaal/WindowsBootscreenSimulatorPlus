@@ -575,4 +575,7 @@ If this is the first time this has happened, restart the program. If this keeps 
   <data name="BetaBadge" xml:space="preserve">
     <value>Beta</value>
   </data>
+  <data name="ErrorsImageFormat" xml:space="preserve">
+    <value>Image format is not valid. A fallback image will be used instead.</value>
+  </data>
 </root>

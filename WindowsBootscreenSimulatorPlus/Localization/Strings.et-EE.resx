@@ -564,4 +564,7 @@ Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. 
   <data name="BetaBadge" xml:space="preserve">
     <value>Beeta</value>
   </data>
+  <data name="ErrorsImageFormat" xml:space="preserve">
+    <value>Kujutis on sobimatus formaadis. Võtan kasutusele asenduskujutise.</value>
+  </data>
 </root>

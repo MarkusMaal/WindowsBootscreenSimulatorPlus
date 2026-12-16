@@ -72,27 +72,27 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             var newPreset = new TemplateRegistry().AllTemplates[NewPresetComboBox.SelectedIndex];
             newPreset.SetSimulatorType((BootscreenTemplate.Simulator)NewPresetOsComboBox.SelectedIndex);
             newPreset.SetValue("FriendlyName", NewPresetName.Text);
-            ((App)Application.Current).TemplateRegistry.AllTemplates.Add(newPreset);
+            ((App)Application.Current).TemplateRegistry?.AllTemplates.Add(newPreset);
             NewPresetName.Text = "";
             NewPresetOsComboBox.SelectedIndex = -1;
             NewPresetComboBox.SelectedIndex = -1;
-            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
+            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
 
         private void Remove_Click(object sender, RoutedEventArgs? e)
         {
             if (TemplatesListView.SelectedItems.Count == 0) return;
-            ((App)Application.Current).TemplateRegistry.AllTemplates.RemoveAt(TemplatesListView.SelectedIndex);
-            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
+            ((App)Application.Current).TemplateRegistry?.AllTemplates.RemoveAt(TemplatesListView.SelectedIndex);
+            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
 
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
 
         private void RestoreDefaultsButton_Click(object sender, RoutedEventArgs e)
         {
-            ((App)Application.Current).TemplateRegistry.InitDefaultTemplates();
-            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
+            ((App)Application.Current).TemplateRegistry?.InitDefaultTemplates();
+            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
 
@@ -106,58 +106,76 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             };
             var w = Window.GetWindow(this);
             if (!(sfd.ShowDialog(w) ?? false)) return;
-            try
+            ExportButton.IsEnabled = false;
+            ImportButton.IsEnabled = false;
+            var fileName = sfd.FileName;
+            new Thread(async () =>
             {
-                var isJson = new FileInfo(sfd.FileName).Extension.Equals(".json", StringComparison.InvariantCultureIgnoreCase);
-                var serializedJson = Encoding.UTF8.GetBytes(((App)Application.Current).TemplateRegistry.Serialize(isJson));
+                try
+                {
+                    var isJson = new FileInfo(fileName).Extension.Equals(".json", StringComparison.InvariantCultureIgnoreCase);
+                    var serializedJson = Encoding.UTF8.GetBytes(((App)Application.Current).TemplateRegistry.Serialize(isJson));
 
-                if (isJson) // RAW json
-                {
-                    File.WriteAllBytes(sfd.FileName, serializedJson);
-                } else // Brotli compressed JSON
-                {
-                    using FileStream fs = File.OpenWrite(sfd.FileName);
-                    fs.WriteByte(0x87);
-                    fs.Write("WBSSPCBST\r\n"u8);
-                    fs.WriteByte(0x1A);
-                    fs.WriteByte(0x0A);
-                    fs.Position = 0x10;
-                    fs.Write("VER\0"u8);
-                    fs.Write(BitConverter.GetBytes((short)(System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.Major ?? 0)));
-                    fs.Write(BitConverter.GetBytes((short)(System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.Minor ?? 0)));
-                    fs.Write("JSON"u8);
-                    fs.Write(BitConverter.GetBytes(serializedJson.Length));
-                    fs.Write("SHA256\0"u8);
-                    fs.Position = 0x48;
-                    SHA256 sha = SHA256.Create();
-                    MemoryStream ms = new();
-                    using (BrotliStream brottli = new(ms, CompressionMode.Compress, true))
+                    if (isJson) // RAW json
                     {
-                        brottli.Write(serializedJson, 0, serializedJson.Length);
+                        File.WriteAllBytes(fileName, serializedJson);
                     }
-                    ms.Position = 0;
-                    fs.Write(ms.ToArray());
-                    fs.Position = 0x28;
-                    ms.Position = 0;
-                    fs.Write(await sha.ComputeHashAsync(ms));
-                    ms.Close();
+                    else // Brotli compressed JSON
+                    {
+                        using FileStream fs = File.OpenWrite(fileName);
+                        fs.WriteByte(0x87);
+                        fs.Write("WBSSPCBST\r\n"u8);
+                        fs.WriteByte(0x1A);
+                        fs.WriteByte(0x0A);
+                        fs.Position = 0x10;
+                        fs.Write("VER\0"u8);
+                        fs.Write(BitConverter.GetBytes((short)(System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.Major ?? 0)));
+                        fs.Write(BitConverter.GetBytes((short)(System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.Minor ?? 0)));
+                        fs.Write("JSON"u8);
+                        fs.Write(BitConverter.GetBytes(serializedJson.Length));
+                        fs.Write("SHA256\0"u8);
+                        fs.Position = 0x48;
+                        SHA256 sha = SHA256.Create();
+                        MemoryStream ms = new();
+                        using (BrotliStream brottli = new(ms, CompressionMode.Compress, true))
+                        {
+                            brottli.Write(serializedJson, 0, serializedJson.Length);
+                        }
+                        ms.Position = 0;
+                        fs.Write(ms.ToArray());
+                        fs.Position = 0x28;
+                        ms.Position = 0;
+                        fs.Write(await sha.ComputeHashAsync(ms));
+                        ms.Close();
 
-                    fs.Close();
+                        fs.Close();
+                    }
+                    Dispatcher.Invoke(() =>
+                    {
+                        ExportButton.IsEnabled = true;
+                        ImportButton.IsEnabled = true;
+                        TaskDialogOptions config = new()
+                        {
+                            Owner = w,
+                            MainInstruction = Localization.Strings.TemplatesExport,
+                            Content = Localization.Strings.SaveOk,
+                            CustomButtons = ["OK"],
+                            MainIcon = TaskDialogIcon.Information
+                        };
+
+                        TaskDialog.Show(config);
+                    });
                 }
-                TaskDialogOptions config = new()
+                catch (Exception ex)
                 {
-                    Owner = w,
-                    MainInstruction = Localization.Strings.TemplatesExport,
-                    Content = Localization.Strings.SaveOk,
-                    CustomButtons = ["OK"],
-                    MainIcon = TaskDialogIcon.Information
-                };
-
-                TaskDialog.Show(config);
-            } catch (Exception ex)
-            {
-                ShowError(w, ex);
-            }
+                    Dispatcher.Invoke(() =>
+                    {
+                        ExportButton.IsEnabled = true;
+                        ImportButton.IsEnabled = true;
+                        ShowError(w, ex);
+                    });
+                }
+            }).Start();
         }
 
         public static void ShowError(Window? w, Exception ex, TaskDialogIcon icon = TaskDialogIcon.Error)
@@ -185,24 +203,39 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             var w = Window.GetWindow(this);
             var dr = ofd.ShowDialog(w);
             if (!(dr ?? false)) return;
-            try
+            ExportButton.IsEnabled = false;
+            ImportButton.IsEnabled = false;
+            new Thread(() =>
             {
-                ((App)Application.Current).ImportTemplates(ofd.FileName);
-                Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
-                if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
-                TaskDialogOptions config = new()
+                try
                 {
-                    Owner = w,
-                    MainInstruction = Localization.Strings.TemplatesImport,
-                    Content = Localization.Strings.LoadOk,
-                    CustomButtons = ["OK"],
-                    MainIcon = TaskDialogIcon.Information
-                };
-                TaskDialog.Show(config);
-            } catch (Exception ex)
-            {
-                ShowError(w, ex);
-            }
+                    ((App)Application.Current).ImportTemplates(ofd.FileName);
+                    Dispatcher.Invoke(() =>
+                    {
+                        ExportButton.IsEnabled = true;
+                        ImportButton.IsEnabled = true;
+                        Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
+                        if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
+                        TaskDialogOptions config = new()
+                        {
+                            Owner = w,
+                            MainInstruction = Localization.Strings.TemplatesImport,
+                            Content = Localization.Strings.LoadOk,
+                            CustomButtons = ["OK"],
+                            MainIcon = TaskDialogIcon.Information
+                        };
+                        TaskDialog.Show(config);
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Dispatcher.Invoke(() => {
+                        ExportButton.IsEnabled = true;
+                        ImportButton.IsEnabled = true;
+                        ShowError(w, ex);
+                    });
+                }
+        }).Start();
         }
 
         private void TemplatesListView_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
@@ -213,21 +246,21 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
 
         private void ClearButton_Click(object sender, RoutedEventArgs e)
         {
-            ((App)Application.Current).TemplateRegistry.AllTemplates.Clear();
-            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
+            ((App)Application.Current).TemplateRegistry?.AllTemplates.Clear();
+            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
 
         private void TemplatesListView_CurrentCellChanged(object sender, EventArgs e)
         {
-            ((App)Application.Current).TemplateRegistry.AllTemplates.Clear();
-            ((App)Application.Current).TemplateRegistry.AllTemplates.AddRange(Templates);
+            ((App)Application.Current).TemplateRegistry?.AllTemplates.Clear();
+            ((App)Application.Current).TemplateRegistry?.AllTemplates.AddRange(Templates);
             if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
         }
 
         private void AddFromLogoButton_Click(object sender, RoutedEventArgs e)
         {
-            if (((App)Application.Current).UserPreferences.Bools["Enable easter eggs"])
+            if (((App)Application.Current).UserPreferences?.Bools["Enable easter eggs"] ?? false)
             {
                 using var ms = new MemoryStream(Properties.Resources.EE);
                 ms.Position = 0x7E0;
@@ -290,7 +323,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                                 case TaskDialogSimpleResult.Yes:
                                     NewPresetName.Text = "";
                                     ((App)Application.Current).ImportTemplates(outFile);
-                                    Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
+                                    Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
                                     if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
                                     ok = true;
                                     break;
@@ -425,11 +458,11 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                     tmp.SetValue("Simulate fade-in", false);
                 }
                 if (tmp == null) return;
-                ((App)Application.Current).TemplateRegistry.AllTemplates.Add(tmp);
+                ((App)Application.Current).TemplateRegistry?.AllTemplates.Add(tmp);
                 NewPresetName.Text = "";
                 NewPresetOsComboBox.SelectedIndex = -1;
                 NewPresetComboBox.SelectedIndex = -1;
-                Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
+                Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
                 if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
             }
         }

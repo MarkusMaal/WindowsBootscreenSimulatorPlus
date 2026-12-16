@@ -415,7 +415,7 @@ namespace WindowsBootscreenSimulatorPlus
                         w10.SmallBottomText.Visibility = GetBoolValue("SmallBottomText") ? Visibility.Visible : Visibility.Collapsed;
                         if (bgrtLogo == null)
                         {
-                            TemplatesView.ShowError(parent, new FormatException("Image format is not valid. A fallback image will be used instead."), TaskDialogIcon.Warning);
+                            TemplatesView.ShowError(parent, new FormatException(Localization.Strings.ErrorsImageFormat), TaskDialogIcon.Warning);
                             w10.CustGraphic = false;
                             break;
                         }
@@ -671,7 +671,7 @@ namespace WindowsBootscreenSimulatorPlus
                             LoopFrame = GetIntValue("Loop start frame", 0),
                             FrameDelay = GetIntValue("Frame delay (ms)", 80),
                             InitialDelay = !GetBoolValue("Resume from hibernation"),
-                            FrameCount = GetIntValue("Frame count"),
+                            FrameCount = GetIntValue("Frame count", 0),
                             FrameWidth = GetIntValue("Frame width"),
                             FrameHeight = GetIntValue("Frame height"),
                             InitialDelayMs = GetIntValue("Initial delay (ms)")
@@ -831,9 +831,9 @@ namespace WindowsBootscreenSimulatorPlus
                             Delay = GetIntValue("Frame delay (ms)"),
                             Graphic = GetImageValue("Progress"),
                             EarlyBuild = GetBoolValue("EarlyM3"),
-                            FrameCount = GetIntValue("Frame count"),
-                            FrameWidth = GetIntValue("Frame width"),
-                            FrameHeight = GetIntValue("Frame height"),
+                            FrameCount = GetIntValue("Frame count", 0),
+                            FrameWidth = GetIntValue("Frame width", 0),
+                            FrameHeight = GetIntValue("Frame height", 0),
                             InitialDelay = GetIntValue("Initial delay (ms)"),
                             Loop = GetIntValue("Loop start frame"),
                             LoopEnd = GetIntValue("Loop end frame"),
@@ -1073,7 +1073,6 @@ namespace WindowsBootscreenSimulatorPlus
         /// </summary>
         private void InitializeSimulator()
         {
-            Random r = new();
             List<int> increments;
             switch (SimulatorType)
             {
@@ -1092,10 +1091,10 @@ namespace WindowsBootscreenSimulatorPlus
                     break;
                 case Simulator.WindowsNT:
                     increments = [];
-                    increments.Add(r.Next(5000, 7000));
+                    increments.Add(Program.RNG.Next(5000, 7000));
                     for (int i = 0; i < 3; i++)
                     {
-                        increments.Add(r.Next(0, 100));
+                        increments.Add(Program.RNG.Next(0, 100));
                     }
                     SetValue("Dots progress", [.. increments]);
                     break;
@@ -1103,7 +1102,7 @@ namespace WindowsBootscreenSimulatorPlus
                     increments = [];
                     for (int i = 0; i < 19; i++)
                     {
-                        increments.Add(r.Next(0, 5000));
+                        increments.Add(Program.RNG.Next(0, 5000));
                     }
                     SetValue("Blocks progress", [.. increments]);
                     SetValue("Graphic (Bottom)", Properties.Resources.Windows_2000_CopyProgress, true);

@@ -20,10 +20,12 @@ namespace WindowsBootscreenSimulatorPlus
     /// </summary>
     public partial class App : System.Windows.Application
     {
-        public TemplateRegistry TemplateRegistry = new();
-        public UserPreferences UserPreferences = new();
+        public TemplateRegistry? TemplateRegistry;
+        public UserPreferences? UserPreferences;
+
         public static Theme DefaultTheme { get; } = new PaletteHelper().GetTheme();
         public static bool ShowMain { get; set; }
+        private bool updateMsg = false;
         private enum ArgTypes
         {
             FileName,
@@ -35,6 +37,17 @@ namespace WindowsBootscreenSimulatorPlus
             Timeout,
             Language
         }
+
+        public App()
+        {
+            new Thread(() =>
+            {
+                TemplateRegistry = new();
+                UserPreferences = new();
+            }).Start();
+            InitializeComponent();
+        }
+
         /// <summary>
         /// Terminates the app if every window is closed (i.e. kills orphaned threads).
         /// This ensures the application doesn't stay running in the background.
@@ -100,7 +113,7 @@ namespace WindowsBootscreenSimulatorPlus
                     }
                 }
                 if (!double.TryParse($"{majorVer}.{minorVer}", genericCulture, out var asmVer)) return;
-                asmVer += 0.001 * assemblyVer.Build;
+                asmVer += 0.001 * (assemblyVer?.Build ?? 0);
                 Dispatcher.Invoke(() =>
                 {
                     if (maxVer > asmVer)
@@ -117,7 +130,7 @@ namespace WindowsBootscreenSimulatorPlus
                                 mw.SnackBar1.IsActive = true;
                                 Task.Delay(8000).ContinueWith(_ =>
                                 {
-                                    Dispatcher.Invoke(() => mw.SnackBar1.IsActive = false);
+                                    Dispatcher.Invoke(() => mw.SnackBar1.IsActive = mw.SnackBarMessage1.ActionContent == null && !updateMsg);
                                 });
                             }
                         } else
@@ -229,194 +242,217 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Application_Startup(object sender, StartupEventArgs e)
         {
-            var context = ArgTypes.FileName;
-            var simIdx = -1;
-            var autoClose = -1;
-            var updateMsg = false;
-            ShowMain = true;
-            foreach (var arg in e.Args)
+            new Thread(() =>
             {
-                switch (arg)
+                Thread.Sleep(100);
+                while (UserPreferences == null || TemplateRegistry == null)
+                    Thread.Sleep(50);
+                var context = ArgTypes.FileName;
+                var simIdx = -1;
+                var autoClose = -1;
+                ShowMain = true;
+                foreach (var arg in e.Args)
                 {
-                    case "/?":
-                        TaskDialogOptions fileErr = new()
-                        {
-                            Owner = MainWindow,
-                            MainInstruction = Localization.Strings.CliArgsHeader,
-                            Content = Localization.Strings.CliArgs,
-                            CommonButtons = TaskDialogCommonButtons.OK,
-                            MainIcon = TaskDialogIcon.Information
-                        };
-                        if (Program.IsSplashVisible())
-                            Program.HideSplash();
-                        TaskDialog.Show(fileErr);
-                        if (!e.Args.Contains("/ns"))
-                            Program.CloseSplash();
-                        CheckWindows();
-                        return;
-                    case "/ns":
-                        continue;
-                    case "/f":
-                        context = ArgTypes.FileName;
-                        break;
-                    case "/t":
-                        context = ArgTypes.Timeout;
-                        break;
-                    case "/splash_test":
-                        break;
-                    case "/s":
-                        context = ArgTypes.TemplateIndex;
-                        ShowMain = false;
-                        break;
-                    case "/bs":
-                        UserPreferences.SelectedStretchMode = UserPreferences.StretchMode.Fill;
-                        break;
-                    case "/bn":
-                        UserPreferences.SelectedStretchMode = UserPreferences.StretchMode.NoStretch;
-                        break;
-                    case "/bm":
-                        UserPreferences.Bools["Blank secondary monitors"] = true;
-                        break;
-                    case "/lang":
-                        context = ArgTypes.Language;
-                        break;
-                    case "/bf":
-                        UserPreferences.Bools["Fullscreen"] = true;
-                        break;
-                    case "/bh":
-                        UserPreferences.Bools["Show cursor"] = false;
-                        break;
-                    case "/de":
-                        UserPreferences.Bools["Enable easter eggs"] = false;
-                        break;
-                    case "/filter":
-                        context = ArgTypes.ScaleFilter;
-                        break;
-                    case "/update":
-                        updateMsg = true;
-                        break;
-                    default:
-                        switch (context)
-                        {
-                            case ArgTypes.Language:
-                                try
-                                {
-                                    CultureInfo.CurrentCulture = new CultureInfo(arg);
-                                    CultureInfo.CurrentUICulture = new CultureInfo(arg);
-                                } catch (CultureNotFoundException)
-                                {
-                                    ShowError(Localization.Strings.ErrorsBadLanguage);
-                                }
-                                break;
-                            case ArgTypes.FileName:
-                                try
-                                {
-                                    ImportTemplates(arg);
-                                } catch (Exception ex)
-                                {
-                                    ShowError(ex.Message);
-                                }
-                                break;
-                            case ArgTypes.TemplateIndex:
-                                if (int.TryParse(arg, out var value) && value >= 0 && value < TemplateRegistry.Templates.Count) {
-                                    simIdx = value;
-                                    break;
-                                }
-                                ShowError(Localization.Strings.ErrorsBadSimulatorRange);
-                                break;
-                            case ArgTypes.ScaleFilter:
-                                UserPreferences.Enums["Scale filtering"] = arg == "NearestNeighbor" ? UserPreferences.ScaleFilter.NearestNeighbor : arg == "HighQuality" ? UserPreferences.ScaleFilter.HighQuality : UserPreferences.ScaleFilter.Auto;
-                                break;
-                            case ArgTypes.Timeout:
-                                if (int.TryParse(arg, out var v2) && v2 > 0)
-                                {
-                                    autoClose = v2;
-                                    break;
-                                }
-                                ShowError(Localization.Strings.ErrorsTimeoutRange);
-                                break;
-                        }
-                        break;
-                }
-            }
-            if (e.Args.Contains("/splash_test"))
-            {
-                MainWindow = new Splash();
-                MainWindow?.Show();
-                return;
-            }
-            if (simIdx > -1)
-            {
-                MainWindow = TemplateRegistry.Templates[simIdx].CreateWindow(null);
-                MainWindow?.Show();
-                if (Program.IsSplashVisible())
-                {
-                    Program.HideSplash();
-                    Program.CloseSplash();
-                }
-                if (autoClose > 0)
-                {
-                    new Thread(() =>
+                    switch (arg)
                     {
-                        Thread.Sleep(autoClose);
-                        Dispatcher.Invoke(() =>
-                        {
-                            MainWindow?.Close();
-                        });
-                    }).Start();
-                }
-            } else
-            {
-                MainWindow = new MainWindow();
-                if (updateMsg)
-                {
-                    MainWindow.Loaded += (_, _) =>
-                    {
-                        new Thread(() =>
-                        {
-                            Dispatcher.Invoke(() =>
+                        case "/?":
+                            TaskDialogOptions fileErr = new()
                             {
-                                if (MainWindow is not MainWindow mw) return;
-                                mw.SnackBar1.IsActive = true;
-                                mw.SnackBarMessage1.Content = Localization.Strings.UpdateSuccess;
-                                mw.SnackBarMessage1.ActionContent = null;
-                                Task.Delay(8000).ContinueWith(_ =>
-                                {
-                                    Dispatcher.Invoke(() => mw.SnackBar1.IsActive = false);
-                                });
-                            });
-                        }).Start();
-                    };
+                                Owner = MainWindow,
+                                MainInstruction = Localization.Strings.CliArgsHeader,
+                                Content = Localization.Strings.CliArgs,
+                                CommonButtons = TaskDialogCommonButtons.OK,
+                                MainIcon = TaskDialogIcon.Information
+                            };
+                            if (Program.IsSplashVisible())
+                                Program.HideSplash();
+                            TaskDialog.Show(fileErr);
+                            if (!e.Args.Contains("/ns"))
+                                Program.CloseSplash();
+                            CheckWindows();
+                            return;
+                        case "/ns":
+                            continue;
+                        case "/f":
+                            context = ArgTypes.FileName;
+                            break;
+                        case "/t":
+                            context = ArgTypes.Timeout;
+                            break;
+                        case "/splash_test":
+                            break;
+                        case "/s":
+                            context = ArgTypes.TemplateIndex;
+                            ShowMain = false;
+                            break;
+                        case "/bs":
+                            UserPreferences.SelectedStretchMode = UserPreferences.StretchMode.Fill;
+                            break;
+                        case "/bn":
+                            UserPreferences.SelectedStretchMode = UserPreferences.StretchMode.NoStretch;
+                            break;
+                        case "/bm":
+                            UserPreferences.Bools["Blank secondary monitors"] = true;
+                            break;
+                        case "/lang":
+                            context = ArgTypes.Language;
+                            break;
+                        case "/bf":
+                            UserPreferences.Bools["Fullscreen"] = true;
+                            break;
+                        case "/bh":
+                            UserPreferences.Bools["Show cursor"] = false;
+                            break;
+                        case "/de":
+                            UserPreferences.Bools["Enable easter eggs"] = false;
+                            break;
+                        case "/filter":
+                            context = ArgTypes.ScaleFilter;
+                            break;
+                        case "/update":
+                            updateMsg = true;
+                            break;
+                        default:
+                            switch (context)
+                            {
+                                case ArgTypes.Language:
+                                    try
+                                    {
+                                        CultureInfo.CurrentCulture = new CultureInfo(arg);
+                                        CultureInfo.CurrentUICulture = new CultureInfo(arg);
+                                    }
+                                    catch (CultureNotFoundException)
+                                    {
+                                        ShowError(Localization.Strings.ErrorsBadLanguage);
+                                    }
+                                    break;
+                                case ArgTypes.FileName:
+                                    try
+                                    {
+                                        ImportTemplates(arg);
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        ShowError(ex.Message);
+                                    }
+                                    break;
+                                case ArgTypes.TemplateIndex:
+                                    if (int.TryParse(arg, out var value) && value >= 0 && value < TemplateRegistry.Templates.Count)
+                                    {
+                                        simIdx = value;
+                                        break;
+                                    }
+                                    ShowError(Localization.Strings.ErrorsBadSimulatorRange);
+                                    break;
+                                case ArgTypes.ScaleFilter:
+                                    UserPreferences.Enums["Scale filtering"] = arg == "NearestNeighbor" ? UserPreferences.ScaleFilter.NearestNeighbor : arg == "HighQuality" ? UserPreferences.ScaleFilter.HighQuality : UserPreferences.ScaleFilter.Auto;
+                                    break;
+                                case ArgTypes.Timeout:
+                                    if (int.TryParse(arg, out var v2) && v2 > 0)
+                                    {
+                                        autoClose = v2;
+                                        break;
+                                    }
+                                    ShowError(Localization.Strings.ErrorsTimeoutRange);
+                                    break;
+                            }
+                            break;
+                    }
                 }
-                MainWindow.Show();
-            }
+                Thread.Sleep(1);
+                try
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                            if (e.Args.Contains("/splash_test"))
+                            {
+                                MainWindow = new Splash();
+                                MainWindow?.Show();
+                                return;
+                            }
+                            if (simIdx > -1)
+                            {
+                                MainWindow = TemplateRegistry.Templates[simIdx].CreateWindow(null);
+                                MainWindow?.Show();
+                                if (Program.IsSplashVisible())
+                                {
+                                    Program.HideSplash();
+                                    Program.CloseSplash();
+                                }
+                                if (autoClose > 0)
+                                {
+                                    new Thread(() =>
+                                    {
+                                        Thread.Sleep(autoClose);
+                                        Dispatcher.Invoke(() =>
+                                        {
+                                            MainWindow?.Close();
+                                        });
+                                    }).Start();
+                                }
+                            }
+                            else
+                            {
+                                MainWindow = new MainWindow();
+                                if (updateMsg)
+                                {
+                                    MainWindow.Loaded += (_, _) =>
+                                    {
+                                        new Thread(() =>
+                                        {
+                                            Dispatcher.Invoke(() =>
+                                            {
+                                                if (MainWindow is not MainWindow mw) return;
+                                                mw.SnackBar1.IsActive = true;
+                                                mw.SnackBarMessage1.Content = Localization.Strings.UpdateSuccess;
+                                                mw.SnackBarMessage1.ActionContent = null;
+                                                Task.Delay(8000).ContinueWith(_ =>
+                                                {
+                                                    Dispatcher.Invoke(() => mw.SnackBar1.IsActive = false);
+                                                });
+                                            });
+                                        }).Start();
+                                    };
+                                }
+                                MainWindow.Show();
+                            }
+                    });
+                }
+                catch (TaskCanceledException)
+                {
+                    return;
+                }
+            }).Start();
         }
 
         private void ShowError(string message)
         {
-            TaskDialogOptions fileErr = new()
+            Dispatcher.Invoke(() =>
             {
-                Owner = MainWindow,
-                MainInstruction = Localization.Strings.ErrorGeneric,
-                Content = message,
-                CommonButtons = TaskDialogCommonButtons.OK,
-                MainIcon = TaskDialogIcon.Error
-            };
-            var spl = false;
-            if (Program.IsSplashVisible())
-            {
-                Program.HideSplash();
-                spl = true;
-            }
-            TaskDialog.Show(fileErr);
-            if (spl)
-                Program.CloseSplash();
-            CheckWindows();
+                TaskDialogOptions fileErr = new()
+                {
+                    Owner = MainWindow,
+                    MainInstruction = Localization.Strings.ErrorGeneric,
+                    Content = message,
+                    CommonButtons = TaskDialogCommonButtons.OK,
+                    MainIcon = TaskDialogIcon.Error
+                };
+                var spl = false;
+                if (Program.IsSplashVisible())
+                {
+                    Program.HideSplash();
+                    spl = true;
+                }
+                TaskDialog.Show(fileErr);
+                if (spl)
+                    Program.CloseSplash();
+                Shutdown();
+            });
         }
 
         public void ImportTemplates(string arg)
         {
-
+            if (TemplateRegistry == null) return;
             if (!File.Exists(arg))
             {
                 ShowError(Localization.Strings.FileNotExists);
@@ -497,8 +533,8 @@ namespace WindowsBootscreenSimulatorPlus
                 ofs.Close();
             }
             TemplateRegistry.Deserialize(content);
-            if (MainWindow is MainWindow mw)
-                mw.Refresh();
+            if (Thread.CurrentThread.GetApartmentState() != ApartmentState.STA || MainWindow is not MainWindow mw) return; // only run if we're on the UI thread
+            mw.Refresh();
         }
     }
 

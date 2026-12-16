@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
+using WindowsBootscreenSimulatorPlus.Fragments;
 using Color = System.Windows.Media.Color;
 
 namespace WindowsBootscreenSimulatorPlus.Simulators
@@ -28,10 +29,17 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         {
             var ms = new MemoryStream(Graphic);
             var logoBitmap = new BitmapImage();
-            logoBitmap.BeginInit();
-            logoBitmap.StreamSource = ms;
-            logoBitmap.EndInit();
-            MsftLogo.Source = logoBitmap;
+            try
+            {
+                logoBitmap.BeginInit();
+                logoBitmap.StreamSource = ms;
+                logoBitmap.EndInit();
+                MsftLogo.Source = logoBitmap;
+            } catch (NotSupportedException)
+            {
+                TemplatesView.ShowError(this, new FormatException(Localization.Strings.ErrorsImageFormat), TaskDialogInterop.TaskDialogIcon.Warning);
+                MsftLogo.Source = null;
+            }
 
 
             if (Foreground is SolidColorBrush sb)

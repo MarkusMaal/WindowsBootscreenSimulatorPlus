@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using WindowsBootscreenSimulatorPlus.Fragments;
 using Color = System.Windows.Media.Color;
 
 namespace WindowsBootscreenSimulatorPlus.Simulators
@@ -28,16 +29,26 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         {
             MemoryStream ms = new(GraphicData);
             BitmapImage bmp = new();
-            bmp.BeginInit();
-            bmp.StreamSource = ms;
-            bmp.EndInit();
-            Palette = bmp.Palette;
-            ImportantColors = BitConverter.ToInt32([.. GraphicData.Skip(0x32).Take(4)]);
-            if (Palette == null || Palette.Colors.Count < 256)
+            try
             {
-                CycleBitmap.Source = bmp;
-                return;
+                bmp.BeginInit();
+                bmp.StreamSource = ms;
+                bmp.EndInit();
+                Palette = bmp.Palette;
+                ImportantColors = BitConverter.ToInt32([.. GraphicData.Skip(0x32).Take(4)]);
+                if (Palette == null || Palette.Colors.Count < 256)
+                {
+                    CycleBitmap.Source = bmp;
+                    return;
+                }
+            } catch (NotSupportedException)
+            {
+                TemplatesView.ShowError(this, new FormatException(Localization.Strings.ErrorsImageFormat), TaskDialogInterop.TaskDialogIcon.Warning);
+                Palette = null;
+                ImportantColors = 0;
+                CycleBitmap.Source = null;
             }
+            if (GraphicData.Length < 0xE) return;
             var pixelOffset = BitConverter.ToInt32([.. GraphicData.Skip(0xA).Take(4)]);
             var pixels = GraphicData.Skip(pixelOffset).Take(GraphicData.Length - pixelOffset);
             var reverse = false;
@@ -49,18 +60,17 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             var cycleSize = 256 - ImportantColors;
             var rev = false;
             ms.Close();
-            Random r = new Random();
             new Thread(() =>
             {
                 var j = 0;
                 while (!Terminate)
                 {
                     
-                    var lastColors = Palette.Colors.Skip(ImportantColors).Take(256 - ImportantColors).ToArray();
+                    var lastColors = Palette?.Colors.Skip(ImportantColors).Take(256 - ImportantColors).ToArray();
                     
                     List<Color> colorArray = [];
-                    colorArray.AddRange(Palette.Colors);
-                    if (lastColors.Length > 0)
+                    colorArray.AddRange(Palette?.Colors ?? []);
+                    if (lastColors?.Length > 0)
                     {
                         if (rev)
                         {
@@ -87,7 +97,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                         {
                             if (tempPal[i].R == 255 && tempPal[i].B == 255)
                             {
-                                tempPal[i] = Color.FromRgb((byte)r.Next(0, 255), (byte)r.Next(0, 255), (byte)r.Next(0, 255));
+                                tempPal[i] = Color.FromRgb((byte)Program.RNG.Next(0, 255), (byte)Program.RNG.Next(0, 255), (byte)Program.RNG.Next(0, 255));
                             }
                         }
                     }

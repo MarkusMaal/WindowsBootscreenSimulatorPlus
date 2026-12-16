@@ -11,7 +11,7 @@
         <SolidColorBrush Color="Transparent"/>
     </Window.Background>
     <Grid Name="RootGrid" Height="148" VerticalAlignment="Center" Width="512">
-        <Rectangle Width="512" Height="129" HorizontalAlignment="Left" VerticalAlignment="Top">
+        <Rectangle Width="512" Height="139" HorizontalAlignment="Left" VerticalAlignment="Top">
             <Rectangle.Fill>
                 <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
                     <GradientStop Color="#f1000C3C" Offset="0.0" />
@@ -19,25 +19,46 @@
                 </LinearGradientBrush>
             </Rectangle.Fill>
         </Rectangle>
-        <Rectangle Width="512" Height="20" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+        <Rectangle Width="512" Height="10" HorizontalAlignment="Left" VerticalAlignment="Bottom">
             <Rectangle.Fill>
-                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
-                    <GradientStop Color="#FB00073E" Offset="0.0" />
-                    <GradientStop Color="#e5000840" Offset="1.0" />
+                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1.0,0.5">
+                    <GradientStop x:Name="ProgressBar1" Color="#000C3C" Offset="0.25" />
+                    <GradientStop x:Name="ProgressBar2" Color="#869ef3" Offset="0.5" />
+                    <GradientStop x:Name="ProgressBar3" Color="#000C3C" Offset="1.0" />
                 </LinearGradientBrush>
             </Rectangle.Fill>
+            <Rectangle.Triggers>
+                <EventTrigger RoutedEvent="Rectangle.Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ProgressBar2" Storyboard.TargetProperty="Offset" RepeatBehavior="Forever" Duration="0:0:1">
+                                <LinearDoubleKeyFrame Value="-0.25" KeyTime="0:0:0" />
+                                <LinearDoubleKeyFrame Value="1.25" KeyTime="0:0:1" />
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ProgressBar1" Storyboard.TargetProperty="Offset" RepeatBehavior="Forever" Duration="0:0:1">
+                                <LinearDoubleKeyFrame Value="-0.5" KeyTime="0:0:0" />
+                                <LinearDoubleKeyFrame Value="1.0" KeyTime="0:0:1" />
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ProgressBar3" Storyboard.TargetProperty="Offset" RepeatBehavior="Forever" Duration="0:0:1">
+                                <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0" />
+                                <LinearDoubleKeyFrame Value="1.5" KeyTime="0:0:1" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Rectangle.Triggers>
         </Rectangle>
-        <Rectangle Width="128" Height="128" HorizontalAlignment="Left" VerticalAlignment="Top">
+        <Rectangle Width="138" Height="138" HorizontalAlignment="Left" VerticalAlignment="Top">
             <Rectangle.Fill>
                 <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
-                    <GradientStop Color="#0000" Offset="0.0" />
+                    <GradientStop Color="#a222" Offset="0.0" />
                     <GradientStop Color="#f000" Offset="1.0" />
                 </LinearGradientBrush>
             </Rectangle.Fill>
         </Rectangle>
         <Rectangle Width="29" Height="43" HorizontalAlignment="Left" VerticalAlignment="Top">
             <Rectangle.RenderTransform>
-                <TranslateTransform X="12" Y="66"></TranslateTransform>
+                <TranslateTransform X="17" Y="71"></TranslateTransform>
             </Rectangle.RenderTransform>
             <Rectangle.Fill>
                 <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1.1">
@@ -55,7 +76,7 @@
         </Rectangle>
         <Rectangle Width="29" Height="43" HorizontalAlignment="Left" VerticalAlignment="Top">
             <Rectangle.RenderTransform>
-                <TranslateTransform X="51" Y="66"></TranslateTransform>
+                <TranslateTransform X="56" Y="71"></TranslateTransform>
             </Rectangle.RenderTransform>
             <Rectangle.Fill>
                 <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1.1">
@@ -73,7 +94,7 @@
         </Rectangle>
         <Rectangle Width="29" Height="43" HorizontalAlignment="Left" VerticalAlignment="Top">
             <Rectangle.RenderTransform>
-                <TranslateTransform X="89" Y="66"></TranslateTransform>
+                <TranslateTransform X="94" Y="71"></TranslateTransform>
             </Rectangle.RenderTransform>
             <Rectangle.Fill>
                 <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1.1">
@@ -101,24 +122,24 @@
                 </CombinedGeometry>
             </Rectangle.Clip>
             <Rectangle.Fill>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <LinearGradientBrush x:Name="PlusGradient" StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#007FFB" Offset="0.0" />
                     <GradientStop Color="#00E09F" Offset="1.0" />
                 </LinearGradientBrush>
             </Rectangle.Fill>
             <Rectangle.RenderTransform>
                 <TransformGroup>
-                    <TranslateTransform X="80" Y="6" />
+                    <TranslateTransform X="86" Y="11" />
                     <RotateTransform Angle="10" />
                 </TransformGroup>
             </Rectangle.RenderTransform>
         </Rectangle>
-        <TextBlock Foreground="Yellow" FontSize="20" Text="{x:Static localization:Strings.BetaBadge}" TextAlignment="Center" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,25,25" d:Text="Beta">
+        <TextBlock Name="BetaBadge" Foreground="Yellow" FontSize="20" Text="{x:Static localization:Strings.BetaBadge}" TextAlignment="Center" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,25,25" d:Text="Beta">
             <TextBlock.RenderTransform>
                 <RotateTransform Angle="-10" />
             </TextBlock.RenderTransform>
         </TextBlock>
-        <TextBlock TextWrapping="Wrap" Text="{x:Static localization:Strings.ProgramName}" FontFamily="Segoe UI Semilight" FontSize="22" Foreground="White" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="150,0,14,20"></TextBlock>
-        <TextBlock Name="StatusText" MaxHeight="20" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="12" FontFamily="Segoe UI" Text="{x:Static localization:Strings.Startup}" d:Text="Example text" Foreground="White" Margin="5,0,0,2"></TextBlock>
+        <TextBlock TextWrapping="Wrap" Text="{x:Static localization:Strings.ProgramName}" d:Text="Windows Bootscreen Simulator Plus" FontFamily="Segoe UI Semilight" FontSize="22" Foreground="White" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="150,10,14,20"></TextBlock>
+        <!--<TextBlock Name="StatusText" MaxHeight="20" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="12" FontFamily="Segoe UI" Text="{x:Static localization:Strings.Startup}" d:Text="Splash screen" Foreground="White" Margin="0,0,0,12"></TextBlock>-->
     </Grid>
 </Window>

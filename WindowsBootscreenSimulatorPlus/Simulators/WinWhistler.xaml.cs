@@ -192,7 +192,6 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            Random r = new();
             var allBlack = true;
             if (AltMode || Beta1Mode || Build2474Mode)
             {
@@ -237,7 +236,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 OpacityArr[i] = 0;
             }
             DisplayGradient();
-            new Thread(() => Beta2Segments(allBlack, r)).Start();
+            new Thread(() => Beta2Segments(allBlack, Program.RNG)).Start();
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)

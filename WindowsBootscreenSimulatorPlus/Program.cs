@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics;
-using System.Globalization;
 using System.IO;
 using System.Reflection;
 using TaskDialogInterop;
@@ -13,12 +12,14 @@ namespace WindowsBootscreenSimulatorPlus
         private const string RepoUrl = "https://github.com/MarkusMaal/WindowsBootscreenSimulatorPlus";
         public static Splash? SplashWindow;
         public static bool Test { get; set; } = false;
+        public static Random RNG = new();
 
         [STAThread]
         public static void Main(string[] args)
         {
             try
             {
+                App? app = null;
                 if (!args.Contains("/ns") && !args.Contains("/splash_test"))
                 {
                     SplashWindow = new();
@@ -30,13 +31,13 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     if (File.Exists("DELETE_ME")) File.Delete("DELETE_ME");
                     if (File.Exists("dload.dat")) File.Delete("dload.dat");
-                } catch
+                }
+                catch
                 {
                     Debug.WriteLine("[ERROR] Unable to temporary file. Will try again next time the program starts.");
                 }
-                App app = new();
-                app.InitializeComponent();
-                Application.EnableVisualStyles(); // makes ColorDialog and FontDialog look nicer
+                new Thread(Application.EnableVisualStyles).Start();
+                app = new();
                 app.Run();
             } catch (Exception ex) when (!Debugger.IsAttached)
             {

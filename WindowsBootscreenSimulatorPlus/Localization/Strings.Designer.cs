@@ -444,6 +444,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Image format is not valid. A fallback image will be used instead..
+        /// </summary>
+        public static string ErrorsImageFormat {
+            get {
+                return ResourceManager.GetString("ErrorsImageFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to This file was created for a newer version of Windows Bootscreen Simulator Plus and it&apos;s incompatible with this release.
         ///
         ///Minimum version: {0}.{1}.
