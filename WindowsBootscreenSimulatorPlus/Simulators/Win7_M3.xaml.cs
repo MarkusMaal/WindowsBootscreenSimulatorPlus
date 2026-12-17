@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using WindowsBootscreenSimulatorPlus.Fragments;
 
 namespace WindowsBootscreenSimulatorPlus.Simulators
 {
@@ -36,29 +37,35 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
             var ms = new MemoryStream(Graphic);
             var animationBitmap = new BitmapImage();
-            animationBitmap.BeginInit();
-            animationBitmap.CacheOption = BitmapCacheOption.OnLoad;
-            animationBitmap.StreamSource = ms;
-            animationBitmap.EndInit();
-            Throbber.Source = animationBitmap;
-            var totalWidth = animationBitmap.PixelWidth;
-            new Thread(() =>
+            try
             {
-                var localWidth = totalWidth;
-                while (!terminate)
+                animationBitmap.BeginInit();
+                animationBitmap.CacheOption = BitmapCacheOption.OnLoad;
+                animationBitmap.StreamSource = ms;
+                animationBitmap.EndInit();
+                Throbber.Source = animationBitmap;
+                var totalWidth = animationBitmap.PixelWidth;
+                new Thread(() =>
                 {
-                    for (int x = 0; x < totalWidth; x += 16)
+                    var localWidth = totalWidth;
+                    while (!terminate)
                     {
-                        Dispatcher.Invoke(() =>
+                        for (int x = 0; x < totalWidth; x += 16)
                         {
-                            Throbber.Clip = new RectangleGeometry(new Rect(x, 0, 16, 16));
-                            Throbber.RenderTransform = new TranslateTransform(-x, 0);
-                        });
-                        Thread.Sleep(Delay);
+                            Dispatcher.Invoke(() =>
+                            {
+                                Throbber.Clip = new RectangleGeometry(new Rect(x, 0, 16, 16));
+                                Throbber.RenderTransform = new TranslateTransform(-x, 0);
+                            });
+                            Thread.Sleep(Delay);
+                        }
                     }
-                }
-            }).Start();
-        }
+                }).Start();
+            } catch (NotSupportedException)
+            {
+                TemplatesView.ShowError(this, new FormatException(Localization.Strings.ErrorsImageFormat), TaskDialogInterop.TaskDialogIcon.Warning);
+            }
+}
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {

@@ -567,4 +567,7 @@ Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. 
   <data name="ErrorsImageFormat" xml:space="preserve">
     <value>Kujutis on sobimatus formaadis. Võtan kasutusele asenduskujutise.</value>
   </data>
+  <data name="ErrorsUnknownFormat" xml:space="preserve">
+    <value>Fail ei ühildu selle programmiga.</value>
+  </data>
 </root>

@@ -471,7 +471,25 @@ namespace WindowsBootscreenSimulatorPlus
                 short minorVer = 0;
                 short majorVer = 0;
                 using FileStream ofs = File.OpenRead(arg);
-                var buffer = new byte[4];
+                var buffer = new byte[0x10];
+                ofs.ReadExactly(buffer);
+                byte[] offlineMagicSum = [
+                    0xAA, 0xF3, 0x61, 0x88, 0xFB, 0xF2, 0xEC, 0x41, 0x5A, 0x77, 0xC9, 0x5B,
+                    0xC0, 0x8, 0xC2, 0x95, 0xA4, 0x7B, 0x3F, 0x30, 0x37, 0xFB, 0x1D, 0x8B, 0xDA, 0xCD, 0x84,
+                    0x53, 0x89, 0x86, 0x4E, 0x21];
+                var onlineMagicSum = SHA256.HashData(buffer);
+                var magicMatch = true;
+                for (int i = 0; i < offlineMagicSum.Length; i++)
+                {
+                    if (offlineMagicSum[i] != onlineMagicSum[i])
+                    {
+                        magicMatch= false;
+                        break;
+                    }
+                }
+                if (!magicMatch)
+                    throw new InvalidDataException(Localization.Strings.ErrorsUnknownFormat);
+                buffer = new byte[4];
                 ofs.Position = 0x14;
                 ofs.ReadExactly(buffer);
                 majorVer = BitConverter.ToInt16(buffer.Take(2).ToArray());

@@ -536,6 +536,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The file is incompatible with this program..
+        /// </summary>
+        public static string ErrorsUnknownFormat {
+            get {
+                return ResourceManager.GetString("ErrorsUnknownFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Error checking for updates.
         /// </summary>
         public static string ErrorsUpdateCheckHeader {

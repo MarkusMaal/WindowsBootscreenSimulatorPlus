@@ -578,4 +578,7 @@ If this is the first time this has happened, restart the program. If this keeps 
   <data name="ErrorsImageFormat" xml:space="preserve">
     <value>Image format is not valid. A fallback image will be used instead.</value>
   </data>
+  <data name="ErrorsUnknownFormat" xml:space="preserve">
+    <value>The file is incompatible with this program.</value>
+  </data>
 </root>
