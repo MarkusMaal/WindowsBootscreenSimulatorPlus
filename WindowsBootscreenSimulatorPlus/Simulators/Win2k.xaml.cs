@@ -29,7 +29,7 @@ namespace WindowsBootscreenSimulatorPlus
         private bool SkipBetaAnimation { get; set; } = false;
         public int FrameStep { get; set; } = 1;
 
-        private DispatcherTimer dispatcherTimer = new();
+        private readonly DispatcherTimer dispatcherTimer = new();
 
         public Win2k()
         {
@@ -144,6 +144,7 @@ namespace WindowsBootscreenSimulatorPlus
                                     bmp.CopyPixels(rawPixels, stride, 0);
                                 } catch (ObjectDisposedException)
                                 {
+                                    Program.LogLine("Failed to copy loading bar pixels for Windows 2000 boot screen simulator");
                                     return;
                                 }
                             }

@@ -43,6 +43,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 }
             } catch (NotSupportedException)
             {
+                Program.LogLine("Unsupported image format for palette cycle simulator");
                 TemplatesView.ShowError(this, new FormatException(Localization.Strings.ErrorsImageFormat), TaskDialogInterop.TaskDialogIcon.Warning);
                 Palette = null;
                 ImportantColors = 0;

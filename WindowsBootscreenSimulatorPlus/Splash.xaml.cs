@@ -42,6 +42,7 @@ namespace WindowsBootscreenSimulatorPlus
                     Dispatcher.Invoke(Close);
                 } catch (TaskCanceledException)
                 {
+                    Program.LogLine("Splash screen was closed prematurely");
                     return;
                 }
             }).Start();

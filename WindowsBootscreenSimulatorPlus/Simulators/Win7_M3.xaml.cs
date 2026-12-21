@@ -63,6 +63,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 }).Start();
             } catch (NotSupportedException)
             {
+                Program.LogLine("Failed to decode animation graphic for Windows 7 Beta M3 simulator (build 6730 subroutine)");
                 TemplatesView.ShowError(this, new FormatException(Localization.Strings.ErrorsImageFormat), TaskDialogInterop.TaskDialogIcon.Warning);
             }
 }
@@ -95,6 +96,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                         }
                         catch (NotSupportedException)
                         {
+                            Program.LogLine("Failed to decode animation graphic for Windows 7 Beta M3 simulator");
                             return;
                         }
                         for (int i = 0; i < FrameCount; i++)
@@ -105,6 +107,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                             }
                             catch (ArgumentException)
                             {
+                                Program.LogLine("Failed to decode animation frame for Windows 7 Beta M3 simulator");
                                 continue;
                             }
                         }

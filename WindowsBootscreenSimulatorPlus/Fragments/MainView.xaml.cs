@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -27,11 +28,10 @@ namespace WindowsBootscreenSimulatorPlus
             set { SetValue(SimulatorProperty, value); }
         }
 
-        private bool ijeg {
+        private static bool Ijeg {
             get
             {
-                var z_o_e = SHA1.Create();
-                return ((App)Application.Current).UserPreferences.Bools[((App)Application.Current).UserPreferences.Bools.Keys.First(p => z_o_e.ComputeHash(Pig.Latin1.GetBytes(p)).Sum(p => p) - z_o_e.ComputeHash(Encoding.BigEndianUnicode.GetBytes(p)).Sum(p => p) == p.Length - 3)];
+                return ((App)Application.Current).UserPreferences?.Bools[((App)Application.Current).UserPreferences?.Bools.Keys.First(p => SHA1.HashData(Pig.Latin1.GetBytes(p)).Sum(p => p) - SHA1.HashData(Pig.BigEndianUnicode.GetBytes(p)).Sum(p => p) == p.Length - 3) ?? ""] ?? false;
             }
         }
 
@@ -40,12 +40,12 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (ijeg && Simulators.Length == 0)
-                TemplatesView.ShowError(parent, new Exception(new string(("e"+/*asy now, we are*/ "re"+/*ady to ascend*/
+            if (Ijeg && Simulators.Length == 0)
+                TemplatesView.ShowError(parent, new Exception(new string([.. ("e"+/*asy now, we are*/ "re"+/*ady to ascend*/
                                                                         "h"+/*ello,*/" si"/*mon*/+
                       /* more to come with..        */                  " y"+/*outh */"d"/*elegates their */+"o"+/*perations*/
                       /*                  ..beta    */                  /*to */"bon"/*es, wait what?*/)
-                                                              .Reverse().ToArray()).ToUpperInvariant()), TaskDialogInterop.TaskDialogIcon.Information);
+                                                              .Reverse()]).ToUpperInvariant()), TaskDialogInterop.TaskDialogIcon.Information);
             parent?.Button_Click(sender, e);
         }
 
@@ -53,7 +53,7 @@ namespace WindowsBootscreenSimulatorPlus
         {
             SimulateFloatingButton.ToolTip = Localization.Strings.SimulatorFloatSimulate;
             FloatingLuckyButton.ToolTip = Localization.Strings.SimulatorFloatRandom;
-            if (((App)Application.Current).UserPreferences.Bools.TryGetValue("Display tooltips", out var tip) && !tip)
+            if ((((App)Application.Current).UserPreferences?.Bools.TryGetValue("Display tooltips", out var tip) ?? false) && !tip)
             {
                 SimulateFloatingButton.ClearValue(ToolTipProperty);
                 FloatingLuckyButton.ClearValue(ToolTipProperty);
@@ -62,13 +62,12 @@ namespace WindowsBootscreenSimulatorPlus
             RootGrid.Background = parent.Background;
             this.IsEnabled = Simulators.Length > 0;
             OsList.Visibility = Visibility.Visible;
-            if (Application.Current is App app)
+            if (Application.Current is App)
             {
-                if (!ijeg) return;
+                if (!Ijeg) return;
                 if (Simulators.Length > 0) return;
-                this.IsEnabled = true;
+                IsEnabled = true;
                 OsList.Visibility = Visibility.Collapsed;
-                var assembly = Assembly.GetExecutingAssembly();
             }
         }
 

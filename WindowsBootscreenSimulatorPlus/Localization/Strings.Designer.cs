@@ -124,7 +124,7 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Beta.
+        ///   Looks up a localized string similar to Release Candidate.
         /// </summary>
         public static string BetaBadge {
             get {
@@ -698,6 +698,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Press any key to continue.
+        /// </summary>
+        public static string PaktcPrompt {
+            get {
+                return ResourceManager.GetString("PaktcPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to P_references.
         /// </summary>
         public static string Preferences {
@@ -1198,6 +1207,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         public static string TooltipHighQuality {
             get {
                 return ResourceManager.GetString("TooltipHighQuality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep a list of things happening in the program saved in a log file. Useful for troubleshooting..
+        /// </summary>
+        public static string TooltipLogs {
+            get {
+                return ResourceManager.GetString("TooltipLogs", resourceCulture);
             }
         }
         

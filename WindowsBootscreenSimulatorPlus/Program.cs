@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.IO;
 using System.Reflection;
+using System.Windows.Input;
 using TaskDialogInterop;
 using TaskDialog = TaskDialogInterop.TaskDialog;
 using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
@@ -13,6 +14,9 @@ namespace WindowsBootscreenSimulatorPlus
         public static Splash? SplashWindow;
         public static bool Test { get; set; } = false;
         public static Random RNG = new();
+        public static bool Log { get; set; } = false;
+        private static string PreLoadLog = "";
+        public static bool Help { get; set; } = false;
 
         [STAThread]
         public static void Main(string[] args)
@@ -27,22 +31,51 @@ namespace WindowsBootscreenSimulatorPlus
                 }
                 if (args.Contains("/test"))
                     Test = true;
+                if (args.Contains("/log"))
+                    Log = true;
+                if (args.Contains("/?"))
+                    Help = true;
                 try
                 {
+                    if (File.Exists("wbssp.log")) File.Delete("wbssp.log");
                     if (File.Exists("DELETE_ME")) File.Delete("DELETE_ME");
                     if (File.Exists("dload.dat")) File.Delete("dload.dat");
                 }
                 catch
                 {
-                    Debug.WriteLine("[ERROR] Unable to temporary file. Will try again next time the program starts.");
+                    LogLine("Failed to delete temporary files. Will try again next time the program starts.");
                 }
                 new Thread(Application.EnableVisualStyles).Start();
                 app = new();
                 app.Run();
             } catch (Exception ex) when (!Debugger.IsAttached)
             {
+                LogLine($"Program crashed: {ex.Message}\n{ex.StackTrace}");
                 Crash(ex);
             }
+        }
+
+        public static void LogLine(string line)
+        {
+            var logLine = $"[{DateTime.Now}] {line}" + Environment.NewLine;
+            Console.Write(logLine);
+            if (System.Windows.Application.Current is App app && app.UserPreferences == null)
+            {
+                PreLoadLog += logLine;
+            }
+            if (!Log) return;
+            try
+            {
+                File.AppendAllText("wbssp.log", logLine);
+            } catch (UnauthorizedAccessException)
+            {
+                Debug.WriteLine(logLine); // write to debug output as a fallback
+            }
+        }
+
+        public static void DumpLog()
+        {
+            File.AppendAllText("wbssp.log", PreLoadLog);
         }
 
         public static bool IsSplashVisible()
@@ -89,7 +122,7 @@ namespace WindowsBootscreenSimulatorPlus
             var assemblyVer = Assembly.GetExecutingAssembly().GetName().Version;
             var majorVer = assemblyVer?.Major;
             var minorVer = assemblyVer?.Minor;
-            var verStr = string.Format("{0}.{1}{2}", majorVer, minorVer, (majorVer > 0 ? "" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 2 ? " (pre-alpha)" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 5 ? " (alpha)" : " (beta)")))) ?? "N/A";
+            var verStr = string.Format("{0}.{1}{2}", majorVer, minorVer, (majorVer > 0 ? "" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 2 ? " (pre-alpha)" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 5 ? " (alpha)" : int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 9 ? " (beta)" : " (release candidate)")))) ?? "N/A";
             var exD = $"""
                 
                 ## Exception details

@@ -6,9 +6,11 @@ using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
+using System.Windows.Threading;
 using TaskDialogInterop;
 using TaskDialog = TaskDialogInterop.TaskDialog;
 using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
@@ -20,6 +22,11 @@ namespace WindowsBootscreenSimulatorPlus
     /// </summary>
     public partial class App : System.Windows.Application
     {
+
+        [LibraryImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool AllocConsole();
+
         public TemplateRegistry? TemplateRegistry;
         public UserPreferences? UserPreferences;
 
@@ -40,6 +47,16 @@ namespace WindowsBootscreenSimulatorPlus
 
         public App()
         {
+            if (Debugger.IsAttached || Program.Help)
+            {
+                AllocConsole();
+                Console.Title = Localization.Strings.ProgramName;
+            }
+            Program.LogLine("Application started");
+            Program.LogLine($"Version: {Assembly.GetExecutingAssembly().GetName().Version?.Major}.{(10.0 * (Assembly.GetExecutingAssembly().GetName().Version?.Minor * 0.1 + Assembly.GetExecutingAssembly().GetName().Version?.Build * 0.01))?.ToString(new CultureInfo("en-US"))}");
+            Program.LogLine($"Operating system: {RuntimeInformation.OSDescription}");
+            Program.LogLine($"CPU architecture: {RuntimeInformation.ProcessArchitecture.ToString().ToLower()}");
+            Program.LogLine($"Available CPU threads: {Environment.ProcessorCount}");
             new Thread(() =>
             {
                 TemplateRegistry = new();
@@ -54,11 +71,15 @@ namespace WindowsBootscreenSimulatorPlus
         /// </summary>
         public static void CheckWindows()
         {
-            if (Current.Windows.Cast<Window>().Where(win => win.IsLoaded).ToArray().Length == 0)
+            ((App)Current).Dispatcher.Invoke(() =>
             {
-                Current.Shutdown();
-                return;
-            }
+                if (Current.Windows.Cast<Window>().Where(win => win.IsLoaded).ToArray().Length == 0)
+                {
+                    Program.LogLine("Shutting down application");
+                    Current.Shutdown();
+                    return;
+                }
+            });
         }
 
         public async void UpdateNow()
@@ -85,13 +106,14 @@ namespace WindowsBootscreenSimulatorPlus
             }
             if (!double.TryParse($"{majorVer}.{minorVer}", genericCulture, out var asmVer)) return;
             asmVer += 0.001 * (assemblyVer?.Build ?? 0);
-            UpdateNow(MainWindow, maxVer, maxUrl, changes, genericCulture);
+            UpdateNow(MainWindow, maxUrl);
         }
 
         public async Task CheckUpdateAsync(bool interactive)
         {
             try
             {
+                Program.LogLine("Checking for updates");
                 var genericCulture = new CultureInfo("en-US");
                 var github = new GitHubClient(new ProductHeaderValue("WindowsBootscreenSimulatorPlus"));
                 var releases = await github.Repository.Release.GetAll("MarkusMaal", "WindowsBootscreenSimulatorPlus");
@@ -101,7 +123,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var maxVer = 0.0;
                 var maxUrl = "";
                 var changes = "";
-                var cpuArchitecture = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString().ToLower();
+                var cpuArchitecture = RuntimeInformation.ProcessArchitecture.ToString().ToLower();
                 foreach (var release in releases)
                 {
 
@@ -109,7 +131,8 @@ namespace WindowsBootscreenSimulatorPlus
                     {
                         maxVer = result;
                         maxUrl = release.Assets.First(p => p.Name.EndsWith($"_{cpuArchitecture}.exe")).BrowserDownloadUrl;
-                        changes = release.Body.Split('\n')[0].TrimEnd('\r'); 
+                        changes = release.Body.Split('\n')[0].TrimEnd('\r');
+                        Program.LogLine($"Update download URL: {maxUrl}");
                     }
                 }
                 if (!double.TryParse($"{majorVer}.{minorVer}", genericCulture, out var asmVer)) return;
@@ -118,6 +141,7 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     if (maxVer > asmVer)
                     {
+                        Program.LogLine("Update available, notifying user");
                         if (!interactive)
                         {
                             if (MainWindow is MainWindow mw)
@@ -125,7 +149,7 @@ namespace WindowsBootscreenSimulatorPlus
                                 mw.SnackBarMessage1.ActionClick += (sender, e) =>
                                 {
                                     mw.SnackBar1.IsActive = false;
-                                    UpdateNow(MainWindow, maxVer, maxUrl, changes, genericCulture);
+                                    UpdateNow(MainWindow, maxUrl);
                                 };
                                 mw.SnackBar1.IsActive = true;
                                 Task.Delay(8000).ContinueWith(_ =>
@@ -145,7 +169,7 @@ namespace WindowsBootscreenSimulatorPlus
                             };
                             if (TaskDialog.Show(opt).Result == TaskDialogSimpleResult.Yes)
                             {
-                                UpdateNow(MainWindow, maxVer, maxUrl, changes, genericCulture);
+                                UpdateNow(MainWindow, maxUrl);
                             }
                         }
                     }
@@ -162,11 +186,12 @@ namespace WindowsBootscreenSimulatorPlus
                         TaskDialog.Show(opt);
                     } else
                     {
-                        Debug.WriteLine("[DEBUG] Update check passed - this version is up to date");
+                        Program.LogLine("Update check passed - this version is up to date");
                     }
                 });
             } catch (RateLimitExceededException)
             {
+                Program.LogLine("Rate limit for update checking has been exceeded");
                 if (!interactive)
                 {
                     Debug.WriteLine("[ERROR] Rate limit exceeded for update checking, try again later");
@@ -189,6 +214,7 @@ namespace WindowsBootscreenSimulatorPlus
             
             catch (System.Net.Http.HttpRequestException ex)
             {
+                Program.LogLine("Update check failed: " + ex.Message);
                 if (!interactive)
                 {
                     Debug.WriteLine("[ERROR] Update check fail: " + ex.Message);
@@ -211,7 +237,7 @@ namespace WindowsBootscreenSimulatorPlus
             }
         }
 
-        private static void UpdateNow(Window MainWindow, double maxVer, string maxUrl, string changes, CultureInfo genericCulture)
+        private static void UpdateNow(Window MainWindow, string maxUrl)
         {
             if (MainWindow is not MainWindow mw) return;
             mw.SnackBar1.IsActive = true;
@@ -226,6 +252,7 @@ namespace WindowsBootscreenSimulatorPlus
             updater.Show();
             updater.Closing += (_, _) =>
             {
+                Program.LogLine("Relaunching the program to install the update");
                 MainWindow.Close();
                 var exePath = System.Windows.Forms.Application.ExecutablePath;
                 File.Move(exePath, "DELETE_ME");
@@ -256,22 +283,22 @@ namespace WindowsBootscreenSimulatorPlus
                     switch (arg)
                     {
                         case "/?":
-                            TaskDialogOptions fileErr = new()
-                            {
-                                Owner = MainWindow,
-                                MainInstruction = Localization.Strings.CliArgsHeader,
-                                Content = Localization.Strings.CliArgs,
-                                CommonButtons = TaskDialogCommonButtons.OK,
-                                MainIcon = TaskDialogIcon.Information
-                            };
+                            Console.Clear();
+                            Console.WriteLine();
+                            Console.WriteLine(Localization.Strings.CliArgsHeader);
+                            Console.WriteLine();
+                            Console.WriteLine(Localization.Strings.CliArgs);
                             if (Program.IsSplashVisible())
                                 Program.HideSplash();
-                            TaskDialog.Show(fileErr);
+                            Console.Write($"{Environment.NewLine}{Localization.Strings.PaktcPrompt} . . . ");
+                            Console.ReadKey();
                             if (!e.Args.Contains("/ns"))
                                 Program.CloseSplash();
                             CheckWindows();
                             return;
                         case "/ns":
+                        case "/log":
+                        case "/test":
                             continue;
                         case "/f":
                             context = ArgTypes.FileName;
@@ -323,6 +350,7 @@ namespace WindowsBootscreenSimulatorPlus
                                     }
                                     catch (CultureNotFoundException)
                                     {
+                                        Program.LogLine("Unknown culture specified: " + arg);
                                         ShowError(Localization.Strings.ErrorsBadLanguage);
                                     }
                                     break;
@@ -333,6 +361,7 @@ namespace WindowsBootscreenSimulatorPlus
                                     }
                                     catch (Exception ex)
                                     {
+                                        Program.LogLine("Error importing templates: " + ex.Message);
                                         ShowError(ex.Message);
                                     }
                                     break;
@@ -420,6 +449,7 @@ namespace WindowsBootscreenSimulatorPlus
                 }
                 catch (TaskCanceledException)
                 {
+                    Program.LogLine("App task cancelled");
                     return;
                 }
             }).Start();
@@ -455,6 +485,7 @@ namespace WindowsBootscreenSimulatorPlus
             if (TemplateRegistry == null) return;
             if (!File.Exists(arg))
             {
+                Program.LogLine($"Templates file does not exist: \"{arg}\"");
                 ShowError(Localization.Strings.FileNotExists);
                 return;
             }
@@ -467,9 +498,9 @@ namespace WindowsBootscreenSimulatorPlus
             }
             else
             {
-                uint jsonLength = 0;
-                short minorVer = 0;
-                short majorVer = 0;
+                uint jsonLength;
+                short minorVer;
+                short majorVer;
                 using FileStream ofs = File.OpenRead(arg);
                 var buffer = new byte[0x10];
                 ofs.ReadExactly(buffer);

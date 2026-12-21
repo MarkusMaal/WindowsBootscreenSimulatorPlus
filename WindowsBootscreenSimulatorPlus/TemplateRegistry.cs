@@ -8,14 +8,22 @@ namespace WindowsBootscreenSimulatorPlus
     public class TemplateRegistry
     {
 
-        public TemplateRegistry()
+        public TemplateRegistry(bool nonMain = false)
         {
             InitDefaultTemplates();
+            if (!nonMain)
+            {
+                Program.LogLine("Initialized template registry");
+                return;
+            }
+            Program.LogLine("Initialized secondary template registry");
         }
 
         private List<BootscreenTemplate> _templates = [];
 
-        public List<BootscreenTemplate> Templates => [.. _templates.Where(p => System.Windows.Application.Current == null || !((App)System.Windows.Application.Current).UserPreferences.Bools["Hide betas"] || !p.GetBoolValue("Beta"))];
+        private static readonly JsonSerializerOptions JsonSerializerOptionIndented = new() { WriteIndented = true };
+
+        public List<BootscreenTemplate> Templates => [.. _templates.Where(p => System.Windows.Application.Current == null || (!((App)System.Windows.Application.Current).UserPreferences?.Bools["Hide betas"] ?? false) || !p.GetBoolValue("Beta"))];
 
         public List<BootscreenTemplate> AllTemplates
         {
@@ -733,11 +741,12 @@ namespace WindowsBootscreenSimulatorPlus
 
         public void Simulate(int idx, Window? parent) => Templates[idx].Show(parent);
 
-        public string Serialize(bool indent) => JsonSerializer.Serialize(_templates, new JsonSerializerOptions() { WriteIndented = indent });
+        public string Serialize(bool indent) => JsonSerializer.Serialize(_templates, indent ? JsonSerializerOptionIndented : JsonSerializerOptions.Default);
 
         public void Deserialize(string jsonData)
         {
             _templates = JsonSerializer.Deserialize<List<BootscreenTemplate>>(jsonData) ?? [];
+            Program.LogLine("Imported templates");
         }
     }
 }

@@ -206,6 +206,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         public BootscreenTemplate Clone()
         {
+            Program.LogLine($"Cloning template: {Name} ({Type})");
             return new BootscreenTemplate(this);
         }
 
@@ -309,7 +310,7 @@ namespace WindowsBootscreenSimulatorPlus
                 Values = original.Values;
             }
 
-            public TemplateChoice Clone()
+            public readonly TemplateChoice Clone()
             {
                 return new TemplateChoice(this);
             }
@@ -349,6 +350,7 @@ namespace WindowsBootscreenSimulatorPlus
                 bmp.EndInit();
             } catch (Exception ex)
             {
+                Program.LogLine($"Error decoding image: {ex.Message} (preset: {Name})");
                 Debug.WriteLine("[DEBUG] ERROR: " + ex.Message);
                 return (null, null);
             }
@@ -367,7 +369,7 @@ namespace WindowsBootscreenSimulatorPlus
             }
             catch (System.NotSupportedException)
             {
-                
+                Program.LogLine($"Tried to run unsupported simulator (preset: {Name})");
             }
         }
 
@@ -1046,6 +1048,8 @@ namespace WindowsBootscreenSimulatorPlus
             }
             catch (Exception ex)
             {
+                Program.LogLine($"Program crashed: {ex.Message} (preset: {Name})");
+                Program.LogLine(ex.StackTrace ?? "");
                 Program.Crash(ex);
                 return null;
             }
@@ -1144,6 +1148,7 @@ namespace WindowsBootscreenSimulatorPlus
                     break;
             }
             HideValue("FriendlyName");
+            Program.LogLine($"Initialized simulator: {Name} ({Type})");
         }
     }
 }

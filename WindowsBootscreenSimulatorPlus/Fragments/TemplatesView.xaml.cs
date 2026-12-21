@@ -34,10 +34,11 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         public TemplatesView()
         {
             InitializeComponent();
-            this.DataContext = this;
+            DataContext = this;
         }
 
-        public static string[] BaseTemplates => [.. new TemplateRegistry().AllTemplates.Select(s => s.GetStringValue("FriendlyName"))];
+        private static readonly TemplateRegistry PrivateRegistry = new(true);
+        public static string[] BaseTemplates => [.. PrivateRegistry.AllTemplates.Select(s => s.GetStringValue("FriendlyName"))];
         public static string[] Systems => Enum.GetNames(typeof(Simulator));
 
         public ObservableCollection<BootscreenTemplate> Templates
@@ -49,13 +50,13 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         public static readonly DependencyProperty TemplatesProperty =
             DependencyProperty.Register("Templates", typeof(ObservableCollection<BootscreenTemplate>), typeof(TemplatesView), new PropertyMetadata(new ObservableCollection<BootscreenTemplate>()));
 
-        public string[] Types { get => UserPreferences.GetEnumValues(typeof(Simulator)); }
+        public static string[] Types { get => UserPreferences.GetEnumValues(typeof(Simulator)); }
         private void NewPresetComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             AddPresetButton.IsEnabled = NewPresetComboBox.SelectedIndex != -1;
             if (!AddPresetButton.IsEnabled) return;
             List<string> systems = [.. Systems];
-            var baseSimulator = new TemplateRegistry().AllTemplates.First(s => s.GetStringValue("FriendlyName").Equals(NewPresetComboBox.SelectedItem));
+            var baseSimulator = PrivateRegistry.AllTemplates.First(s => s.GetStringValue("FriendlyName").Equals(NewPresetComboBox.SelectedItem));
             var simulatorType = baseSimulator.GetSimulatorType().ToString();
             NewPresetOsComboBox.SelectedIndex = systems.FindIndex(p => p == simulatorType);
             NewPresetName.Text = baseSimulator.GetStringValue("FriendlyName");
@@ -69,7 +70,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
 
         private void AddPresetButton_Click(object sender, RoutedEventArgs e)
         {
-            var newPreset = new TemplateRegistry().AllTemplates[NewPresetComboBox.SelectedIndex];
+            var newPreset = PrivateRegistry.AllTemplates[NewPresetComboBox.SelectedIndex].Clone();
             newPreset.SetSimulatorType((BootscreenTemplate.Simulator)NewPresetOsComboBox.SelectedIndex);
             newPreset.SetValue("FriendlyName", NewPresetName.Text);
             ((App)Application.Current).TemplateRegistry?.AllTemplates.Add(newPreset);
@@ -114,7 +115,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 try
                 {
                     var isJson = new FileInfo(fileName).Extension.Equals(".json", StringComparison.InvariantCultureIgnoreCase);
-                    var serializedJson = Encoding.UTF8.GetBytes(((App)Application.Current).TemplateRegistry.Serialize(isJson));
+                    var serializedJson = Encoding.UTF8.GetBytes(((App)Application.Current).TemplateRegistry?.Serialize(isJson) ?? "");
 
                     if (isJson) // RAW json
                     {
@@ -168,6 +169,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 }
                 catch (Exception ex)
                 {
+                    Program.LogLine($"Export error: {ex.Message}");
                     Dispatcher.Invoke(() =>
                     {
                         ExportButton.IsEnabled = true;
@@ -214,7 +216,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                     {
                         ExportButton.IsEnabled = true;
                         ImportButton.IsEnabled = true;
-                        Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
+                        Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
                         if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
                         TaskDialogOptions config = new()
                         {
@@ -229,6 +231,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 }
                 catch (Exception ex)
                 {
+                    Program.LogLine($"Import error: {ex.Message}");
                     Dispatcher.Invoke(() => {
                         ExportButton.IsEnabled = true;
                         ImportButton.IsEnabled = true;
@@ -339,10 +342,13 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                     }
                     catch (SharpZipBaseException ze)
                     {
+                        if (ze.Message.Equals("Invalid password")) goto leaveCatch; // ignore wrong password errors, because nobody cares
+                        Program.LogLine($"Zip error: {ze.Message}");
                         Debug.WriteLine("[DEBUG] Zip error: " + ze.Message);
-                        if (!ze.Message.Equals("Invalid password"))
+                        if (Debugger.IsAttached)
                             throw;
                     }
+                leaveCatch:;
                     sInput.Close();
                 }
 
@@ -363,7 +369,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 BootscreenTemplate? tmp = null;
                 if (Path.GetExtension(ofd.FileName).Equals(".bmp", StringComparison.InvariantCultureIgnoreCase) || Path.GetExtension(ofd.FileName).Equals(".sys", StringComparison.InvariantCultureIgnoreCase))
                 {
-                    tmp = new(BootscreenTemplate.Simulator.PaletteCycleSimulator, NewPresetName.Text);
+                    tmp = new(Simulator.PaletteCycleSimulator, NewPresetName.Text);
                     var data = File.ReadAllBytes(ofd.FileName);
                     if (BitConverter.ToInt32(data.Skip(0x32).Take(4).ToArray()) == 0) // some patching for early Chicago builds
                     {
@@ -381,7 +387,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 } else if (Path.GetExtension(ofd.FileName).Equals(".bootskin", StringComparison.InvariantCultureIgnoreCase))
                 {
                     string? delFile = null;
-                    tmp = new(BootscreenTemplate.Simulator.WindowsXPVista, NewPresetName.Text);
+                    tmp = new(Simulator.WindowsXPVista, NewPresetName.Text);
                     ZipArchive archive = System.IO.Compression.ZipFile.OpenRead(ofd.FileName);
                     if (archive.Entries.Any(p => p.Name.EndsWith(".bootskin")))
                     {

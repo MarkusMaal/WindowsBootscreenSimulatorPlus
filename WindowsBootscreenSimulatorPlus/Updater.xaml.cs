@@ -61,6 +61,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            Program.LogLine("Downloading update");
             DownloadFile(DownloadUrl, "dload.dat");
             if (SnackbarMessage != null)
             {

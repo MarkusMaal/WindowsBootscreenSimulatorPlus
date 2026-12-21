@@ -13,7 +13,7 @@
         xmlns:frg="clr-namespace:WindowsBootscreenSimulatorPlus.Fragments"
         Background="{DynamicResource MaterialDesignPaper}" KeyDown="Window_KeyDown"
         TextElement.Foreground="{DynamicResource MaterialDesignBody}" Icon="/Resources/logo.png"
-        Title="{x:Static localization:Strings.ProgramName}" Height="450" Width="800"
+        Title="{x:Static localization:Strings.ProgramName}" Height="480" Width="800"
         Style="{StaticResource MaterialDesignWindow}" AllowDrop="True" DragOver="Window_DragOver"
         Closed="Window_Closed" DragEnter="Window_DragEnter" DragLeave="Window_DragLeave" Drop="Window_Drop" KeyUp="Window_KeyUp"
         DataContext="{Binding RelativeSource={RelativeSource Self}}">

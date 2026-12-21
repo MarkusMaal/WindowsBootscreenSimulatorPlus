@@ -133,6 +133,7 @@ namespace WindowsBootscreenSimulatorPlus
                 if (BootskinMode)
                 {
                     BlackDummyFill.Visibility = Visibility.Visible;
+                    BlackDummyFill.Height = 8 * dpiY;
                     BlackDummyFill.Margin = new Thickness((ThrobberBar.Margin.Left + 8 * (pos - 4)) * dpiX, (ThrobberBar.Margin.Top + VisualTreeHelper.GetDpi(this).DpiScaleY) * dpiY, 0, 0);
                 }
                 pos++;
@@ -166,6 +167,7 @@ namespace WindowsBootscreenSimulatorPlus
                 BottomLoader.Background = new ImageBrush(bmp);
             } catch
             {
+                Program.LogLine("Failed to display graphic for Windows XP/Vista boot screen simulator, using a blank placeholder graphic");
                 BottomLoader.Background = new ImageBrush(BitmapSource.Create(8, 9, 1.0, 1.0, PixelFormats.Rgb24, null, new byte[8 * 9 * 3], 8 * 3));
             }
             Rescale(VisualTreeHelper.GetDpi(this).DpiScaleX, VisualTreeHelper.GetDpi(this).DpiScaleY);
@@ -194,13 +196,13 @@ namespace WindowsBootscreenSimulatorPlus
                     });
                 } catch (TaskCanceledException)
                 {
-                    Debug.WriteLine("[DEBUG] Cancelled fade-in for Windows XP/Vista bootscreen");
+                    Program.LogLine("Cancelled fade-in for Windows XP/Vista bootscreen");
                     return;
                 }
             }).Start();
         }
 
-        private static Image? GetCroppedImageResource(byte[] data, Int32Rect crop)
+        private Image? GetCroppedImageResource(byte[] data, Int32Rect crop)
         {
             BitmapImage biImg = new();
             MemoryStream ms = new(data);
@@ -217,6 +219,7 @@ namespace WindowsBootscreenSimulatorPlus
                 return cropped;
             } catch
             {
+                Program.LogLine("Failed to display loading throbber for Windows XP/Vista boot screen, using a magenta placeholder");
                 byte[] pixels = new byte[8 * 9 * 3];
                 for (int i = 0; i < 8 * 9 * 3; i+=3)
                 {

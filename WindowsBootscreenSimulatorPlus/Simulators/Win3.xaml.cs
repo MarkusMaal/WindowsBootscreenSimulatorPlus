@@ -37,6 +37,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 MsftLogo.Source = logoBitmap;
             } catch (NotSupportedException)
             {
+                Program.LogLine("Failed to decode graphic for Windows 3.x simulator");
                 TemplatesView.ShowError(this, new FormatException(Localization.Strings.ErrorsImageFormat), TaskDialogInterop.TaskDialogIcon.Warning);
                 MsftLogo.Source = null;
             }

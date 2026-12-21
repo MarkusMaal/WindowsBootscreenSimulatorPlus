@@ -102,6 +102,7 @@ namespace WindowsBootscreenSimulatorPlus
                 w.WindowState = WindowState.Normal;
                 w.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                 w.WindowStyle = WindowStyle.SingleBorderWindow;
+                w.ResizeMode = ResizeMode.CanResize;
                 if (w.FindName("VBox") is not Viewbox vb) return;
                 if (vb.Stretch != Stretch.Fill)
                 {
@@ -211,6 +212,7 @@ namespace WindowsBootscreenSimulatorPlus
                 };
             } catch (UnauthorizedAccessException)
             {
+                Program.LogLine("Failed to take screenshot");
                 config = new()
                 {
                     Owner = Window.GetWindow(target),
@@ -268,8 +270,9 @@ namespace WindowsBootscreenSimulatorPlus
                                 pixels[i + 1] = foreground.G;
                                 pixels[i + 2] = foreground.B;
                             }
-                        } catch (NullReferenceException)
+                        } catch (NullReferenceException ex)
                         {
+                            Program.LogLine("Error decoding pixel: " + ex.Message);
                             i -= 3;
                             continue;
                         }
@@ -290,8 +293,9 @@ namespace WindowsBootscreenSimulatorPlus
             try
             {
                 return BitmapSource.Create(width, height, 1.0, 1.0, PixelFormats.Rgb24, null, pixels.ToArray(), width * 3);
-            } catch (ArgumentException)
+            } catch (ArgumentException ex)
             {
+                Program.LogLine($"Failed to draw characters: {ex.Message}");
                 return null;
             }
         }
@@ -308,7 +312,7 @@ namespace WindowsBootscreenSimulatorPlus
                 }
                 catch (InvalidOperationException)
                 {
-                    Debug.WriteLine("[DEBUG] Cache is corrupt, resetting it - generation will take more time than usual");
+                    Program.LogLine("Cache is corrupt, resetting it - generation will take more time than usual");
                     letterCache = [];
                 }
                 char originalLetter = letter;
@@ -356,7 +360,7 @@ namespace WindowsBootscreenSimulatorPlus
                     letterCache[originalLetter] = output;
                 } catch (InvalidOperationException)
                 {
-                    Debug.WriteLine("[DEBUG] Cache is corrupt, resetting it - generation will take more time than usual");
+                    Program.LogLine("Cache is corrupt, resetting it - generation will take more time than usual");
                     letterCache = []; // these resets are a workaround for rare cache bugs
                 }
                 return output; // this line is what the warning surpression is for

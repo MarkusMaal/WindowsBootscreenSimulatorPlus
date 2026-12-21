@@ -57,6 +57,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 });
             } catch (TaskCanceledException)
             {
+                Program.LogLine("Display gradient task was cancelled for Windows Whistler boot screen simulator");
                 return;
             }
         }
@@ -112,6 +113,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                         });
                     } catch (TaskCanceledException)
                     {
+                        Program.LogLine("Loading bar task was cancelled for Windows Whistler Beta 1 boot screen simulator");
                         return;
                     }
                 }
@@ -220,7 +222,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
             }
             if (System.Windows.Application.Current is App app)
             {
-                if (!app.UserPreferences.Bools["Enable easter eggs"])
+                if (!app.UserPreferences?.Bools["Enable easter eggs"] ?? false)
                 {
                     allBlack = false;
                 }

@@ -1,17 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Application = System.Windows.Application;
 using UserControl = System.Windows.Controls.UserControl;
 
@@ -40,7 +28,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             PresetData.ItemsSource = null;
             if (Application.Current is not App app) return;
             var nm = "";
-            foreach (var tmp in app.TemplateRegistry.Templates.Where(p => p.GetAllProgressorKeys().Length > 0))
+            foreach (var tmp in app.TemplateRegistry?.Templates.Where(p => p.GetAllProgressorKeys().Length > 0) ?? [])
             {
                 nm = tmp.GetStringValue("FriendlyName");
                 SelectedProgressTemplate.Items.Add(nm);
@@ -66,7 +54,8 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
         private void ReloadSelection()
         {
             if (Application.Current is not App app) return;
-            var filteredTemplates = app.TemplateRegistry.Templates.Where(p => p.GetAllProgressorKeys().Length > 0).ToArray();
+            var filteredTemplates = app.TemplateRegistry?.Templates.Where(p => p.GetAllProgressorKeys().Length > 0).ToArray();
+            if (filteredTemplates == null) return;
             selectedTemplate = filteredTemplates[SelectedProgressTemplate.SelectedIndex];
             progressor = selectedTemplate.GetAllProgressorKeys()[0];
             PresetData.ItemsSource = null;
@@ -76,7 +65,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
 
         private void SelectedProgressTemplate_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (Application.Current is not App app) return;
+            if (Application.Current is not App) return;
             if (SelectedProgressTemplate.SelectedIndex.Equals(-1)) return;
             ReloadSelection();
         }

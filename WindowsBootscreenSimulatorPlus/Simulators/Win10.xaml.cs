@@ -103,6 +103,7 @@ namespace WindowsBootscreenSimulatorPlus
                                     Thread.Sleep(FrameDelay);
                                 } catch (TaskCanceledException)
                                 {
+                                    Program.LogLine("Failed to decode character for Meiryo loader");
                                     return;
                                 }
                             }
@@ -126,6 +127,7 @@ namespace WindowsBootscreenSimulatorPlus
                                     Thread.Sleep(FrameDelay);
                                 } catch (TaskCanceledException)
                                 {
+                                    Program.LogLine("Failed to decode character for WP loader");
                                     return;
                                 }
                         }

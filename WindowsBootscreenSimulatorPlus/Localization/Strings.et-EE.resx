@@ -562,12 +562,18 @@ Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. 
     <value>Käivitamine...</value>
   </data>
   <data name="BetaBadge" xml:space="preserve">
-    <value>Beeta</value>
+    <value>Väljalaske kandidaat</value>
   </data>
   <data name="ErrorsImageFormat" xml:space="preserve">
     <value>Kujutis on sobimatus formaadis. Võtan kasutusele asenduskujutise.</value>
   </data>
   <data name="ErrorsUnknownFormat" xml:space="preserve">
     <value>Fail ei ühildu selle programmiga.</value>
+  </data>
+  <data name="PaktcPrompt" xml:space="preserve">
+    <value>Vajutage ükskõik millist klahvi, et jätkata</value>
+  </data>
+  <data name="TooltipLogs" xml:space="preserve">
+    <value>Talleta programmis toimuvad asjad logifaili. Kasulik veaotsinguks.</value>
   </data>
 </root>

@@ -26,6 +26,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             var bwp = new WrapPanel()
             {
             };
+            if (up == null) return;
             foreach (var key in up.Bools.Keys)
             {
                 var tip = up.Bools["Display tooltips"] ? UserPreferences.GetTooltip(key) : null;
@@ -33,7 +34,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 var mneumonicTag = "";
                 for (int i = 0; i < tag.Length; i++)
                 {
-                    if (!usedLetters.Contains(tag[i]) && !mneumonicTag.Contains("_"))
+                    if (!usedLetters.Contains(tag[i]) && !mneumonicTag.Contains('_'))
                     {
                         usedLetters += tag[i];
                         mneumonicTag += "_";
@@ -52,6 +53,11 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 {
                     cb.Checked += (_, _) => mw.Refresh();
                     cb.Unchecked += (_, _) => mw.Refresh();
+                }
+                if (key == "Save logs")
+                {
+                    cb.Checked += (_, _) => Program.Log = cb.IsChecked ?? false;
+                    cb.Unchecked += (_, _) => Program.Log = cb.IsChecked ?? false;
                 }
                 bwp.Children.Add(cb);
             }
@@ -73,7 +79,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                     var mneumonicTag = "";
                     for (int j = 0; j < tag.Length; j++)
                     {
-                        if (!usedLetters.Contains(tag[j]) && !mneumonicTag.Contains("_"))
+                        if (!usedLetters.Contains(tag[j]) && !mneumonicTag.Contains('_'))
                         {
                             usedLetters += tag[j];
                             mneumonicTag += "_";

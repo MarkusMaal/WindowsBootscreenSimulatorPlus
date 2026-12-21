@@ -46,7 +46,7 @@ namespace WindowsBootscreenSimulatorPlus
         public static readonly DependencyProperty SimulatorProperty =
             DependencyProperty.Register("Simulators", typeof(string[]), typeof(MainWindow), new PropertyMetadata(Array.Empty<string>()));
 
-        public ObservableCollection<BootscreenTemplate> Templates { get => new (((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
+        public static ObservableCollection<BootscreenTemplate> Templates { get => new (((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
             set {
                 var tr = ((App)Application.Current).TemplateRegistry;
                 if (tr == null) return;
@@ -62,17 +62,17 @@ namespace WindowsBootscreenSimulatorPlus
             var up = ((App)Application.Current).UserPreferences;
             if (FindName("TmpView") is TemplatesView tv)
             {
-                tv.Templates = new ObservableCollection<BootscreenTemplate>(tr.Templates);
+                tv.Templates = new ObservableCollection<BootscreenTemplate>(tr?.Templates ?? []);
             }
-            up.Load();
-            if (up.Bools["Automatically check for updates"])
+            up?.Load();
+            if (up?.Bools["Automatically check for updates"] ?? false)
             {
                 _ = ((App)Application.Current).CheckUpdateAsync(false);
             }
             Refresh();
             PaletteHelper paletteHelper = new();
             var theme = paletteHelper.GetTheme();
-            switch (up.SelectedTheme)
+            switch (up?.SelectedTheme)
             {
                 case UserPreferences.Theme.Dark:
                     theme.SetDarkTheme();
@@ -94,41 +94,21 @@ namespace WindowsBootscreenSimulatorPlus
             }
 
             if (!Program.Test) return;
-
-            for (int k = 0; k < 4; k++)
+            var i = 0;
+            foreach (var tmp in tr?.AllTemplates ?? [])
             {
-                var i = 0;
-                foreach (var tmp in tr.AllTemplates)
+                var variants = tmp.GetChoice("Variant");
+                if (tmp.GetChoice("Variant") != null)
                 {
-                    var variants = tmp.GetChoice("Variant");
-                    if (tmp.GetChoice("Variant") != null)
+                    for (int j = 0; j < variants?.Values.Count; j++)
                     {
-                        for (int j = 0; j < variants?.Values.Count; j++)
+                        tmp.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
                         {
-                            tmp.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
-                            {
-                                SelectedIndex = j,
-                                Values = variants?.Values ?? []
-                            });
-                            if (tmp.GetAllBoolKeys().Any(p => p == "Resume from hibernation"))
-                                tmp.SetValue("Resume from hibernation", false);
-                            var simWindow = tmp.CreateWindow(this);
-                            if (simWindow == null) continue;
-                            simWindow.Loaded += TestExit;
-                            simWindow?.Show();
-                            if (tmp.GetAllBoolKeys().Any(p => p == "Resume from hibernation"))
-                            {
-                                tmp.SetValue("Resume from hibernation", true);
-                                simWindow = tmp.CreateWindow(this);
-                                if (simWindow == null) continue;
-                                simWindow.Loaded += TestExit;
-                                simWindow?.Show();
-                            }
-                        }
-                    }
-                    else
-                    {
-                        tmp.SetValue("Play startup sound", false);
+                            SelectedIndex = j,
+                            Values = variants?.Values ?? []
+                        });
+                        if (tmp.GetAllBoolKeys().Any(p => p == "Resume from hibernation"))
+                            tmp.SetValue("Resume from hibernation", false);
                         var simWindow = tmp.CreateWindow(this);
                         if (simWindow == null) continue;
                         simWindow.Loaded += TestExit;
@@ -142,8 +122,24 @@ namespace WindowsBootscreenSimulatorPlus
                             simWindow?.Show();
                         }
                     }
-                    i++;
                 }
+                else
+                {
+                    tmp.SetValue("Play startup sound", false);
+                    var simWindow = tmp.CreateWindow(this);
+                    if (simWindow == null) continue;
+                    simWindow.Loaded += TestExit;
+                    simWindow?.Show();
+                    if (tmp.GetAllBoolKeys().Any(p => p == "Resume from hibernation"))
+                    {
+                        tmp.SetValue("Resume from hibernation", true);
+                        simWindow = tmp.CreateWindow(this);
+                        if (simWindow == null) continue;
+                        simWindow.Loaded += TestExit;
+                        simWindow?.Show();
+                    }
+                }
+                i++;
             }
         }
 
@@ -461,6 +457,7 @@ namespace WindowsBootscreenSimulatorPlus
                         }
                         catch when (!Debugger.IsAttached)
                         {
+                            Program.LogLine($"Error displaying image preview for {key} (preset: {bsT.Name})");
                             Dispatcher.Invoke(() =>
                             {
                                 img.Source = null;
@@ -544,7 +541,7 @@ namespace WindowsBootscreenSimulatorPlus
                                 }
                                 catch when (!Debugger.IsAttached)
                                 {
-
+                                    Program.LogLine($"Error replacing graphic {key} (preset: {bsT.Name})");
                                     TaskDialogOptions config = new()
                                     {
                                         Owner = this,
@@ -571,7 +568,7 @@ namespace WindowsBootscreenSimulatorPlus
         public void Refresh()
         {
             var tr = ((App)Application.Current).TemplateRegistry;
-            Simulators = tr.GetTemplates();
+            Simulators = tr?.GetTemplates() ?? [];
             OsSwitch();
             if (Mw1.OsList.Items.Count > 0) 
                 Mw1.OsList.SelectedIndex = 0;
@@ -652,6 +649,7 @@ namespace WindowsBootscreenSimulatorPlus
                     TabV.SelectedIndex = 0;
                 } catch (Exception ex)
                 {
+                    Program.LogLine($"Drag and drop error: {ex.Message}");
                     TemplatesView.ShowError(this, ex);
                 }
             }

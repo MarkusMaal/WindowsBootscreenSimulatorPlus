@@ -69,6 +69,7 @@ namespace WindowsBootscreenSimulatorPlus
                     {"Automatically check for updates", "Otsi automaatselt värskendusi" },
                     {"Display tooltips", "Näita kohtspikreid" },
                     {"Hide betas", "Peida beetaversioonid" },
+                    {"Save logs", "Salvesta logid" },
                     {"Stretch mode", "Venitamise režiim" },
                     {"Theme preference", "Teema eelistus" },
                     {"Scale filtering", "Skaala filtreerimine" },
@@ -105,6 +106,7 @@ namespace WindowsBootscreenSimulatorPlus
             Bools.Add("Automatically check for updates", true);
             Bools.Add("Display tooltips", true);
             Bools.Add("Hide betas", false);
+            Bools.Add("Save logs", false);
             Enums.Add("Stretch mode", StretchMode.Uniform);
             Enums.Add("Theme preference", value ? Theme.Light : Theme.Dark);
             Enums.Add("Scale filtering", ScaleFilter.Auto);
@@ -127,6 +129,7 @@ namespace WindowsBootscreenSimulatorPlus
                 "Nearest neighbor" => Localization.Strings.TooltipNearest,
                 "High quality" => Localization.Strings.TooltipHighQuality,
                 "Hide betas" => Localization.Strings.TooltipBeta,
+                "Save logs" => Localization.Strings.TooltipLogs,
                 _ => null
             };
         }
@@ -180,16 +183,21 @@ namespace WindowsBootscreenSimulatorPlus
             {
                 Directory.CreateDirectory(settingsFile.Directory!.FullName);
             }
-            if (!File.Exists(settingsFile.FullName)) return;
+            if (!File.Exists(settingsFile.FullName))
+            {
+                Program.LogLine("Preferences file not found, using default settings");
+                return;
+            }
             try
             {
                 using var tr = File.OpenText(settingsFile.FullName);
                 Deserialize(tr.ReadToEnd());
                 tr.Close();
+                Program.LogLine("Loaded user preferences");
             }
             catch (UnauthorizedAccessException)
             {
-                Debug.WriteLine("Cannot open preferences file for reading! Default settings will be used.");
+                Program.LogLine("Cannot open preferences file for reading! Default settings will be used.");
             }
         }
 
@@ -206,10 +214,11 @@ namespace WindowsBootscreenSimulatorPlus
                 using var tw = File.CreateText(settingsFile.FullName);
                 tw.Write(saveData);
                 tw.Close();
+                Program.LogLine("Saved user preferences");
             }
             catch (UnauthorizedAccessException)
             {
-                Debug.WriteLine("Cannot open preferences file for writing! Changes to any preference have not been saved.");
+                Program.LogLine("Cannot open preferences file for writing! Changes to any preference have not been saved.");
             }
         }
 
@@ -227,6 +236,13 @@ namespace WindowsBootscreenSimulatorPlus
             Bools.TryAdd("Blank secondary monitors", false);
             Bools.TryAdd("Display tooltips", true);
             Bools.TryAdd("Hide betas", false);
+            Bools.TryAdd("Save logs", false);
+            var preLog = Program.Log;
+            Program.Log = Bools["Save logs"];
+            if (Program.Log && !preLog)
+            {
+                Program.DumpLog();
+            }
         }
     }
 }

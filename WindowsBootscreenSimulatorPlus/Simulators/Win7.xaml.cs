@@ -47,6 +47,7 @@ namespace WindowsBootscreenSimulatorPlus
                             }
                             catch (NotSupportedException)
                             {
+                                Program.LogLine("Failed to decode animation graphic for Windows 7 simulator");
                                 return;
                             }
                             for (int i = 0; i < FrameCount; i++)
@@ -57,6 +58,7 @@ namespace WindowsBootscreenSimulatorPlus
                                 }
                                 catch (ArgumentException)
                                 {
+                                    Program.LogLine("Failed to frame in animation graphic for Windows 7 simulator");
                                     continue;
                                 }
                             }
@@ -103,6 +105,7 @@ namespace WindowsBootscreenSimulatorPlus
                         ms.Close();
                     } catch (TaskCanceledException)
                     {
+                        Program.LogLine("Cancelled Windows 7 simulator task");
                         return;
                     }
                     //GC.Collect();

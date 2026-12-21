@@ -55,6 +55,7 @@ namespace WindowsBootscreenSimulatorPlus
                     }
                     catch (FormatException)
                     {
+                        Program.LogLine("Failed to format string for boot screen text");
                         bootscreenText = [
                             OsInfo,
                         HardInfo,
@@ -82,7 +83,7 @@ namespace WindowsBootscreenSimulatorPlus
                     }
                     catch (TaskCanceledException)
                     {
-                        Debug.WriteLine("[DEBUG] Cannot draw image - main thread has exited!");
+                        Program.LogLine("Cannot draw image for Windows NT simulator - main thread has exited!");
                         return;
                     }
                     if (Dots.Length > i)

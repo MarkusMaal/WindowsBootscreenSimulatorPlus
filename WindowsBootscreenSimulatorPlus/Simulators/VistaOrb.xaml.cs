@@ -151,7 +151,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                 Thread.Sleep(duration);
             } catch (TaskCanceledException)
             {
-                Debug.WriteLine("[DEBUG] Task was cancelled");
+                Program.LogLine($"Vista orb fade in task was cancelled (Image ID: {imageId})");
             }
         }
     }

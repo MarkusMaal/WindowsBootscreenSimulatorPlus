@@ -21,7 +21,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var assemblyVer = Assembly.GetExecutingAssembly().GetName().Version;
                 var majorVer = assemblyVer?.Major;
                 var minorVer = assemblyVer?.Minor;
-                return string.Format("{0}.{1}{2}{3}", majorVer, minorVer, assemblyVer?.Build > 0 ? "." + assemblyVer?.Build : "", (majorVer > 0 ? "" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 2 ? " (pre-alpha)" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 5 ? " (alpha)" : " (beta)")))) ?? "N/A";
+                return string.Format("{0}.{1}{2}{3}", majorVer, minorVer, assemblyVer?.Build > 0 ? "." + assemblyVer?.Build : "", (majorVer > 0 ? "" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 2 ? " (pre-alpha)" : (int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 5 ? " (alpha)" : int.Parse(minorVer.ToString()?[0].ToString() ?? "0") < 9 ? " (beta)" : " (release candidate)")))) ?? "N/A";
             }
         }
 
@@ -107,11 +107,15 @@ namespace WindowsBootscreenSimulatorPlus
             using var fs = File.OpenWrite(tmpPath);
             fs.Write(Localization.Images.WBSSP_manual);
             fs.Close();
+            Program.LogLine($"Opening user manual: \"{tmpPath}\"");
             Process.Start(new ProcessStartInfo() {
                 FileName = tmpPath,
                 UseShellExecute = true
             });
-            Task.Delay(20000).ContinueWith(_ => File.Delete(tmpPath));
+            Task.Delay(20000).ContinueWith(_ => {
+                File.Delete(tmpPath);
+                Program.LogLine($"Deleting temporary file: \"{tmpPath}\"");
+            });
         }
     }
 }
