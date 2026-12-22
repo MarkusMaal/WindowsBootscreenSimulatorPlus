@@ -136,7 +136,7 @@
         </Rectangle>
         <TextBlock Visibility="Hidden" Name="BetaBadge" Foreground="DarkGray" FontSize="12" Text="{x:Static localization:Strings.BetaBadge}" TextAlignment="Center" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="152,0,8,15" d:Text="Release Candidate">
         </TextBlock>
-        <TextBlock TextWrapping="Wrap" Text="{x:Static localization:Strings.ProgramName}" d:Text="Windows Bootscreen Simulator Plus" FontFamily="Segoe UI Semilight" FontSize="22" Foreground="White" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="158,10,14,20"></TextBlock>
+        <TextBlock Name="CenterText" TextWrapping="Wrap" Text="{x:Static localization:Strings.ProgramName}" d:Text="Windows Bootscreen Simulator Plus" FontFamily="Segoe UI Semilight" FontSize="22" Foreground="White" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="158,10,14,20"></TextBlock>
         <!--<TextBlock Name="StatusText" MaxHeight="20" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="12" FontFamily="Segoe UI" Text="{x:Static localization:Strings.Startup}" d:Text="Splash screen" Foreground="White" Margin="0,0,0,12"></TextBlock>-->
     </Grid>
 </Window>

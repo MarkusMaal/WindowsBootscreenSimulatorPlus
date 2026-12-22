@@ -20,20 +20,26 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
         {
             new Thread(() =>
             {
-                while (!Terminate)
+                try
                 {
-                    for (int i = 0; i < 609; i += 29)
+                    while (!Terminate)
                     {
-                        Dispatcher.Invoke(() =>
+                        for (int i = 0; i < 609; i += 29)
                         {
-                            ProgressBarImg.RenderTransform = new TranslateTransform(0, 640 - i);
-                            ProgressBarImg.Clip = new RectangleGeometry(new Rect(0, i + 1, 1024, 27));
-                        });
-                        Thread.Sleep(Delay);
+                            Dispatcher.Invoke(() =>
+                            {
+                                ProgressBarImg.RenderTransform = new TranslateTransform(0, 640 - i);
+                                ProgressBarImg.Clip = new RectangleGeometry(new Rect(0, i + 1, 1024, 27));
+                            });
+                            Thread.Sleep(Delay);
+                        }
+                        var vis = false;
+                        Dispatcher.Invoke(() => vis = IsVisible);
+                        if (!vis) break;
                     }
-                    var vis = false;
-                    Dispatcher.Invoke(() => vis = IsVisible);
-                    if (!vis) break;
+                } catch (TaskCanceledException)
+                {
+                    Program.LogLine("Windows 7 Beta M2 simulation task was cancelled!");
                 }
             }).Start();
         }

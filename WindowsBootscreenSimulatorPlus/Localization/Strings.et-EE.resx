@@ -642,4 +642,7 @@ Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. 
   <data name="FileformatAllSupportedBootscreen" xml:space="preserve">
     <value>Kõik toetatud käivitusekraanifailiformaadid</value>
   </data>
+  <data name="SplashTest" xml:space="preserve">
+    <value>Testimine...</value>
+  </data>
 </root>

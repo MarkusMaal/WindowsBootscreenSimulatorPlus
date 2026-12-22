@@ -653,4 +653,7 @@ If this is the first time this has happened, restart the program. If this keeps 
   <data name="FileformatAllSupportedBootscreen" xml:space="preserve">
     <value>All supported boot screen file formats</value>
   </data>
+  <data name="SplashTest" xml:space="preserve">
+    <value>Testing...</value>
+  </data>
 </root>

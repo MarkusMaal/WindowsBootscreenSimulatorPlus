@@ -117,14 +117,20 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                     }).Start();
                     Task.Delay(4700).ContinueWith(_ =>
                     {
-                        Dispatcher.Invoke(() =>
+                        try
                         {
-                            mp?.Stop();
-                            if (AutoClose)
+                            Dispatcher.Invoke(() =>
                             {
-                                Close();
-                            }
-                        });
+                                mp?.Stop();
+                                if (AutoClose)
+                                {
+                                    Close();
+                                }
+                            });
+                        } catch (TaskCanceledException)
+                        {
+                            Program.LogLine("Vista orb task was cancelled!");
+                        }
                     });
                 });
             });

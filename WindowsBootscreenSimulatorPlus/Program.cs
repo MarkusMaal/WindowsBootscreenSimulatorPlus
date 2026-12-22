@@ -29,7 +29,10 @@ namespace WindowsBootscreenSimulatorPlus
                     SplashWindow.Show();
                 }
                 if (args.Contains("/test"))
+                {
                     Test = true;
+                    if (SplashWindow != null) SplashWindow.CenterText.Text = Localization.Strings.SplashTest;
+                }
                 if (args.Contains("/log"))
                     Log = true;
                 if (args.Contains("/?"))
@@ -66,7 +69,12 @@ namespace WindowsBootscreenSimulatorPlus
             try
             {
                 File.AppendAllText("wbssp.log", logLine);
-            } catch (UnauthorizedAccessException)
+            }
+            catch (IOException)
+            {
+                Debug.WriteLine(logLine); // write to debug output as a fallback
+            }
+            catch (UnauthorizedAccessException)
             {
                 Debug.WriteLine(logLine); // write to debug output as a fallback
             }

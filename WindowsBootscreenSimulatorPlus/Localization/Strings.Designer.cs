@@ -1067,6 +1067,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Testing....
+        /// </summary>
+        public static string SplashTest {
+            get {
+                return ResourceManager.GetString("SplashTest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Starting up....
         /// </summary>
         public static string Startup {

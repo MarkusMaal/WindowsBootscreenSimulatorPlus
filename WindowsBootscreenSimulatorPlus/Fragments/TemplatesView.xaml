@@ -14,7 +14,7 @@
             <RowDefinition Height="Auto"></RowDefinition>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="*" MinWidth="350"></ColumnDefinition>
             <ColumnDefinition Width="*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
         <DataGrid Name="TemplatesListView" Grid.Row="0" Margin="0, 10, 0, 0" ItemsSource="{Binding Templates}" BorderThickness="0"  KeyDown="TemplatesListView_KeyDown" CanUserAddRows="False" AutoGenerateColumns="False" CurrentCellChanged="TemplatesListView_CurrentCellChanged">

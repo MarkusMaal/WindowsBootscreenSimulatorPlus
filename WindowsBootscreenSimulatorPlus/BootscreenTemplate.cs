@@ -969,16 +969,19 @@ namespace WindowsBootscreenSimulatorPlus
                             if (!w.IsLoaded) return;
                             if (vb.Child is Grid gr)
                             {
+                                if (double.IsNaN(gr.Width)) return;
                                 vb.MaxWidth = gr.Width * (1.0 / e.NewDpi.DpiScaleX);
                                 vb.MaxHeight = gr.Height * (1.0 / e.NewDpi.DpiScaleY);
                             }
                             else if (vb.Child is Image img)
                             {
+                                if (double.IsNaN(img.Width)) return;
                                 vb.MaxWidth = img.Width * (1.0 / e.NewDpi.DpiScaleX);
                                 vb.MaxHeight = img.Height * (1.0 / e.NewDpi.DpiScaleY);
                             }
                             else if (vb.Child is Viewbox vb2)
                             {
+                                if (double.IsNaN(vb.Width)) return;
                                 vb.MaxWidth = vb2.Width * (1.0 / e.NewDpi.DpiScaleX);
                                 vb.MaxHeight = vb2.Height * (1.0 / e.NewDpi.DpiScaleY);
                             }
@@ -993,16 +996,19 @@ namespace WindowsBootscreenSimulatorPlus
                             vb.VerticalAlignment = VerticalAlignment.Center;
                             if (vb.Child is Grid gr)
                             {
+                                if (double.IsNaN(gr.Width)) return;
                                 vb.MaxWidth = gr.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
                                 vb.MaxHeight = gr.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
                             }
                             else if (vb.Child is Image img)
                             {
+                                if (double.IsNaN(img.Width)) return;
                                 vb.MaxWidth = img.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
                                 vb.MaxHeight = img.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
                             }
                             else if (vb.Child is Viewbox vb2)
                             {
+                                if (double.IsNaN(vb.Width)) return;
                                 vb.MaxWidth = vb2.Width * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleX);
                                 vb.MaxHeight = vb2.Height * (1.0 / VisualTreeHelper.GetDpi(w).DpiScaleY);
                             }

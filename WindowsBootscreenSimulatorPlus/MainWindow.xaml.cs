@@ -1,4 +1,5 @@
 ﻿using MaterialDesignThemes.Wpf;
+using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
@@ -35,6 +36,7 @@ namespace WindowsBootscreenSimulatorPlus
         public MainWindow()
         {
             InitializeComponent();
+            SystemEvents.UserPreferenceChanged += (sender, e) => Task.Delay(100).ContinueWith(_ => Dispatcher.Invoke(ApplyTheme));
         }
 
         public string[] Simulators
@@ -55,6 +57,25 @@ namespace WindowsBootscreenSimulatorPlus
         }
 
         private bool ctrl = false;
+
+        private void ApplyTheme()
+        {
+            if (Application.Current is not App app) return;
+            if (app.UserPreferences is null) return;
+            PaletteHelper paletteHelper = new();
+            paletteHelper.SetTheme(Theme.Create(BaseTheme.Inherit, ((SolidColorBrush)SystemParameters.WindowGlassBrush).Color, ((SolidColorBrush)SystemParameters.WindowGlassBrush).Color));
+            var theme = paletteHelper.GetTheme();
+            switch (app.UserPreferences.Enums["Theme preference"])
+            {
+                case UserPreferences.Theme.Dark:
+                    theme.SetDarkTheme();
+                    break;
+                case UserPreferences.Theme.Light:
+                    theme.SetLightTheme();
+                    break;
+            }
+            paletteHelper.SetTheme(theme);
+        }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
@@ -93,6 +114,7 @@ namespace WindowsBootscreenSimulatorPlus
                 });
             }
 
+            ApplyTheme();
             if (!Program.Test) return;
             var i = 0;
             foreach (var tmp in tr?.AllTemplates ?? [])
@@ -141,6 +163,7 @@ namespace WindowsBootscreenSimulatorPlus
                 }
                 i++;
             }
+            Task.Delay(250).ContinueWith(_ => Dispatcher.Invoke(Close));
         }
 
         private void TestExit(object? sender, EventArgs e)
