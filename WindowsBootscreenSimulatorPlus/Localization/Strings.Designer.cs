@@ -779,11 +779,119 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dump.
+        /// </summary>
+        public static string RegistryDump {
+            get {
+                return ResourceManager.GetString("RegistryDump", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export data.
         /// </summary>
         public static string RegistryExportData {
             get {
                 return ResourceManager.GetString("RegistryExportData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Key.
+        /// </summary>
+        public static string RegistryKey {
+            get {
+                return ResourceManager.GetString("RegistryKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Binaries.
+        /// </summary>
+        public static string RegistryTypeBinaries {
+            get {
+                return ResourceManager.GetString("RegistryTypeBinaries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bools.
+        /// </summary>
+        public static string RegistryTypeBools {
+            get {
+                return ResourceManager.GetString("RegistryTypeBools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choices.
+        /// </summary>
+        public static string RegistryTypeChoices {
+            get {
+                return ResourceManager.GetString("RegistryTypeChoices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Colors.
+        /// </summary>
+        public static string RegistryTypeColors {
+            get {
+                return ResourceManager.GetString("RegistryTypeColors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fonts.
+        /// </summary>
+        public static string RegistryTypeFonts {
+            get {
+                return ResourceManager.GetString("RegistryTypeFonts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Images.
+        /// </summary>
+        public static string RegistryTypeImages {
+            get {
+                return ResourceManager.GetString("RegistryTypeImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Integers.
+        /// </summary>
+        public static string RegistryTypeIntegers {
+            get {
+                return ResourceManager.GetString("RegistryTypeIntegers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Progressors.
+        /// </summary>
+        public static string RegistryTypeProgressors {
+            get {
+                return ResourceManager.GetString("RegistryTypeProgressors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Strings.
+        /// </summary>
+        public static string RegistryTypeStrings {
+            get {
+                return ResourceManager.GetString("RegistryTypeStrings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value.
+        /// </summary>
+        public static string RegistryValue {
+            get {
+                return ResourceManager.GetString("RegistryValue", resourceCulture);
             }
         }
         

@@ -314,7 +314,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.HideValue("ProgressT");
             newTemplate.SetValue("AnimateBar", true);
             newTemplate.HideValue("AnimateBar");
-            newTemplate.SetValue("Frame step (pixels)", 1);
+            newTemplate.SetValue("Frame step (pixels)", 2);
             newTemplate.HideValue("Graphic (Bottom)");
             _templates.Add(newTemplate);
 

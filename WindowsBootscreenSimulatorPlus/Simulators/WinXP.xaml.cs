@@ -16,8 +16,8 @@ namespace WindowsBootscreenSimulatorPlus
     {
 
         internal bool FadeIn { get; init; } = false;
-        public required byte[] Throbber { get; init; }
-        public required byte[] Graphic { get; init; }
+        public required byte[]? Throbber { get; init; }
+        public required byte[]? Graphic { get; init; }
         public required int FadeInFrameDelay { get; init; }
         public required int ThrobberFrameDelay { get; set; }
         public required int Segments { get; set; }
@@ -157,7 +157,7 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            var ms = new MemoryStream(Graphic);
+            var ms = new MemoryStream(Graphic ?? []);
             var bmp = new BitmapImage();
             bmp.BeginInit();
             try
@@ -202,10 +202,10 @@ namespace WindowsBootscreenSimulatorPlus
             }).Start();
         }
 
-        private Image? GetCroppedImageResource(byte[] data, Int32Rect crop)
+        private static Image? GetCroppedImageResource(byte[]? data, Int32Rect crop)
         {
             BitmapImage biImg = new();
-            MemoryStream ms = new(data);
+            MemoryStream ms = new(data ?? []);
 
             try
             {

@@ -382,7 +382,7 @@ namespace WindowsBootscreenSimulatorPlus
                 switch (SimulatorType)
                 {
                     case Simulator.WindowsMetro:
-                        var (bgrtLogo, bgrtStream) = GetImage("Graphic");
+                        var (bgrtLogo, bgrtStream) = ImageData.ContainsKey("Graphic") ? GetImage("Graphic") : (null, null);
                         w = new Win10()
                         {
                             Grad1 = GetColorValue("Logo gradient A", Color.FromArgb(255, 255, 0, 255)),
@@ -446,8 +446,8 @@ namespace WindowsBootscreenSimulatorPlus
                         };
                         break;
                     case Simulator.WindowsXPVista:
-                        var xpGraphic = GetImageValue("Graphic");
-                        var throbber = GetImageValue("Throbber");
+                        var xpGraphic = ImageData.ContainsKey("Graphic") ?  GetImageValue("Graphic") : null;
+                        var throbber = ImageData.ContainsKey("Throbber") ? GetImageValue("Throbber") : null;
                         var variant = GetChoice("Variant");
                         if (variant != null)
                         {
@@ -510,8 +510,8 @@ namespace WindowsBootscreenSimulatorPlus
                             FrameDelay = GetIntValue("Frame delay (ms)", 100),
                             FrameStep = GetIntValue("Frame step (pixels)", 32),
                         };
-                        var (graphic, ms) = GetImage("Graphic");
-                        var (slit, mss) = GetImage("Slit");
+                        var (graphic, ms) = ImageData.ContainsKey("Graphic") ? GetImage("Graphic") : (null, null);
+                        var (slit, mss) = ImageData.ContainsKey("Slit") ? GetImage("Slit") : (null, null);
                         var variant95 = GetChoice("Variant");
 
                         if (w is not Win98 w98) break;
@@ -557,12 +557,12 @@ namespace WindowsBootscreenSimulatorPlus
                     case Simulator.Windows2000:
                         w = new Win2k() { Beta = GetBoolValue("Beta") && !GetBoolValue("Neptune"), AnimatedBeta = GetBoolValue("AnimateBar") };
                         if (w is not Win2k w2k) break;
-                        var (w2kgs, ms1) = GetImage("Graphic (server)");
-                        var (w2kgw, ms5) = GetImage("Graphic (Whistler)");
-                        var (w2kss, ms2) = GetImage("Slit (server)");
-                        var (w2kg, ms3) = GetImage("Graphic");
-                        var (w2ks, ms4) = GetImage("Slit");
-                        var (w2kb, msb) = GetImage("Graphic (Bottom)");
+                        var (w2kgs, ms1) = ImageData.ContainsKey("Graphic (server)") ? GetImage("Graphic (server)") : (null, null);
+                        var (w2kgw, ms5) = ImageData.ContainsKey("Graphic (Whistler)") ? GetImage("Graphic (Whistler)") : (null, null);
+                        var (w2kss, ms2) = ImageData.ContainsKey("Slit (server)") ? GetImage("Slit (server)") : (null, null);
+                        var (w2kg, ms3) = ImageData.ContainsKey("Graphic") ? GetImage("Graphic") : (null, null);
+                        var (w2ks, ms4) = ImageData.ContainsKey("Slit") ? GetImage("Slit") : (null, null);
+                        var (w2kb, msb) = ImageData.ContainsKey("Graphic (Bottom)") ? GetImage("Graphic (Bottom)") : (null, null);
                         if (GetBoolValue("Beta") && !GetBoolValue("Neptune"))
                         {
                             w2k.ProgressPos = new System.Windows.Point(GetIntValue("ProgressL"), GetIntValue("ProgressT"));
@@ -631,10 +631,10 @@ namespace WindowsBootscreenSimulatorPlus
                     case Simulator.WindowsVistaNative:
                         var selVar = GetChoice("Variant")?.SelectedValue;
 
-                        var (wvg, msv) = GetImage("Graphic");
-                        var (gvr, ms6) = GetImage("Graphic (RTM)");
-                        var (hbg, ms7) = GetImage("Progress bar");
-                        var (hgg, ms8) = GetImage("Progress bar (glow)");
+                        var (wvg, msv) = ImageData.ContainsKey("Graphic") ? GetImage("Graphic") : (null, null);
+                        var (gvr, ms6) = ImageData.ContainsKey("Graphic (RTM)") ? GetImage("Graphic (RTM)") : (null, null);
+                        var (hbg, ms7) = ImageData.ContainsKey("Progress bar") ? GetImage("Progress bar") : (null, null);
+                        var (hgg, ms8) = ImageData.ContainsKey("Progress bar (glow)") ? GetImage("Progress bar (glow)") : (null, null);
                         w = new WinVista()
                         {
                             ShowBottomText = selVar == "RTM" || GetBoolValue("Resume from hibernation"),
@@ -669,7 +669,7 @@ namespace WindowsBootscreenSimulatorPlus
                     case Simulator.Windows7:
                         w = new Win7()
                         {
-                            Graphic = GetImageValue("Graphic"),
+                            Graphic = ImageData.ContainsKey("Graphic") ? GetImageValue("Graphic") : null,
                             LoopFrame = GetIntValue("Loop start frame", 0),
                             FrameDelay = GetIntValue("Frame delay (ms)", 80),
                             InitialDelay = !GetBoolValue("Resume from hibernation"),
@@ -739,7 +739,7 @@ namespace WindowsBootscreenSimulatorPlus
                         }
                         break;
                     case Simulator.PaletteCycleSimulator:
-                        var gr = GetImageValue("Graphic");
+                        var gr = ImageData.ContainsKey("Graphic") ? GetImageValue("Graphic") : null;
                         var cc = GetBoolValue("Chicago");
                         var del = GetIntValue("Frame delay (ms)", 100);
                         if (GetChoice("Variant") != null)
@@ -781,8 +781,8 @@ namespace WindowsBootscreenSimulatorPlus
                         };
                         break;
                     case Simulator.WindowsWhistler:
-                        var (wwg, msw) = GetImage("Graphic");
-                        var (wwh, msh) = GetImage("Throbber");
+                        var (wwg, msw) = ImageData.ContainsKey("Graphic") ? GetImage("Graphic") : (null, null);
+                        var (wwh, msh) = ImageData.ContainsKey("Throbber") ? GetImage("Throbber") : (null, null);
                         w = new WinWhistler()
                         {
                             Colors = [GetColorValue("Segment (red)", Color.FromArgb(255, 255, 0, 0)), GetColorValue("Segment (green)", Color.FromArgb(255, 0, 255, 0)), GetColorValue("Segment (blue)", Color.FromArgb(255, 0, 0, 255)), GetColorValue("Segment (yellow)", Color.FromArgb(255, 255, 255, 0))],
@@ -810,8 +810,8 @@ namespace WindowsBootscreenSimulatorPlus
                         }
                         break;
                     case Simulator.Windows7BetaM2:
-                        var (w7m2g, msw7m2) = GetImage("Graphic");
-                        var (w7m2p, msw7m2p) = GetImage("Progress");
+                        var (w7m2g, msw7m2) = ImageData.ContainsKey("Graphic") ? GetImage("Graphic") : (null, null);
+                        var (w7m2p, msw7m2p) = ImageData.ContainsKey("Progress") ? GetImage("Progress") : (null, null);
                         w = new Win7_M2()
                         {
                             Delay = GetIntValue("Frame delay (ms)", 64)
@@ -831,7 +831,7 @@ namespace WindowsBootscreenSimulatorPlus
                         w = new Win7_M3()
                         {
                             Delay = GetIntValue("Frame delay (ms)"),
-                            Graphic = GetImageValue("Progress"),
+                            Graphic = ImageData.ContainsKey("Progress") ? GetImageValue("Progress") : null,
                             EarlyBuild = GetBoolValue("EarlyM3"),
                             FrameCount = GetIntValue("Frame count", 0),
                             FrameWidth = GetIntValue("Frame width", 0),
@@ -863,7 +863,7 @@ namespace WindowsBootscreenSimulatorPlus
                             {
                                 w7m3.StartupText2.Text = GetStringValue("Startup text", "undefined");
                                 w7m3.StartupText2.Foreground = new SolidColorBrush(GetColorValue("Foreground", Color.FromArgb(255, 255, 255, 255)));
-                                var (w7m3g, msw7m3g) = GetImage("Graphic");
+                                var (w7m3g, msw7m3g) = ImageData.ContainsKey("Graphic") ? GetImage("Graphic") : (null, null);
                                 w7m3.RootGrid.Background = new ImageBrush(w7m3g);
                                 w7m3.Closed += (_, _) => msw7m3g?.Close();
                                 if (GetFontValue("Center text font") == null) break;
@@ -1091,7 +1091,7 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Logo offset", 200);
                     SetValue("Progress bar offset", 152);
                     SetValue("Simulate fade-out", true);
-                    SetValue("Frame delay (ms)", 32);
+                    SetValue("Frame delay (ms)", 24);
                     break;
                 case Simulator.WindowsNT:
                     increments = [];

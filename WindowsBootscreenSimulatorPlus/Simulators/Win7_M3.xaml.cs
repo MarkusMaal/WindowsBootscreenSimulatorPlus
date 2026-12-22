@@ -11,7 +11,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
     /// </summary>
     public partial class Win7_M3 : Window
     {
-        public required byte[] Graphic { get; init; }
+        public required byte[]? Graphic { get; set; }
         public required int Delay { get; set; }
         public required bool EarlyBuild { get; init; }
         public required int FrameWidth { get; init; }
@@ -29,6 +29,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
         private void AnimateBuild6730()
         {
+            Graphic ??= [];
             StartupText.Visibility = Visibility.Hidden;
             CopyrightText.Visibility = Visibility.Hidden;
             ProgressBarImg.Visibility = Visibility.Hidden;
@@ -70,6 +71,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            Graphic ??= [];
             var delay = Delay;
             if (EarlyBuild)
             {

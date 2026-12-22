@@ -9,7 +9,7 @@ namespace WindowsBootscreenSimulatorPlus
     /// </summary>
     public partial class Win7 : Window
     {
-        public required byte[] Graphic { get; init; }
+        public required byte[]? Graphic { get; init; }
         public required int LoopFrame { get; init; }
         public required int FrameDelay { get; init; }
         public required bool InitialDelay { get; init; }
@@ -27,7 +27,7 @@ namespace WindowsBootscreenSimulatorPlus
         {
             var loopPoint = LoopFrame;
             var delay = FrameDelay;
-            var ms = new MemoryStream(Graphic);
+            var ms = new MemoryStream(Graphic ?? []);
             var animationBitmap = new BitmapImage();
             CroppedBitmap?[] frames = new CroppedBitmap?[FrameCount]; // 105
             Task.Delay(InitialDelay ? InitialDelayMs : 0).ContinueWith(_ =>

@@ -587,4 +587,40 @@ If this is the first time this has happened, restart the program. If this keeps 
   <data name="TooltipLogs" xml:space="preserve">
     <value>Keep a list of things happening in the program saved in a log file. Useful for troubleshooting.</value>
   </data>
+  <data name="RegistryKey" xml:space="preserve">
+    <value>Key</value>
+  </data>
+  <data name="RegistryValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="RegistryDump" xml:space="preserve">
+    <value>Dump</value>
+  </data>
+  <data name="RegistryTypeBools" xml:space="preserve">
+    <value>Bools</value>
+  </data>
+  <data name="RegistryTypeIntegers" xml:space="preserve">
+    <value>Integers</value>
+  </data>
+  <data name="RegistryTypeStrings" xml:space="preserve">
+    <value>Strings</value>
+  </data>
+  <data name="RegistryTypeImages" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="RegistryTypeBinaries" xml:space="preserve">
+    <value>Binaries</value>
+  </data>
+  <data name="RegistryTypeProgressors" xml:space="preserve">
+    <value>Progressors</value>
+  </data>
+  <data name="RegistryTypeChoices" xml:space="preserve">
+    <value>Choices</value>
+  </data>
+  <data name="RegistryTypeColors" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="RegistryTypeFonts" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
 </root>

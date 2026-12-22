@@ -12,7 +12,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
     /// </summary>
     public partial class PalCycle : Window
     {
-        public required byte[] GraphicData { get; set; }
+        public required byte[]? GraphicData { get; set; }
         public int Delay { get; set; }
         private BitmapPalette? Palette { get; set; }
         private int ImportantColors;
@@ -27,6 +27,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            GraphicData ??= [];
             MemoryStream ms = new(GraphicData);
             BitmapImage bmp = new();
             try

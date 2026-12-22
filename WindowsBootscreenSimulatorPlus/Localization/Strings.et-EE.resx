@@ -576,4 +576,40 @@ Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. 
   <data name="TooltipLogs" xml:space="preserve">
     <value>Talleta programmis toimuvad asjad logifaili. Kasulik veaotsinguks.</value>
   </data>
+  <data name="RegistryKey" xml:space="preserve">
+    <value>Võti</value>
+  </data>
+  <data name="RegistryValue" xml:space="preserve">
+    <value>Väärtus</value>
+  </data>
+  <data name="RegistryDump" xml:space="preserve">
+    <value>Dumpimine</value>
+  </data>
+  <data name="RegistryTypeBools" xml:space="preserve">
+    <value>Tõeväärtused</value>
+  </data>
+  <data name="RegistryTypeIntegers" xml:space="preserve">
+    <value>Arvud</value>
+  </data>
+  <data name="RegistryTypeStrings" xml:space="preserve">
+    <value>Sõned</value>
+  </data>
+  <data name="RegistryTypeImages" xml:space="preserve">
+    <value>Kujutised</value>
+  </data>
+  <data name="RegistryTypeBinaries" xml:space="preserve">
+    <value>Binraarid</value>
+  </data>
+  <data name="RegistryTypeProgressors" xml:space="preserve">
+    <value>Edenemisväärtused</value>
+  </data>
+  <data name="RegistryTypeChoices" xml:space="preserve">
+    <value>Variandid</value>
+  </data>
+  <data name="RegistryTypeColors" xml:space="preserve">
+    <value>Värvid</value>
+  </data>
+  <data name="RegistryTypeFonts" xml:space="preserve">
+    <value>Kirjatüübid</value>
+  </data>
 </root>

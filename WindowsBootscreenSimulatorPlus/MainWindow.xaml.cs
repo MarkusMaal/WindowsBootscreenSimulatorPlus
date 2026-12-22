@@ -746,7 +746,9 @@ namespace WindowsBootscreenSimulatorPlus
                     }
                 }
             }
+            Program.LogLine("Choosing a random boot screen to simulate");
             var chosenVariant = allVariants[Program.RNG.Next(0, allVariants.Count - 1)];
+            Program.LogLine("Chosen preset: " + chosenVariant.Name + " (" + chosenVariant.Type + ")");
             chosenVariant.Show(this);
         }
     }

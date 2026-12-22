@@ -50,6 +50,11 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 RegistryView.ItemsSource = Templates[PresetSelector.SelectedIndex].Progressors;
             else if (BinsRb.IsChecked == true)
                 RegistryView.ItemsSource = Templates[PresetSelector.SelectedIndex].Data;
+            if (RegistryView.Columns.Count == 2)
+            {
+                RegistryView.Columns.First().Header = Localization.Strings.RegistryKey;
+                RegistryView.Columns.Last().Header = Localization.Strings.RegistryValue;
+            }
         }
 
         private void PresetSelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -64,7 +69,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry.AllTemplates);
+            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
             PresetSelector.Items.Clear();
             foreach (var pp in Templates)
                 PresetSelector.Items.Add(pp.Name);
@@ -112,6 +117,11 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             };
 
             TaskDialog.Show(config);
+        }
+
+        private void RegistryView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            DumpButton.IsEnabled = RegistryView.SelectedItems.Count > 0;
         }
     }
 }
