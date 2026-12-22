@@ -13,8 +13,8 @@
            RenderOptions.EdgeMode="Unspecified"
            RenderOptions.BitmapScalingMode="HighQuality">
         <Grid Width="1024" Height="768">
-            <Image Name="BackgroundImg" Source="/Resources/Seven6608Background.png"></Image>
-            <Image Name="ProgressBarImg" Source="/Resources/Seven6608Progress.png" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Image Name="BackgroundImg"></Image>
+            <Image Name="ProgressBarImg" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top">
                 <Image.Clip>
                     <RectangleGeometry Rect="0,640,1024,28" />
                 </Image.Clip>

@@ -10,8 +10,8 @@
 	  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 	  <PublishSingleFile>true</PublishSingleFile>
 	  <ApplicationIcon>Resources\logo.ico</ApplicationIcon>
-	  <AssemblyVersion>0.93.0.0</AssemblyVersion>
-	  <FileVersion>0.93.0.0</FileVersion>
+	  <AssemblyVersion>0.94.0.0</AssemblyVersion>
+	  <FileVersion>0.94.0.0</FileVersion>
 	  <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 	  <PackageReadmeFile>README.md</PackageReadmeFile>
 	  <PackageIcon>logo.png</PackageIcon>
@@ -31,20 +31,13 @@
   <ItemGroup>
     <None Remove="Fonts\meiryo_boot.ttf" />
     <None Remove="Fonts\segoewp.ttf" />
-    <None Remove="Resources\NtChars.txt" />
-    <None Remove="Resources\slit.png" />
-    <None Remove="Resources\slit2k.png" />
-    <None Remove="Resources\slit2kServer.png" />
-    <None Remove="Resources\Windows-2000-CopyProgress.png" />
-    <None Remove="Resources\Windows-2000-Pro.png" />
-    <None Remove="Resources\Windows-2000-Server.png" />
-    <None Remove="Resources\Windows-98-4.10.1998-Boot.png" />
-    <None Remove="Resources\Windows-XP-SP2-Boot.png" />
-    <None Remove="Resources\xp_blue_throbber.png" />
+    <None Remove="Resources\logo.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Resources\logo.ico" />
+    <Resource Include="Resources\logo.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
   <ItemGroup>
@@ -62,29 +55,9 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\logo.png" />
-    <Resource Include="Resources\NtChars.txt" />
-    <Resource Include="Resources\slit.png" />
-    <Resource Include="Resources\slit2k.png" />
-    <Resource Include="Resources\slit2kServer.png" />
-    <Resource Include="Resources\Windows-2000-CopyProgress.png" />
-    <Resource Include="Resources\Windows-2000-Pro.png" />
-    <Resource Include="Resources\Windows-2000-Server.png" />
-    <Resource Include="Resources\Windows-98-4.10.1998-Boot.png" />
-    <Resource Include="Resources\Windows-XP-SP2-Boot.png" />
-    <Resource Include="Resources\xp_blue_throbber.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Localization\Images.et-EE.Designer.cs">
-      <DependentUpon>Images.et-EE.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-    </Compile>
-    <Compile Update="Localization\Images.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Images.resx</DependentUpon>
-    </Compile>
     <Compile Update="Localization\Strings.et-EE.Designer.cs">
       <DependentUpon>Strings.et-EE.resx</DependentUpon>
       <DesignTime>True</DesignTime>
@@ -108,14 +81,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Update="Localization\Images.et-EE.resx">
-      <LastGenOutput>Images.et-EE.Designer.cs</LastGenOutput>
-      <Generator>ResXFileCodeGenerator</Generator>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Localization\Images.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Images.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
     <EmbeddedResource Update="Localization\Strings.et-EE.resx">
       <LastGenOutput>Strings.et-EE.Designer.cs</LastGenOutput>
       <Generator>PublicResXFileCodeGenerator</Generator>
@@ -140,10 +105,6 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <None Update="README.md">
-      <Pack>True</Pack>
-      <PackagePath>\</PackagePath>
-    </None>
-    <None Update="Resources\logo.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>

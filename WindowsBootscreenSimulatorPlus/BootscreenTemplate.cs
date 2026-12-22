@@ -429,11 +429,7 @@ namespace WindowsBootscreenSimulatorPlus
                         break;
                     case Simulator.WindowsVistaOrb:
                         var soundData = GetDataValue("Startup sound");
-                        if (soundData == null)
-                        {
-                            soundData = new byte[Properties.Resources.vistart.Length];
-                            Properties.Resources.vistart.ReadExactly(soundData);
-                        }
+                        soundData ??= ResourceTool.GetBinaryResource("vistart.wav");
                         w = new VistaOrb()
                         {
                             AutoClose = GetBoolValue("Autoclose", true),
@@ -442,7 +438,7 @@ namespace WindowsBootscreenSimulatorPlus
                             Orb2Source = new MemoryStream(GetImageValue("Logo 2")),
                             Orb3Source = new MemoryStream(GetImageValue("Logo 3")),
                             Orb4Source = new MemoryStream(GetImageValue("Logo 4")),
-                            Sound = soundData
+                            Sound = soundData ?? []
                         };
                         break;
                     case Simulator.WindowsXPVista:
@@ -1093,7 +1089,7 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Loading bar size", 22);
                     SetValue("Line thickness", 3);
                     SetValue("Enable BGRT", false);
-                    SetValue("Graphic", Properties.Resources.dummy, true);
+                    SetValue("Graphic", ResourceTool.GetBinaryResource("dummy.png"), true);
                     SetValue("Logo offset", 200);
                     SetValue("Progress bar offset", 152);
                     SetValue("Simulate fade-out", true);
@@ -1115,7 +1111,7 @@ namespace WindowsBootscreenSimulatorPlus
                         increments.Add(Program.RNG.Next(0, 5000));
                     }
                     SetValue("Blocks progress", [.. increments]);
-                    SetValue("Graphic (Bottom)", Properties.Resources.Windows_2000_CopyProgress, true);
+                    SetValue("Graphic (Bottom)", ResourceTool.GetBinaryResource("Windows-2000-CopyProgress.png"), true);
                     break;
                 case Simulator.WindowsXPVista:
                     SetValue("Simulate fade-in", true);

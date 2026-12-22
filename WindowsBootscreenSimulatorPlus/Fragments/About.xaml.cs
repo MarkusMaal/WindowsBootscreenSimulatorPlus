@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Windows;
@@ -103,9 +104,19 @@ namespace WindowsBootscreenSimulatorPlus
 
         private void UserManualButton_Click(object sender, RoutedEventArgs e)
         {
+            byte[] manualData;
+            try
+            {
+                manualData = ResourceTool.GetBinaryResource("WBSSP manual." + CultureInfo.CurrentUICulture.Name + ".pdf");
+            } catch (FileNotFoundException)
+            {
+                manualData = ResourceTool.GetBinaryResource("WBSSP manual.pdf");
+            }
+
             var tmpPath = Path.ChangeExtension(Path.GetTempFileName(), ".pdf");
             using var fs = File.OpenWrite(tmpPath);
-            fs.Write(Localization.Images.WBSSP_manual);
+
+            fs.Write(manualData);
             fs.Close();
             Program.LogLine($"Opening user manual: \"{tmpPath}\"");
             Process.Start(new ProcessStartInfo() {

@@ -15,7 +15,7 @@
      RenderOptions.EdgeMode="Unspecified"
      RenderOptions.BitmapScalingMode="HighQuality">
         <Grid Background="Black" Width="1024" Height="768">
-            <Image Name="Graphic" Width="1024" Height="768" HorizontalAlignment="Center" VerticalAlignment="Center" d:Source="/Resources/vistahiberpng.png"></Image>
+            <Image Name="Graphic" Width="1024" Height="768" HorizontalAlignment="Center" VerticalAlignment="Center"></Image>
             <Grid VerticalAlignment="Bottom" Width="160" Height="16">
                 <Grid.RenderTransform>
                     <TranslateTransform X="0" Y="-100"></TranslateTransform>
@@ -23,12 +23,12 @@
                 <Grid.Clip>
                     <RectangleGeometry Rect="0,0,158,16"></RectangleGeometry>
                 </Grid.Clip>
-                <Image Name="Bar" Width="160" Height="15" d:Source="/Resources/vistahiberbar.png" VerticalAlignment="Center">
+                <Image Name="Bar" Width="160" Height="15" VerticalAlignment="Center">
                     <Image.Clip>
                         <RectangleGeometry Rect="2,0,156,15" />
                     </Image.Clip>
                 </Image>
-                <Image Name="Glow" Height="15" Width="160" VerticalAlignment="Stretch" d:Source="/Resources/vista_fullw_glowbar.png">
+                <Image Name="Glow" Height="15" Width="160" VerticalAlignment="Stretch">
                     <Image.RenderTransform>
                         <TranslateTransform x:Name="LoaderPosition" X="0" />
                     </Image.RenderTransform>
@@ -36,13 +36,13 @@
                         <RectangleGeometry x:Name="LoaderClipping" Rect="20,0,160,15" />
                     </Image.Clip>
                 </Image>
-                <Image Name="BarL" Width="160" Height="15" d:Source="/Resources/vistahiberbar.png" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <Image Name="BarL" Width="160" Height="15" HorizontalAlignment="Left" VerticalAlignment="Center">
                     <Image.Clip>
                         <RectangleGeometry Rect="0,0,2,15" />
                     </Image.Clip>
                 </Image>
             </Grid>
-            <Image Name="BarR" Width="160" Height="15" d:Source="/Resources/vistahiberbar.png" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+            <Image Name="BarR" Width="160" Height="15" HorizontalAlignment="Center" VerticalAlignment="Bottom">
                 <Image.Clip>
                     <RectangleGeometry Rect="158,0,2,15" />
                 </Image.Clip>

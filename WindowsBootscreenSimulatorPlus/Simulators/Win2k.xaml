@@ -22,14 +22,14 @@
                         </Canvas.Background>
                         <Image Name="BetaBar" />
                     </Canvas>
-                    <Image x:Name="LogoImage" HorizontalAlignment="Left" Height="416" Source="/Resources/Windows-2000-Pro.png" Stretch="UniformToFill" Width="640"/>
+                    <Image x:Name="LogoImage" HorizontalAlignment="Left" Height="416" Stretch="UniformToFill" Width="640"/>
                     <StackPanel MinWidth="1280" Orientation="Horizontal" Name="Slit" HorizontalAlignment="Left">
-                        <Image Name="SlitA" Source="/Resources/slit2k.png" HorizontalAlignment="Stretch" Height="10" Margin="0" />
-                        <Image Name="SlitB" Source="/Resources/slit2k.png" HorizontalAlignment="Stretch" Height="10" Margin="-1,0,0,0" />
+                        <Image Name="SlitA" HorizontalAlignment="Stretch" Height="10" Margin="0" />
+                        <Image Name="SlitB" HorizontalAlignment="Stretch" Height="10" Margin="-1,0,0,0" />
                     </StackPanel>
                     <Canvas Name="BottomLoader" Height="54" HorizontalAlignment="Left" Width="640">
                         <Canvas.Background>
-                            <ImageBrush ImageSource="/Resources/Windows-2000-CopyProgress.png" Stretch="UniformToFill"></ImageBrush>
+                            <SolidColorBrush Color="Magenta"></SolidColorBrush>
                         </Canvas.Background>
                     </Canvas>
                 </StackPanel>

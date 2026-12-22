@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WindowsBootscreenSimulatorPlus"
-         Icon="/Resources/logo.png" Cursor="Wait"
+         Icon="/Resources/logo.ico" Cursor="Wait"
         mc:Ignorable="d" WindowStyle="None" Loaded="Window_Loaded"  Background="Black" d:Background="#0000a0"
         xmlns:localization="clr-namespace:WindowsBootscreenSimulatorPlus.Localization"
         Title="{x:Static localization:Strings.TitlesWinNT}" Height="480" Width="640">

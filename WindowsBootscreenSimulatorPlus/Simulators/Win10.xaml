@@ -17,7 +17,7 @@
         <Grid Name="RootGrid" Width="1024" Height="768">
             <Viewbox Name="LogoBox" Height="130" Width="130" Margin="0,180,20,0" VerticalAlignment="Top">
                 <Grid>
-                <Image Source="/Resources/bug.png" Name="BootGraphicData" Width="130" Height="130" Margin="0,0,0,0" VerticalAlignment="Top" Visibility="Visible">
+                <Image Source="/Resources/logo.png" Name="BootGraphicData" Width="130" Height="130" Margin="0,0,0,0" VerticalAlignment="Top" Visibility="Visible">
                         
                 </Image>
                 <Rectangle Name="SquareLogo" Width="113" Height="113" Margin="12,5,0,0" VerticalAlignment="Top" Visibility="Collapsed">

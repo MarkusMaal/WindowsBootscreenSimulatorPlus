@@ -92,9 +92,17 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
 
         private void RestoreDefaultsButton_Click(object sender, RoutedEventArgs e)
         {
-            ((App)Application.Current).TemplateRegistry?.InitDefaultTemplates();
-            Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
-            if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
+            RestoreDefaultsButton.IsEnabled = false;
+            new Thread(() =>
+            {
+                ((App)Application.Current).TemplateRegistry?.InitDefaultTemplates();
+                Dispatcher.Invoke(() =>
+                {
+                    Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
+                    if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
+                    RestoreDefaultsButton.IsEnabled = true;
+                });
+            }).Start();
         }
 
         private async void ExportButton_Click(object sender, RoutedEventArgs e)

@@ -14,11 +14,11 @@
      RenderOptions.EdgeMode="Unspecified"
      RenderOptions.BitmapScalingMode="HighQuality">
         <Grid Name="RootGrid" Width="1024" Height="768">
-            <Image Name="Orb1" Source="/Resources/vista1.png" Width="300" Height="300">
+            <Image Name="Orb1" Width="300" Height="300">
             </Image>
-            <Image Name="Orb2" Source="/Resources/vista2.png" Width="300" Height="300"/>
-            <Image Name="Orb3" Source="/Resources/vista3.png" Width="300" Height="300"/>
-            <Image Name="Orb4" Source="/Resources/vista4.png" Width="300" Height="300"/>
+            <Image Name="Orb2" Width="300" Height="300"/>
+            <Image Name="Orb3" Width="300" Height="300"/>
+            <Image Name="Orb4" Width="300" Height="300"/>
             <Rectangle Fill="Black" Name="Orb5" Width="300" Height="300" />
         </Grid>
     </Viewbox>

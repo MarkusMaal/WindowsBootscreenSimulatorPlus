@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-using System.IO;
+﻿using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -23,6 +22,7 @@ namespace WindowsBootscreenSimulatorPlus
     {
         private static DateTime NextAllowed = DateTime.Now;
         private static Dictionary<char, bool[,]> letterCache = [];
+        private readonly static string NtChars = ResourceTool.GetTextResource("NtChars.txt");
         public static void ResetWindow(Window w, Size size)
         {
             var bck = w.WindowStyle;
@@ -318,7 +318,7 @@ namespace WindowsBootscreenSimulatorPlus
                 }
                 char originalLetter = letter;
                 char[] charset = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:,.+*()[]{}/\\-_!".ToCharArray();
-                var rawChars = Properties.Resources.NtChars;
+                var rawChars = NtChars;
                 if (win1mode)
                 {
                     var newChars = "";

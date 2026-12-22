@@ -14,10 +14,95 @@
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-
-        <Image Margin="10,29" Width="128" VerticalAlignment="Top" Source="/Resources/logo.png" Grid.Column="0"></Image>
-        
-        <StackPanel Margin="5,25" Grid.Column="1" Orientation="Vertical">
+        <Grid Margin="10">
+            <Rectangle Width="128" Height="128" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Color="#8000" Offset="0.0" />
+                        <GradientStop Color="#f000" Offset="0.8" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Width="29" Height="43" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <Rectangle.RenderTransform>
+                    <TranslateTransform X="12" Y="71"></TranslateTransform>
+                </Rectangle.RenderTransform>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1.1">
+                        <GradientStop Color="#2838C7" Offset="0.0" />
+                        <GradientStop Color="#2838C7" Offset="0.1" />
+                        <GradientStop Color="#5979Ef" Offset="0.1" />
+                        <GradientStop Color="#5979Ef" Offset="0.2" />
+                        <GradientStop Color="#869ef3" Offset="0.2" />
+                        <GradientStop Color="#869ef3" Offset="0.4" />
+                        <GradientStop Color="#5979Ef" Offset="0.4" />
+                        <GradientStop Color="#5979Ef" Offset="0.5" />
+                        <GradientStop Color="#2838C7" Offset="0.5" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Width="29" Height="43" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <Rectangle.RenderTransform>
+                    <TranslateTransform X="51" Y="71"></TranslateTransform>
+                </Rectangle.RenderTransform>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1.1">
+                        <GradientStop Color="#2838C7" Offset="0.0" />
+                        <GradientStop Color="#2838C7" Offset="0.1" />
+                        <GradientStop Color="#5979Ef" Offset="0.1" />
+                        <GradientStop Color="#5979Ef" Offset="0.2" />
+                        <GradientStop Color="#869ef3" Offset="0.2" />
+                        <GradientStop Color="#869ef3" Offset="0.4" />
+                        <GradientStop Color="#5979Ef" Offset="0.4" />
+                        <GradientStop Color="#5979Ef" Offset="0.6" />
+                        <GradientStop Color="#2838C7" Offset="0.6" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Width="29" Height="43" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <Rectangle.RenderTransform>
+                    <TranslateTransform X="89" Y="71"></TranslateTransform>
+                </Rectangle.RenderTransform>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1.1">
+                        <GradientStop Color="#2838C7" Offset="0.0" />
+                        <GradientStop Color="#2838C7" Offset="0.1" />
+                        <GradientStop Color="#5979Ef" Offset="0.1" />
+                        <GradientStop Color="#5979Ef" Offset="0.2" />
+                        <GradientStop Color="#869ef3" Offset="0.2" />
+                        <GradientStop Color="#869ef3" Offset="0.5" />
+                        <GradientStop Color="#5979Ef" Offset="0.5" />
+                        <GradientStop Color="#5979Ef" Offset="0.7" />
+                        <GradientStop Color="#2838C7" Offset="0.7" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Width="44" Height="44" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <Rectangle.Clip>
+                    <CombinedGeometry>
+                        <CombinedGeometry.Geometry1>
+                            <RectangleGeometry Rect="19,0,6,44"></RectangleGeometry>
+                        </CombinedGeometry.Geometry1>
+                        <CombinedGeometry.Geometry2>
+                            <RectangleGeometry Rect="0,19,44,6"></RectangleGeometry>
+                        </CombinedGeometry.Geometry2>
+                    </CombinedGeometry>
+                </Rectangle.Clip>
+                <Rectangle.Fill>
+                    <LinearGradientBrush x:Name="PlusGradient" StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#007FFB" Offset="0.0" />
+                        <GradientStop Color="#00E09F" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+                <Rectangle.RenderTransform>
+                    <TransformGroup>
+                        <TranslateTransform X="81" Y="11" />
+                        <RotateTransform Angle="10" />
+                    </TransformGroup>
+                </Rectangle.RenderTransform>
+            </Rectangle>
+        </Grid>
+        <StackPanel Margin="5,10" Grid.Column="1" Orientation="Vertical">
             <TextBlock FontSize="20" Text="{Binding AssemblyTitle}" d:Text="Windows Bootscreen Simulator Plus"></TextBlock>
             <Grid Margin="0,0,0,20">
                 <Grid.ColumnDefinitions>
