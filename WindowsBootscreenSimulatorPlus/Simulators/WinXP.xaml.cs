@@ -1,7 +1,5 @@
-﻿using System.Diagnostics;
-using System.IO;
+﻿using System.IO;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -24,6 +22,7 @@ namespace WindowsBootscreenSimulatorPlus
         public required bool BootskinMode { get; init; }
         public required int PosX { get; init; }
         public required int PosY { get; init; }
+        private System.Windows.Media.Color? firstColor; // first color in palette, for BootskinXP loading bar simulation
 
         public WinXP()
         {
@@ -202,7 +201,7 @@ namespace WindowsBootscreenSimulatorPlus
             }).Start();
         }
 
-        private static Image? GetCroppedImageResource(byte[]? data, Int32Rect crop)
+        private Image? GetCroppedImageResource(byte[]? data, Int32Rect crop)
         {
             BitmapImage biImg = new();
             MemoryStream ms = new(data ?? []);
@@ -233,20 +232,21 @@ namespace WindowsBootscreenSimulatorPlus
             }
         }
 
-        private static BitmapSource? GetBlackImage()
+        private BitmapSource? GetBlackImage()
         {
             byte[] pixels = new byte[8 * 9 * 3];
             for (int i = 0; i < 8 * 9 * 3; i += 3)
             {
-                pixels[i] = 0;
-                pixels[i + 1] = 0;
-                pixels[i + 2] = 0;
+                pixels[i] = firstColor?.R ?? 0;
+                pixels[i + 1] = firstColor?.G ?? 0;
+                pixels[i + 2] = firstColor?.B ?? 0;
             }
             return BitmapSource.Create(8, 9, 1.0, 1.0, PixelFormats.Rgb24, null, pixels.ToArray(), 8 * 3);
         }
 
-        public static CroppedBitmap CropBitmapImage(BitmapImage source, Int32Rect cropArea)
+        public CroppedBitmap CropBitmapImage(BitmapImage source, Int32Rect cropArea)
         {
+            firstColor = source.Palette?.Colors.First() ?? Colors.Black;
             CroppedBitmap cb = new(source, cropArea);
             return cb;
         }

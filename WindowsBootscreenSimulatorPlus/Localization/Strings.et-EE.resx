@@ -612,4 +612,34 @@ Kui see on esimene kord, kui midagi sellist on juhtunud, taaskäivita programm. 
   <data name="RegistryTypeFonts" xml:space="preserve">
     <value>Kirjatüübid</value>
   </data>
+  <data name="DialogOK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DialogYes" xml:space="preserve">
+    <value>Jah</value>
+  </data>
+  <data name="DialogNo" xml:space="preserve">
+    <value>Ei</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Loobu</value>
+  </data>
+  <data name="DialogRetry" xml:space="preserve">
+    <value>Proovi uuesti</value>
+  </data>
+  <data name="DialogIgnore" xml:space="preserve">
+    <value>Ignoreeri</value>
+  </data>
+  <data name="ErrorsNotImplemented" xml:space="preserve">
+    <value>See simulaator pole selles Windowsi Buutimisekraan Simulaator Pluss versioonis saadaval</value>
+  </data>
+  <data name="SimulatorError" xml:space="preserve">
+    <value>Simulaatori viga</value>
+  </data>
+  <data name="FileformatAny" xml:space="preserve">
+    <value>Kõik failid</value>
+  </data>
+  <data name="FileformatAllSupportedBootscreen" xml:space="preserve">
+    <value>Kõik toetatud käivitusekraanifailiformaadid</value>
+  </data>
 </root>

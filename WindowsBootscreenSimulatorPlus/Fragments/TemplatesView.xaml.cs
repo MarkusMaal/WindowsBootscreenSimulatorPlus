@@ -160,8 +160,9 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                             Owner = w,
                             MainInstruction = Localization.Strings.TemplatesExport,
                             Content = Localization.Strings.SaveOk,
-                            CustomButtons = ["OK"],
-                            MainIcon = TaskDialogIcon.Information
+                            CustomButtons = [Localization.Strings.DialogOK],
+                            MainIcon = TaskDialogIcon.Information,
+                            Title = Localization.Strings.ProgramName
                         };
 
                         TaskDialog.Show(config);
@@ -188,8 +189,9 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 MainInstruction = Localization.Strings.ErrorGeneric,
                 Content = ex.Message,
                 FooterText = string.Format(Localization.Strings.ErrorSource, ex.Source),
-                CustomButtons = ["OK"],
-                MainIcon = icon
+                CustomButtons = [Localization.Strings.DialogOK],
+                MainIcon = icon,
+                Title = Localization.Strings.ProgramName
             };
             TaskDialog.Show(config);
         }
@@ -223,8 +225,9 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                             Owner = w,
                             MainInstruction = Localization.Strings.TemplatesImport,
                             Content = Localization.Strings.LoadOk,
-                            CustomButtons = ["OK"],
-                            MainIcon = TaskDialogIcon.Information
+                            CustomButtons = [Localization.Strings.DialogOK],
+                            MainIcon = TaskDialogIcon.Information,
+                            Title = Localization.Strings.ProgramName
                         };
                         TaskDialog.Show(config);
                     });
@@ -315,22 +318,22 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                                 Owner = Window.GetWindow(this),
                                 MainInstruction = Localization.Strings.EgueHeader,
                                 Content = Localization.Strings.EgueNotice,
-                                CommonButtons = TaskDialogCommonButtons.YesNo,
+                                CustomButtons = [Localization.Strings.DialogYes, Localization.Strings.DialogNo],
                                 Title = Localization.Strings.EgueFoundMe,
                                 MainIcon = TaskDialogIcon.Warning,
                                 CustomMainIcon = iconObj,
-                                AllowDialogCancellation = true,
+                                AllowDialogCancellation = true
                             };
-                            switch (TaskDialog.Show(config).Result)
+                            switch (TaskDialog.Show(config).CustomButtonResult)
                             {
-                                case TaskDialogSimpleResult.Yes:
+                                case 0:
                                     NewPresetName.Text = "";
                                     ((App)Application.Current).ImportTemplates(outFile);
                                     Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
                                     if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
                                     ok = true;
                                     break;
-                                case TaskDialogSimpleResult.No:
+                                case 1:
                                     break;
                                 default:
                                     ok = true;
@@ -360,7 +363,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
             }
             OpenFileDialog ofd = new()
             {
-                Filter = $"{Localization.Strings.FileformatLogosys} (*.sys,*.bmp)|*.sys;*.bmp|{Localization.Strings.FileformatBootskin} (*.bootskin)|*.bootskin",
+                Filter = $"{Localization.Strings.FileformatAllSupportedBootscreen} (*.sys,*.bmp,*.bootskin)|*.sys;*.bmp;*.bootskin|{Localization.Strings.FileformatLogosys} (*.sys,*.bmp)|*.sys;*.bmp|{Localization.Strings.FileformatBootskin} (*.bootskin)|*.bootskin",
                 Title = Localization.Strings.TitleImportBootscreen,
                 InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
             };

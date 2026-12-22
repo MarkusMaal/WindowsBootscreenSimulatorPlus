@@ -623,4 +623,34 @@ If this is the first time this has happened, restart the program. If this keeps 
   <data name="RegistryTypeFonts" xml:space="preserve">
     <value>Fonts</value>
   </data>
+  <data name="DialogOK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DialogYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="DialogNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DialogRetry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="DialogIgnore" xml:space="preserve">
+    <value>Ignore</value>
+  </data>
+  <data name="ErrorsNotImplemented" xml:space="preserve">
+    <value>This simulator has not been implemented in this version of Windows Bootscreen Simulator Plus</value>
+  </data>
+  <data name="SimulatorError" xml:space="preserve">
+    <value>Simulator error</value>
+  </data>
+  <data name="FileformatAny" xml:space="preserve">
+    <value>Any file</value>
+  </data>
+  <data name="FileformatAllSupportedBootscreen" xml:space="preserve">
+    <value>All supported boot screen file formats</value>
+  </data>
 </root>

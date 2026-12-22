@@ -160,7 +160,7 @@ namespace WindowsBootscreenSimulatorPlus
                 for (int i = 0; i < 25; i++)
                 {
                     Dispatcher.Invoke(() => RootGrid.Opacity -= 0.128);
-                    Thread.Sleep(16);
+                    Thread.Sleep(FrameDelay);
                 }
                 Dispatcher.Invoke(Close); // this is fine, because we do an opacity check at the beginning
             }).Start();

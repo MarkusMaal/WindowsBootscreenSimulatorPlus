@@ -876,9 +876,9 @@ namespace WindowsBootscreenSimulatorPlus
                         TaskDialogOptions config = new()
                         {
                             Owner = Window.GetWindow(parent),
-                            MainInstruction = "Simulator error",
-                            Content = "This simulator has not been implemented in this version of Windows Bootscreen Simulator Plus",
-                            CustomButtons = ["OK"],
+                            MainInstruction = Localization.Strings.SimulatorError,
+                            Content = Localization.Strings.ErrorsNotImplemented,
+                            CustomButtons = [Localization.Strings.DialogOK],
                             MainIcon = TaskDialogIcon.Error,
                             Title = Localization.Strings.ProgramName
                         };

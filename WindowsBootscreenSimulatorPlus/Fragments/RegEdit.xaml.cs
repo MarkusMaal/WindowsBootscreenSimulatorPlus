@@ -84,7 +84,7 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
 
             SaveFileDialog sfd = new()
             {
-                Filter = "Any file (*.*)|*.*",
+                Filter = $"{Localization.Strings.FileformatAny} (*.*)|*.*",
                 Title = Localization.Strings.OutputFilenameHeader,
                 InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
             };
@@ -112,8 +112,9 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                 Owner = Window.GetWindow(this),
                 MainInstruction = Localization.Strings.RegistryExportData,
                 Content = Localization.Strings.SaveOk,
-                CustomButtons = ["OK"],
-                MainIcon = TaskDialogIcon.Information
+                CustomButtons = [Localization.Strings.DialogOK],
+                MainIcon = TaskDialogIcon.Information,
+                Title = Localization.Strings.ProgramName
             };
 
             TaskDialog.Show(config);

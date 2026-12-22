@@ -103,8 +103,9 @@ namespace WindowsBootscreenSimulatorPlus
                             Owner = System.Windows.Application.Current.MainWindow,
                             MainInstruction = Localization.Strings.ErrorGeneric,
                             Content = Localization.Strings.ErrorsSlitColorDepth,
-                            CommonButtons = TaskDialogCommonButtons.OK,
-                            MainIcon = TaskDialogIcon.Error
+                            CustomButtons = [Localization.Strings.DialogOK],
+                            MainIcon = TaskDialogIcon.Error,
+                            Title = Localization.Strings.ProgramName
                         };
                         Hide();
                         TaskDialog.Show(fileErr);
@@ -119,8 +120,9 @@ namespace WindowsBootscreenSimulatorPlus
                         Owner = System.Windows.Application.Current.MainWindow,
                         MainInstruction = Localization.Strings.ErrorGeneric,
                         Content = Localization.Strings.ErrorsSlitFormat,
-                        CommonButtons = TaskDialogCommonButtons.OK,
-                        MainIcon = TaskDialogIcon.Error
+                        CustomButtons = [Localization.Strings.DialogOK],
+                        MainIcon = TaskDialogIcon.Error,
+                        Title = Localization.Strings.ProgramName
                     };
                     Hide();
                     TaskDialog.Show(fileErr);

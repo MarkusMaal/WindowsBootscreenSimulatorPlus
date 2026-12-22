@@ -207,8 +207,9 @@ namespace WindowsBootscreenSimulatorPlus
                     Owner = Window.GetWindow(target),
                     MainInstruction = Localization.Strings.Success,
                     Content = Localization.Strings.ScreenshotSaveOk,
-                    CustomButtons = ["OK"],
-                    MainIcon = TaskDialogIcon.Information
+                    CustomButtons = [Localization.Strings.DialogOK],
+                    MainIcon = TaskDialogIcon.Information,
+                    Title = Localization.Strings.ProgramName
                 };
             } catch (UnauthorizedAccessException)
             {
@@ -218,7 +219,7 @@ namespace WindowsBootscreenSimulatorPlus
                     Owner = Window.GetWindow(target),
                     MainInstruction = Localization.Strings.ScreenshotFailHeader,
                     Content = Localization.Strings.ErrorsPermission,
-                    CustomButtons = ["OK"],
+                    CustomButtons = [Localization.Strings.DialogOK],
                     MainIcon = TaskDialogIcon.Error
                 };
             }

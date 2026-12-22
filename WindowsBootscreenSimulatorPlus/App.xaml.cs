@@ -53,7 +53,7 @@ namespace WindowsBootscreenSimulatorPlus
                 Console.Title = Localization.Strings.ProgramName;
             }
             Program.LogLine("Application started");
-            Program.LogLine($"Version: {Assembly.GetExecutingAssembly().GetName().Version?.Major}.{(10.0 * (Assembly.GetExecutingAssembly().GetName().Version?.Minor * 0.1 + Assembly.GetExecutingAssembly().GetName().Version?.Build * 0.01))?.ToString(new CultureInfo("en-US"))}");
+            Program.LogLine($"Version: {Assembly.GetExecutingAssembly().GetName().Version?.Major}.{Math.Round(10.0 * (Assembly.GetExecutingAssembly().GetName().Version?.Minor * 0.1 + Assembly.GetExecutingAssembly().GetName().Version?.Build * 0.01) ?? 0.0, 1).ToString(new CultureInfo("en-US"))}");
             Program.LogLine($"Operating system: {RuntimeInformation.OSDescription}");
             Program.LogLine($"CPU architecture: {RuntimeInformation.ProcessArchitecture.ToString().ToLower()}");
             Program.LogLine($"Available CPU threads: {Environment.ProcessorCount}");
@@ -93,7 +93,7 @@ namespace WindowsBootscreenSimulatorPlus
             var maxVer = 0.0;
             var maxUrl = "";
             var changes = "";
-            var cpuArchitecture = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString().ToLower();
+            var cpuArchitecture = RuntimeInformation.ProcessArchitecture.ToString().ToLower();
             foreach (var release in releases)
             {
 
@@ -164,10 +164,11 @@ namespace WindowsBootscreenSimulatorPlus
                                 Owner = MainWindow,
                                 MainInstruction = Localization.Strings.UpdateAvailable,
                                 Content = string.Format(Localization.Strings.UpdateMessage, maxVer.ToString(genericCulture), changes),
-                                CommonButtons = TaskDialogCommonButtons.YesNo,
-                                MainIcon = TaskDialogIcon.Information
+                                CustomButtons = [Localization.Strings.DialogYes, Localization.Strings.DialogNo],
+                                MainIcon = TaskDialogIcon.Information,
+                                Title = Localization.Strings.ProgramName
                             };
-                            if (TaskDialog.Show(opt).Result == TaskDialogSimpleResult.Yes)
+                            if (TaskDialog.Show(opt).CustomButtonResult == 0)
                             {
                                 UpdateNow(MainWindow, maxUrl);
                             }
@@ -180,8 +181,9 @@ namespace WindowsBootscreenSimulatorPlus
                             Owner = MainWindow,
                             MainInstruction = Localization.Strings.NoUpdates,
                             Content = Localization.Strings.UpToDate,
-                            CommonButtons = TaskDialogCommonButtons.OK,
-                            MainIcon = TaskDialogIcon.Information
+                            CustomButtons = [Localization.Strings.DialogOK],
+                            MainIcon = TaskDialogIcon.Information,
+                            Title = Localization.Strings.ProgramName
                         };
                         TaskDialog.Show(opt);
                     } else
@@ -205,8 +207,9 @@ namespace WindowsBootscreenSimulatorPlus
                         MainInstruction = Localization.Strings.ErrorsUpdateCheckHeader,
                         Content = Localization.Strings.ErrorsTryAgain,
                         FooterText = Localization.Strings.ErrorsApiQuota,
-                        CommonButtons = TaskDialogCommonButtons.OK,
-                        MainIcon = TaskDialogIcon.Error
+                        CustomButtons = [Localization.Strings.DialogOK],
+                        MainIcon = TaskDialogIcon.Error,
+                        Title = Localization.Strings.ProgramName
                     };
                     TaskDialog.Show(opt);
                 });
@@ -229,8 +232,9 @@ namespace WindowsBootscreenSimulatorPlus
                         MainInstruction = Localization.Strings.ErrorsUpdateCheckHeader,
                         Content = Localization.Strings.ErrorsNoInternet,
                         FooterText = ex.Source + ": " + ex.Message,
-                        CommonButtons = TaskDialogCommonButtons.OK,
-                        MainIcon = TaskDialogIcon.Error
+                        CustomButtons = [Localization.Strings.DialogOK],
+                        MainIcon = TaskDialogIcon.Error,
+                        Title = Localization.Strings.ProgramName
                     };
                     TaskDialog.Show(opt);
                 });
@@ -464,8 +468,9 @@ namespace WindowsBootscreenSimulatorPlus
                     Owner = MainWindow,
                     MainInstruction = Localization.Strings.ErrorGeneric,
                     Content = message,
-                    CommonButtons = TaskDialogCommonButtons.OK,
-                    MainIcon = TaskDialogIcon.Error
+                    CustomButtons = [Localization.Strings.DialogOK],
+                    MainIcon = TaskDialogIcon.Error,
+                    Title = Localization.Strings.ProgramName
                 };
                 var spl = false;
                 if (Program.IsSplashVisible())
@@ -550,11 +555,12 @@ namespace WindowsBootscreenSimulatorPlus
                         Owner = MainWindow,
                         MainInstruction = Localization.Strings.WarningGeneric,
                         Content = string.Format(Localization.Strings.WarningGeneric, majorVer, minorVer),
-                        CommonButtons = TaskDialogCommonButtons.YesNo,
-                        MainIcon = TaskDialogIcon.Warning
+                        CustomButtons = [Localization.Strings.DialogYes, Localization.Strings.DialogNo],
+                        MainIcon = TaskDialogIcon.Warning,
+                        Title = Localization.Strings.ProgramName
                     };
                     var res = TaskDialog.Show(compWarnConfig);
-                    if (res.Result == TaskDialogSimpleResult.No)
+                    if (res.CustomButtonResult == 1)
                     {
                         return;
                     }

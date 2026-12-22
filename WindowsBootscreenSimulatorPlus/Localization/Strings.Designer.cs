@@ -287,6 +287,60 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        public static string DialogCancel {
+            get {
+                return ResourceManager.GetString("DialogCancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ignore.
+        /// </summary>
+        public static string DialogIgnore {
+            get {
+                return ResourceManager.GetString("DialogIgnore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No.
+        /// </summary>
+        public static string DialogNo {
+            get {
+                return ResourceManager.GetString("DialogNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OK.
+        /// </summary>
+        public static string DialogOK {
+            get {
+                return ResourceManager.GetString("DialogOK", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retry.
+        /// </summary>
+        public static string DialogRetry {
+            get {
+                return ResourceManager.GetString("DialogRetry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yes.
+        /// </summary>
+        public static string DialogYes {
+            get {
+                return ResourceManager.GetString("DialogYes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Download.
         /// </summary>
         public static string Download {
@@ -482,6 +536,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This simulator has not been implemented in this version of Windows Bootscreen Simulator Plus.
+        /// </summary>
+        public static string ErrorsNotImplemented {
+            get {
+                return ResourceManager.GetString("ErrorsNotImplemented", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Source: {0}.
         /// </summary>
         public static string ErrorSource {
@@ -554,11 +617,29 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All supported boot screen file formats.
+        /// </summary>
+        public static string FileformatAllSupportedBootscreen {
+            get {
+                return ResourceManager.GetString("FileformatAllSupportedBootscreen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to All supported configuration file formats.
         /// </summary>
         public static string FileformatAllSupportedConfig {
             get {
                 return ResourceManager.GetString("FileformatAllSupportedConfig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Any file.
+        /// </summary>
+        public static string FileformatAny {
+            get {
+                return ResourceManager.GetString("FileformatAny", resourceCulture);
             }
         }
         
@@ -955,6 +1036,15 @@ namespace WindowsBootscreenSimulatorPlus.Localization {
         public static string Simulator {
             get {
                 return ResourceManager.GetString("Simulator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simulator error.
+        /// </summary>
+        public static string SimulatorError {
+            get {
+                return ResourceManager.GetString("SimulatorError", resourceCulture);
             }
         }
         

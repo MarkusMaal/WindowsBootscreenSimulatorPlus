@@ -547,7 +547,7 @@ namespace WindowsBootscreenSimulatorPlus
                                         Owner = this,
                                         MainInstruction = Localization.Strings.HeaderGraphicReplace,
                                         Content = Localization.Strings.ErrorsGraphicReplacement,
-                                        CustomButtons = ["OK"],
+                                        CustomButtons = [Localization.Strings.DialogOK],
                                         MainIcon = TaskDialogIcon.Error,
                                         Title = Localization.Strings.ProgramName
                                     };
@@ -582,14 +582,15 @@ namespace WindowsBootscreenSimulatorPlus
 
         private string[] DataCheck(DragEventArgs e)
         {
+            if (!e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                DragOverLay.Visibility = Visibility.Collapsed;
+                e.Effects = DragDropEffects.None;
+                return [];
+            }
             e.Effects = DragDropEffects.None;
             DropText.Foreground = new SolidColorBrush(Colors.Yellow);
             DropBorder.Opacity = 0;
-            if (!e.Data.GetDataPresent(DataFormats.FileDrop))
-            {
-                DropText.Text = Localization.Strings.DropUnknownData;
-                return [];
-            }
             if (e.Data.GetData(DataFormats.FileDrop) is not string[] data)
             {
                 DropText.Text = Localization.Strings.DropUnsupported;

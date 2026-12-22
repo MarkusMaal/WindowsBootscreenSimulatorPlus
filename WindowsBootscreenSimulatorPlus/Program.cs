@@ -1,7 +1,6 @@
 ﻿using System.Diagnostics;
 using System.IO;
 using System.Reflection;
-using System.Windows.Input;
 using TaskDialogInterop;
 using TaskDialog = TaskDialogInterop.TaskDialog;
 using TaskDialogIcon = TaskDialogInterop.TaskDialogIcon;
@@ -104,7 +103,8 @@ namespace WindowsBootscreenSimulatorPlus
                 MainIcon = TaskDialogIcon.Error,
                 Content = Localization.Strings.CrashBugReportText,
                 CustomMainIcon = Properties.Resources.bug,
-                CustomButtons = [Localization.Strings.BugReportSend, Localization.Strings.BugReportWaive]
+                CustomButtons = [Localization.Strings.BugReportSend, Localization.Strings.BugReportWaive],
+                Title = Localization.Strings.ProgramName
             };
             var res = TaskDialog.Show(opt).CustomButtonResult;
             if (res == 0)
