@@ -3,9 +3,6 @@ Simulate various bootscreens from different Windows versions! This program aims 
 
 ![Screenshot](Snap.png)
 
-## Note
-The project is currently in development with most of the planned feature have been implementated. However, the program will (likely) have some bugs at this stage of development.
-
 ## List of boot screens
 
 This is a list of every single boot screen variation available with this simulator:
