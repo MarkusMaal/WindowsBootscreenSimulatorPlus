@@ -96,7 +96,7 @@ namespace WindowsBootscreenSimulatorPlus
             var cpuArchitecture = RuntimeInformation.ProcessArchitecture.ToString().ToLower();
             foreach (var release in releases)
             {
-
+                if (release.Prerelease) continue;
                 if (double.TryParse(release.TagName, genericCulture, out var result) && result >= maxVer)
                 {
                     maxVer = result;
@@ -126,7 +126,7 @@ namespace WindowsBootscreenSimulatorPlus
                 var cpuArchitecture = RuntimeInformation.ProcessArchitecture.ToString().ToLower();
                 foreach (var release in releases)
                 {
-
+                    if (release.Prerelease) continue;
                     if (double.TryParse(release.TagName, genericCulture, out var result) && result >= maxVer)
                     {
                         maxVer = result;
