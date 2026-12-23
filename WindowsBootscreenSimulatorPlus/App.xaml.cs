@@ -363,7 +363,7 @@ namespace WindowsBootscreenSimulatorPlus
                                     {
                                         ImportTemplates(arg);
                                     }
-                                    catch (Exception ex)
+                                    catch (Exception ex) when (!Debugger.IsAttached)
                                     {
                                         Program.LogLine("Error importing templates: " + ex.Message);
                                         ShowError(ex.Message);
@@ -548,22 +548,25 @@ namespace WindowsBootscreenSimulatorPlus
                 {
                     throw new NotImplementedException(string.Format(Localization.Strings.ErrorsIncompatible, majorVer, minorVer));
                 }
-                if (minorVer > Assembly.GetExecutingAssembly().GetName().Version?.Minor)
+                if (minorVer > Assembly.GetExecutingAssembly().GetName().Version?.Minor && majorVer == Assembly.GetExecutingAssembly().GetName().Version?.Major)
                 {
-                    TaskDialogOptions compWarnConfig = new()
+                    var cancel = false;
+                    Dispatcher.Invoke(() =>
                     {
-                        Owner = MainWindow,
-                        MainInstruction = Localization.Strings.WarningGeneric,
-                        Content = string.Format(Localization.Strings.WarningGeneric, majorVer, minorVer),
-                        CustomButtons = [Localization.Strings.DialogYes, Localization.Strings.DialogNo],
-                        MainIcon = TaskDialogIcon.Warning,
-                        Title = Localization.Strings.ProgramName
-                    };
-                    var res = TaskDialog.Show(compWarnConfig);
-                    if (res.CustomButtonResult == 1)
-                    {
-                        return;
-                    }
+                        TaskDialogOptions compWarnConfig = new()
+                        {
+                            Owner = MainWindow,
+                            MainInstruction = Localization.Strings.WarningGeneric,
+                            Content = string.Format(Localization.Strings.WarningOldVersion, majorVer, minorVer),
+                            CustomButtons = [Localization.Strings.DialogYes, Localization.Strings.DialogNo],
+                            MainIcon = TaskDialogIcon.Warning,
+                            Title = Localization.Strings.ProgramName
+                        };
+                        var res = TaskDialog.Show(compWarnConfig);
+                        if (res.CustomButtonResult == 1)
+                            cancel = true;
+                    });
+                    if (cancel) return;
                 }
                 ofs.Position = 0x48;
                 using (BrotliStream stream = new(ofs, CompressionMode.Decompress))
