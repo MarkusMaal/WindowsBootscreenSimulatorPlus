@@ -450,7 +450,7 @@ namespace WindowsBootscreenSimulatorPlus
                             switch (variant?.SelectedValue)
                             {
                                 case "Generic (SP2+)":
-                                case "Release To Manufacturing":
+                                case "RTM":
                                     break;
                                 case "Home Edition":
                                 case "Home Edition (RTM/SP1)":
@@ -1093,7 +1093,7 @@ namespace WindowsBootscreenSimulatorPlus
                     SetValue("Logo offset", 200);
                     SetValue("Progress bar offset", 152);
                     SetValue("Simulate fade-out", true);
-                    SetValue("Frame delay (ms)", 24);
+                    SetValue("Frame delay (ms)", 29);
                     break;
                 case Simulator.WindowsNT:
                     increments = [];

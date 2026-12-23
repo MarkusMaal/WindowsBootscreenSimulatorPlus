@@ -31,6 +31,15 @@ namespace WindowsBootscreenSimulatorPlus
             set => _templates = value;
         }
 
+        public static readonly List<string> BetaVariants = [
+            "Multimedia Extensions Pre-Release",
+            "Whistler build 2257",
+            "Media Center Edition",
+            "Tablet PC Edition",
+            "Release Candidate",
+            "Build 5308.6"
+        ];
+
         public void InitDefaultTemplates()
         {
             _templates.Clear();
@@ -92,7 +101,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
             {
                 SelectedIndex = 0,
-                Values = ["3.0", "3.0A", "Multimedia Extensions Pre-Release", "Multimedia Extensions"]
+                Values = ["3.0", "3.0A", "Multimedia Extensions", "Multimedia Extensions Pre-Release"]
             });
             newTemplate.SetValue("Graphic (3.0)", ResourceTool.GetBinaryResource("Win30rc6boot.png"), true);
             newTemplate.SetValue("Graphic (3.0A)", ResourceTool.GetBinaryResource("Win3A.png"), true);
@@ -486,7 +495,7 @@ namespace WindowsBootscreenSimulatorPlus
             newTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()
             {
                 SelectedIndex = 0,
-                Values = ["Release To Manufacturing", "Release Candidate", "Build 5308.6"]
+                Values = ["RTM", "Release Candidate", "Build 5308.6"]
             });
             newTemplate.SetValue("Graphic", ResourceTool.GetBinaryResource("WindowsVista-RTM-Boot.png"), true);
             newTemplate.SetValue("Graphic (Beta)", ResourceTool.GetBinaryResource("WindowsVista-Beta-Boot.png"), true);

@@ -238,7 +238,7 @@ namespace WindowsBootscreenSimulatorPlus
         {
             letterCache.Clear();
             var pixels = new byte[width * height * 3];
-            var threadCnt = Math.Min(Environment.ProcessorCount, 4); // a lot of threads can be slower in some cases, 4 threads seems to be a good balance
+            var threadCnt = 4; // a lot of threads can be slower in some cases, 4 threads seems to be a good balance
             var finishFlags = new bool[threadCnt + 1];
             var lineHeight = doubleHeight ? 16 : 8;
             for (int i = 0; i < finishFlags.Length; i++)

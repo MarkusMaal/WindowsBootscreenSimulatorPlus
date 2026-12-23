@@ -205,6 +205,7 @@ namespace WindowsBootscreenSimulatorPlus
             if (Mw1.OsList.SelectedIndex < 0) return;
             var bsT = ((App)Application.Current).TemplateRegistry?.Templates[Mw1.OsList.SelectedIndex] ?? new BootscreenTemplate();
             var showTips = ((App)Application.Current).UserPreferences?.Bools["Display tooltips"] ?? false;
+            var nobetas = ((App)Application.Current).UserPreferences?.Bools["Hide betas"] ?? false;
             foreach (var b in bsT.GetAllBoolKeys())
             {
                 var tip = showTips ? BootscreenTemplate.GetTooltip(b) : null;
@@ -229,7 +230,7 @@ namespace WindowsBootscreenSimulatorPlus
                 Mw1.TemplateConfig.Visibility = Visibility.Visible;
             foreach (var c in bsT.GetAllChoiceKeys())
             {
-                var items = bsT.GetChoice(c)?.Values ?? [];
+                var items = new List<string>(bsT.GetChoice(c)?.Values.Where(p => !TemplateRegistry.BetaVariants.Contains(p) || !nobetas).ToArray() ?? []);
                 var sp = new Grid()
                 {
                     Margin = new Thickness(10,5,10,10)
@@ -244,6 +245,17 @@ namespace WindowsBootscreenSimulatorPlus
                     Margin = new Thickness(0,1,5,0)
                 };
                 l.SetValue(Grid.ColumnProperty, 0);
+
+                // in case the user has hidden beta versions and have selected a beta variant before doing so
+                if (bsT.GetChoice(c)?.SelectedIndex > items.Count - 1)
+                {
+                    bsT.SetValue(c, new BootscreenTemplate.TemplateChoice()
+                    {
+                        SelectedIndex = 0,
+                        Values = bsT.GetChoice(c)?.Values ?? []
+                    });
+                }
+
                 var cb = new ComboBox()
                 {
                     ItemsSource = items,
@@ -259,7 +271,7 @@ namespace WindowsBootscreenSimulatorPlus
                     bsT.SetValue(c, new BootscreenTemplate.TemplateChoice()
                     {
                         SelectedIndex = cb.SelectedIndex,
-                        Values = items
+                        Values = bsT.GetChoice(c)?.Values ?? []
                     });
                 };
                 sp.Children.Add(l);
@@ -736,12 +748,13 @@ namespace WindowsBootscreenSimulatorPlus
             if (Mw1.OsList.Items.Count == 0) return;
             List<BootscreenTemplate> allVariants = [];
             var tr = ((App)Application.Current).TemplateRegistry;
+            var nobetas = ((App)Application.Current).UserPreferences?.Bools["Hide betas"] ?? false;
             foreach (var template in tr?.Templates ?? [])
             {
                 var variant = template.GetChoice("Variant");
                 if (variant != null)
                 {
-                    for (int i = 0; i < variant?.Values.Count; i++)
+                    for (int i = 0; i < variant?.Values.Where(p => !TemplateRegistry.BetaVariants.Contains(p) || !nobetas).ToArray().Length; i++)
                     {
                         var activeTemplate = template.Clone();
                         activeTemplate.SetValue("Variant", new BootscreenTemplate.TemplateChoice()

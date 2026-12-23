@@ -337,6 +337,9 @@ namespace WindowsBootscreenSimulatorPlus.Fragments
                                 case 0:
                                     NewPresetName.Text = "";
                                     ((App)Application.Current).ImportTemplates(outFile);
+                                    var fst = ((App)Application.Current).TemplateRegistry?.AllTemplates.First();
+                                    if (fst != null && fst.GetBoolValue("Beta"))
+                                        fst.SetValue("Beta", false);
                                     Templates = new ObservableCollection<BootscreenTemplate>(((App)Application.Current).TemplateRegistry?.AllTemplates ?? []);
                                     if (Window.GetWindow(this) is MainWindow mw) mw.Refresh();
                                     ok = true;

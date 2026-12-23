@@ -94,6 +94,7 @@ namespace WindowsBootscreenSimulatorPlus.Simulators
                     doublePixels[(y + 1) * outputWidth + x] = originalPixel;
                 }
             }
+            BgGrid.Background = new SolidColorBrush(background);
             LogoTest.Source = BitmapSource.Create(outputWidth * 4, 74, 1.0, 1.0, PixelFormats.Indexed2, new BitmapPalette(colorPalette), doublePixels.ToArray(), outputWidth);
             LogoTest.Width = outputWidth * 8;
         }
